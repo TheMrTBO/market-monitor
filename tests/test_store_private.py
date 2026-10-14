@@ -66,5 +66,22 @@ with tempfile.TemporaryDirectory() as tmp:
           and "données privées" in (tmp / "prive" / "README.md").read_text()
           and not (tmp / "prive" / "_schema" / "prices_daily.json").exists())
 
+# 4) schéma SQL (Supabase) généré depuis le modèle : à jour, accès fermé par défaut, jeux privés réservés à leur propriétaire
+import re                                                          # noqa: E402
+from mm.store import datasets                                     # noqa: E402
+from mm.store.sql import OUT, schema_sql                          # noqa: E402
+sql = schema_sql()
+check("schéma SQL : supabase/schema.sql à jour (python -m mm.store sql)", OUT.exists() and OUT.read_text(encoding="utf-8") == sql)
+tables = re.findall(r"create table if not exists public\.(\w+)", sql)
+alls = list(datasets(False)) + list(datasets(True))
+check("schéma SQL : une table par jeu", sorted(tables) == sorted(alls))
+check("schéma SQL : RLS et droits retirés au navigateur sur chaque table",
+      all(f"alter table public.{n} enable row level security;" in sql and f"revoke all on public.{n} from anon, authenticated;" in sql for n in alls))
+check("schéma SQL : aucun droit navigateur sur les jeux publics", not any(f"on public.{n} to" in sql for n in datasets(False)))
+check("schéma SQL : suivis = propriétaire seulement, jamais de suppression",
+      "grant select, insert, update on public.postmarket_watch to authenticated;" in sql and not re.search(r"for delete|grant[^;]*delete", sql, re.I)
+      and sql.count("user_id = (select auth.uid())") == 4)
+check("schéma SQL : la version la plus récente gagne (updated_at)", "create trigger postmarket_watch_keep_latest before update" in sql)
+
 print("tout est bon" if not fails else f"{fails} échec(s)")
 sys.exit(1 if fails else 0)

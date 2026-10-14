@@ -4,6 +4,7 @@
   python -m mm.store sync --run-id ID [--only ...] [--message ...]     workflows : import + contrôle + commit + push sur `data`
   python -m mm.store check                                             relit tout le stockage et contrôle chaque ligne
   python -m mm.store stats                                             lignes et dernière date par jeu de données
+  python -m mm.store sql                                               écrit supabase/schema.sql depuis config/datasets.toml
 Le dossier du stockage est celui de config/storage.toml ([store] root) ; --root le remplace.
 """
 import argparse
@@ -16,13 +17,17 @@ from .importers import from_js_files
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m mm.store", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("import", "sync", "check", "stats"))
+    ap.add_argument("command", choices=("import", "sync", "check", "stats", "sql"))
     ap.add_argument("--root", help="dossier du stockage (défaut : config/storage.toml)")
     ap.add_argument("--from", dest="src", default=str(HERE), help="dossier des *_data.js (défaut : racine du dépôt)")
     ap.add_argument("--only", nargs="*", help="fichiers à synchroniser (ex. postmarket_data.js)")
     ap.add_argument("--run-id", help="identifiant du passage : alimente le journal runs depuis status_data.js")
     ap.add_argument("--message", default="Données", help="message du commit sur la branche data (sync)")
     a = ap.parse_args(argv)
+    if a.command == "sql":
+        from .sql import write
+        print(f"Écrit : {write().relative_to(HERE)}")
+        return 0
     store = open_store(a.root)
     if not store.root.exists():
         print(f"Stockage introuvable : {store.root} (extraire la branche data, voir ARCHITECTURE.md)")
