@@ -310,8 +310,13 @@ Un seul IIFE JavaScript. Repères :
 - **À faire côté utilisateur** : supprimer l'ancienne clé Polygon (inutilisée, a transité dans une conversation).
 - **Dependabot** : 7 branches/PR ouvertes (actions en versions majeures supérieures, `requests 2.34.2`, `yfinance 1.7.0`).
   **Non testées** : ne pas fusionner à l'aveugle (voir backlog).
-- **Runner** : `ubuntu-24.04` fixé (ubuntu-latest migre vers Ubuntu 26 le 19/10/2026) ; avertissement Node 20 déprécié sur
-  `checkout`, `setup-python`, `configure-pages`, `upload-artifact` (sans effet pour l'instant).
+- **Runner** : `ubuntu-24.04` fixé (ubuntu-latest migre vers Ubuntu 26 le 19/10/2026).
+- **Actions en Node 24** (18/10/2026, fin de l'avertissement « Node.js 20 is deprecated ») : `checkout` v7.0.1, `setup-python`
+  v7.0.0, `cache/restore` et `cache/save` v6.1.0, `configure-pages` v6.0.0, `upload-pages-artifact` v5.0.0 (embarque
+  `upload-artifact` v7), `deploy-pages` v5.0.1, toujours épinglées par SHA complet. Aucun paramètre à changer : `checkout` ≥ v6
+  range le jeton dans un fichier séparé (les `git push` du workflow et de `mm/store/sync.py` passent toujours) ;
+  `upload-pages-artifact` ≥ v4 n'archive plus les fichiers cachés, donc `.nojekyll` n'est plus publié (inutile : le site est
+  déployé par Actions, sans Jekyll). Les PR Dependabot sur ces actions sont dépassées.
 
 ---
 
