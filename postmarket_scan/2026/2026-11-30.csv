@@ -2,3 +2,9 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-11-30,2026-11-30T21:22:41+00:00,false,NASDAQ:FIVN,FIVN,"Five9, Inc.",Technology Services,Packaged Software,22.9,-2.88,23.83,4.06,540828,0.23,1724378624,72050434,
 2026-11-30,2026-11-30T21:22:41+00:00,false,NASDAQ:VICR,VICR,Vicor Corporation,Electronic Technology,Electronic Components,138.35,5.47,143.92,4.03,156221,0.17,6384658651,25784440,
 2026-11-30,2026-11-30T21:22:41+00:00,false,NYSE:RBRK,RBRK,"Rubrik, Inc. Class A",Technology Services,Information Technology Services,116.73,3.4,109.5,-6.19,838993,0.26,24198646184,158096841,amc
+2026-11-30,2026-11-30T21:37:41+00:00,false,NASDAQ:FCUV,FCUV,"Focus Universal, Inc.",Commercial Services,Advertising/Marketing Services,5.4,-10.15,3.58,-33.7,209586,0.07,5302865,880222,
+2026-11-30,2026-11-30T21:37:41+00:00,false,NASDAQ:PCVX,PCVX,"Vaxcyte, Inc.",Health Technology,Biotechnology,65.04,2.55,74.38,14.36,522849,0.28,10295830908,154673188,
+2026-11-30,2026-11-30T21:37:41+00:00,false,NASDAQ:VICR,VICR,Vicor Corporation,Electronic Technology,Electronic Components,138.35,5.47,151.0,9.14,164688,0.18,6384658651,25784440,
+2026-11-30,2026-11-30T21:37:41+00:00,false,NYSE:BE,BE,Bloom Energy Corporation Class A,Electronic Technology,Electronic Production Equipment,192.42,18.03,206.5,7.32,4229074,0.26,56890259326,277968433,
+2026-11-30,2026-11-30T21:37:41+00:00,false,NYSE:JPM/PK,JPM/PK,JPMorgan Chase & Co. Depositary Shs Repr 1/400th 4.55% Non-Cum Red Perp Pfd Rg Shs Series JJ,Finance,Major Banks,16.77,2.19,17.8,6.14,263405,0.8,857655659906,2644182910,
+2026-11-30,2026-11-30T21:37:41+00:00,false,NYSE:RBRK,RBRK,"Rubrik, Inc. Class A",Technology Services,Information Technology Services,116.73,3.4,107.3,-8.08,1226254,0.38,24198646184,158096841,amc
