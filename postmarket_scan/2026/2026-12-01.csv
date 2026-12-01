@@ -23,3 +23,21 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-01,2026-12-01T21:28:57+00:00,false,NYSE:ASAN,ASAN,"Asana, Inc. Class A",Technology Services,Packaged Software,9.63,1.37,10.16,5.5,708505,0.12,2204982257,89025556,amc
 2026-12-01,2026-12-01T21:28:57+00:00,false,NYSE:CMI,CMI,Cummins Inc.,Producer Manufacturing,Auto Parts: OEM,456.17,4.87,436.2,-4.38,408969,0.32,62530825451,136637979,
 2026-12-01,2026-12-01T21:28:57+00:00,false,NYSE:INN,INN,"Summit Hotel Properties, Inc.",Finance,Real Estate Investment Trusts,7.38,2.93,6.9,-6.5,221796,0.21,891152734,101052039,
+2026-12-01,2026-12-01T21:37:44+00:00,false,AMEX:UMAC,UMAC,Unusual Machines Inc.,Electronic Technology,Electronic Equipment/Instruments,10.98,10.02,11.6184,5.81,155318,0.05,569990494,47853087,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:BNAI,BNAI,Brand Engagement Network Inc.,Technology Services,Packaged Software,16.49,53.68,15.55,-5.7,171283,0.14,126228998,5215514,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:CRDO,CRDO,Credo Technology Group Holding Ltd.,Electronic Technology,Semiconductors,117.02,-2.83,108.74,-7.08,2462914,0.32,21994133681,169379451,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:CRML,CRML,Critical Metals Corp.,Non-Energy Minerals,Precious Metals,3.18,5.65,3.39,6.6,1181083,0.15,617618389,109229125,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:CRNC,CRNC,Cerence Inc.,Technology Services,Packaged Software,7.16,5.45,8.15,13.83,204623,0.31,323848651,41675605,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:GTLB,GTLB,"Gitlab, Inc. Class A",Technology Services,Packaged Software,47.57,2.92,58.2,22.35,1425205,0.34,7925162208,144723626,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:HELP,HELP,Helus Pharma Inc.,Health Technology,Pharmaceuticals: Major,9.04,-0.77,8.08,-10.62,204371,0.11,1341900,57002649,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:HQY,HQY,HealthEquity Inc,Finance,Investment Managers,94.27,-0.38,99.8452,5.91,219597,0.26,7797570528,80535586,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:JEM,JEM,707 Cayman Holdings Limited,Distribution Services,Wholesale Distributors,14.03,658.38,13.13,-6.41,1074177,0.75,1182999,,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:MDB,MDB,"MongoDB, Inc. Class A",Technology Services,Packaged Software,336.0,2.47,318.8,-5.12,453508,0.23,27066932483,77604233,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:OKTA,OKTA,"Okta, Inc. Class A",Technology Services,Packaged Software,206.28,-4.59,189.11,-8.32,934965,0.24,36062024883,166273211,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:OMH,OMH,Ohmyhome Limited Class A,Finance,Real Estate Development,11.22,162.15,10.5882,-5.63,499706,0.1,9038903,2111893,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:SMX,SMX,SMX (Security Matters) Public Limited Company,Technology Services,Packaged Software,3.11,53.2,2.91,-6.43,110050,0.13,2791899,,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NASDAQ:SPRY,SPRY,"ARS Pharmaceuticals, Inc.",Health Technology,Pharmaceuticals: Major,3.38,-6.89,3.0697,-9.18,291844,0.15,339785991,65962754,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NYSE:AME,AME,"AMETEK, Inc.",Producer Manufacturing,Electrical Products,242.89,2.88,232.3,-4.36,419251,0.29,55699046495,228372292,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NYSE:ASAN,ASAN,"Asana, Inc. Class A",Technology Services,Packaged Software,9.63,1.37,10.02,4.05,721683,0.13,2204982257,89025556,amc
+2026-12-01,2026-12-01T21:37:44+00:00,false,NYSE:CMI,CMI,Cummins Inc.,Producer Manufacturing,Auto Parts: OEM,456.17,4.87,436.2,-4.38,408969,0.32,62530825451,136637979,
+2026-12-01,2026-12-01T21:37:44+00:00,false,NYSE:INN,INN,"Summit Hotel Properties, Inc.",Finance,Real Estate Investment Trusts,7.38,2.93,6.8,-7.86,228515,0.22,891152734,101052039,
