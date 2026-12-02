@@ -1,0 +1,15 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,5.6,5.07,5.91,5.54,122542,1.7,583723728,,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:BLBD,BLBD,Blue Bird Corporation,Consumer Durables,Motor Vehicles,57.77,-0.76,51.095,-11.55,142569,0.26,1810919804,30901657,amc
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:EZGO,EZGO,EZGO Technologies Ltd.,Consumer Services,Movies/Entertainment,5.46,340.32,5.0,-8.42,315676,0.25,2193126,,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:FIVE,FIVE,"Five Below, Inc.",Retail Trade,Discount Stores,207.26,-2.8,222.0,7.11,225935,0.22,11410499627,54090499,amc
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:JEM,JEM,707 Cayman Holdings Limited,Distribution Services,Wholesale Distributors,31.94,127.66,25.44,-20.35,290139,0.17,8971610,,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:OMH,OMH,Ohmyhome Limited Class A,Finance,Real Estate Development,4.02,-64.17,4.56,13.43,802946,0.16,23695442,2111893,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:SXTP,SXTP,"60 Degrees Pharmaceuticals, Inc.",Health Technology,Biotechnology,3.89,53.94,5.2483,34.92,754771,12.06,11332640,481529,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NASDAQ:VGAS,VGAS,"Verde Clean Fuels, Inc. Class A",Process Industries,Industrial Specialties,3.09,209.37,2.95,-4.53,176631,0.11,44496161,1919088,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:AEO,AEO,"American Eagle Outfitters, Inc.",Retail Trade,Apparel/Footwear Retail,21.01,-4.76,19.15,-8.85,1465090,0.27,3520715656,155834511,amc
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:AI,AI,"C3.ai, Inc. Class A",Technology Services,Packaged Software,10.97,1.67,9.2,-16.13,1568389,0.33,1725360073,143279563,amc
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:CRM,CRM,"Salesforce, Inc.",Technology Services,Packaged Software,192.37,-1.09,172.0,-10.59,2001530,0.18,158320514471,797048341,amc
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:INVX,INVX,"Innovex International, Inc.",Industrial Services,Oilfield Services/Equipment,23.95,-1.88,25.0,4.38,110672,0.16,1679084255,51205337,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:RDN,RDN,Radian Group Inc.,Finance,Specialty Insurance,36.53,0.83,38.55,5.53,250200,0.19,4618760144,124009915,
+2026-12-02,2026-12-02T21:22:54+00:00,false,NYSE:SNOW,SNOW,"Snowflake, Inc.",Technology Services,Packaged Software,298.75,-0.32,320.25,7.2,904411,0.18,105398996782,342254808,amc
