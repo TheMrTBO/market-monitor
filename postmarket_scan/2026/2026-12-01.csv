@@ -267,3 +267,26 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-01,2026-12-02T00:07:36+00:00,false,NYSE:BOX,BOX,"Box, Inc. Class A",Technology Services,Information Technology Services,45.67,3.42,47.61,4.25,822916,0.3,6265958682,132016037,amc
 2026-12-01,2026-12-02T00:07:36+00:00,false,NYSE:INN,INN,"Summit Hotel Properties, Inc.",Finance,Real Estate Investment Trusts,7.38,2.93,6.79,-7.99,345790,0.33,891152734,101052039,
 2026-12-01,2026-12-02T00:07:36+00:00,false,NYSE:RKT,RKT,"Rocket Companies, Inc. Class A",Finance,Finance/Rental/Leasing,15.07,3.15,16.05,6.5,6893865,0.2,42767101573,1875077905,
+2026-12-01,2026-12-02T00:22:45+00:00,false,AMEX:UMAC,UMAC,Unusual Machines Inc.,Electronic Technology,Electronic Equipment/Instruments,10.98,10.02,11.7864,7.34,227801,0.07,569990494,47853087,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:ALAB,ALAB,"Astera Labs, Inc.",Electronic Technology,Semiconductors,226.33,3.23,209.5,-7.44,1111735,0.24,39558426802,143808240,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:BNAI,BNAI,Brand Engagement Network Inc.,Technology Services,Packaged Software,16.49,53.68,15.5197,-5.88,257283,0.21,126228998,5215514,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:COLL,COLL,"Collegium Pharmaceutical, Inc.",Health Technology,Pharmaceuticals: Major,24.73,0.9,22.7,-8.21,1302650,1.73,768495247,30501685,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:CRDO,CRDO,Credo Technology Group Holding Ltd.,Electronic Technology,Semiconductors,117.02,-2.83,104.43,-10.76,4096248,0.52,21994133681,169379451,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:CRML,CRML,Critical Metals Corp.,Non-Energy Minerals,Precious Metals,3.18,5.65,3.34,5.03,1321645,0.17,617618389,109229125,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:CRNC,CRNC,Cerence Inc.,Technology Services,Packaged Software,7.16,5.45,7.78,8.66,260962,0.39,323848651,41675605,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:DFTX,DFTX,"Definium Therapeutics, Inc.",Health Technology,Pharmaceuticals: Major,33.65,0.03,32.26,-4.13,184422,0.09,4606682657,129382481,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:GTLB,GTLB,"Gitlab, Inc. Class A",Technology Services,Packaged Software,47.57,2.92,60.8065,27.83,2540495,0.61,7925162208,144723626,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:GTM,GTM,ZoomInfo Technologies Inc,Technology Services,Packaged Software,3.16,3.95,3.0147,-4.6,956068,0.17,927277146,236917441,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:HELP,HELP,Helus Pharma Inc.,Health Technology,Pharmaceuticals: Major,9.04,-0.77,8.6,-4.87,289370,0.15,1341900,57002649,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:LGN,LGN,Legence Corp. Class A,Industrial Services,Engineering & Construction,38.79,8.26,37.0,-4.61,352029,0.26,4209782649,57559647,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:LITE,LITE,"Lumentum Holdings, Inc.",Producer Manufacturing,Electrical Products,580.35,5.38,553.0,-4.71,467539,0.09,52637742296,89202270,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:MDB,MDB,"MongoDB, Inc. Class A",Technology Services,Packaged Software,336.0,2.47,302.62,-9.93,707738,0.36,27066932483,77604233,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:MRVL,MRVL,"Marvell Technology, Inc.",Electronic Technology,Semiconductors,153.67,6.03,145.55,-5.28,10350943,0.41,134920386706,,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:NTSK,NTSK,"Netskope, Inc. Class A",Technology Services,Packaged Software,27.69,-3.32,26.5,-4.3,822680,0.13,11313793824,250121195,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:OKTA,OKTA,"Okta, Inc. Class A",Technology Services,Packaged Software,206.28,-4.59,189.1017,-8.33,1330598,0.34,36062024883,166273211,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:OMH,OMH,Ohmyhome Limited Class A,Finance,Real Estate Development,11.22,162.15,9.53,-15.06,2127287,0.44,9038903,2111893,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NASDAQ:TEAM,TEAM,Atlassian Corp Class A,Technology Services,Packaged Software,146.13,0.79,152.1,4.09,591564,0.16,36803274495,155631115,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NYSE:BKD,BKD,Brookdale Senior Living Inc.,Health Services,Hospital/Nursing Management,9.07,-4.02,9.44,4.08,1068897,0.18,2170596439,223091332,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NYSE:BOX,BOX,"Box, Inc. Class A",Technology Services,Information Technology Services,45.67,3.42,47.7,4.44,823216,0.3,6265958682,132016037,amc
+2026-12-01,2026-12-02T00:22:45+00:00,false,NYSE:INN,INN,"Summit Hotel Properties, Inc.",Finance,Real Estate Investment Trusts,7.38,2.93,6.79,-7.99,345790,0.33,891152734,101052039,
+2026-12-01,2026-12-02T00:22:45+00:00,false,NYSE:RKT,RKT,"Rocket Companies, Inc. Class A",Finance,Finance/Rental/Leasing,15.07,3.15,16.0115,6.25,6916480,0.2,42767101573,1875077905,
