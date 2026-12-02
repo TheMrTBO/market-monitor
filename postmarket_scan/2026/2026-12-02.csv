@@ -272,3 +272,29 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-02,2026-12-02T23:37:46+00:00,false,NYSE:SNOW,SNOW,"Snowflake, Inc.",Technology Services,Packaged Software,298.75,-0.32,319.8062,7.05,2491237,0.51,105398996782,342254808,amc
 2026-12-02,2026-12-02T23:37:46+00:00,false,NYSE:TLYS,TLYS,"Tilly's, Inc. Class A",Retail Trade,Apparel/Footwear Retail,4.14,2.48,3.1562,-23.76,507113,1.14,126630826,22332630,amc
 2026-12-02,2026-12-02T23:37:46+00:00,false,NYSE:WTTR,WTTR,"Select Water Solutions, Inc. Class A",Energy Minerals,Oil & Gas Production,17.76,3.38,17.0,-4.28,373571,0.22,2423005927,124894803,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:AKAN,AKAN,Akanda Corp,Process Industries,Agricultural Commodities/Milling,3.98,-12.14,3.53,-11.31,125779,0.02,10479443,2388212,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:BFRG,BFRG,"BullFrog AI Holdings, Inc.",Technology Services,Packaged Software,3.42,59.07,3.28,-4.09,132996,0.28,6429600,,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:BLBD,BLBD,Blue Bird Corporation,Consumer Durables,Motor Vehicles,57.77,-0.76,46.45,-19.59,300004,0.54,1810919804,30901657,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:CBIO,CBIO,"Crescent Biopharma, Inc.",Health Technology,Biotechnology,26.48,23.45,24.25,-8.42,111614,0.29,1029951366,32370268,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:EZGO,EZGO,EZGO Technologies Ltd.,Consumer Services,Movies/Entertainment,5.32,329.03,4.02,-24.44,2276349,1.73,2193126,,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:FIVE,FIVE,"Five Below, Inc.",Retail Trade,Discount Stores,207.26,-2.8,223.0,7.59,460716,0.45,11410499627,54090499,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:GRML,GRML,Greenland Mines Ltd.,Commercial Services,Miscellaneous Commercial Services,4.97,23.33,5.6,12.68,327242,0.05,73651473,14048210,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:JEM,JEM,707 Cayman Holdings Limited,Distribution Services,Wholesale Distributors,31.94,127.66,23.83,-25.39,529669,0.32,8971610,,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:LAES,LAES,SEALSQ Corp.,Electronic Technology,Semiconductors,3.01,35.59,2.845,-5.48,2073744,0.22,695098619,215910090,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:NTSK,NTSK,"Netskope, Inc. Class A",Technology Services,Packaged Software,28.32,2.28,31.53,11.33,2820652,0.45,11571204554,250121195,bmo
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:OMH,OMH,Ohmyhome Limited Class A,Finance,Real Estate Development,4.02,-64.17,4.27,6.22,2626832,0.51,23695442,2111893,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:PCAR,PCAR,PACCAR Inc,Producer Manufacturing,Trucks/Construction/Farm Machinery,109.18,-1.34,113.79,4.22,828799,0.24,57483851654,516659883,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:RETO,RETO,"ReTo Eco-Solutions, Inc. Class A",Non-Energy Minerals,Other Metals/Minerals,30.99,176.94,27.34,-11.78,483094,0.5,21434746,,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:SXTP,SXTP,"60 Degrees Pharmaceuticals, Inc.",Health Technology,Biotechnology,3.89,53.94,4.57,17.48,3673801,34.55,11332640,481529,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:TWG,TWG,Top Wealth Group Holding Limited Class A,Distribution Services,Food Distributors,3.9,146.84,3.485,-10.64,612859,0.53,991396,,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NASDAQ:VGAS,VGAS,"Verde Clean Fuels, Inc. Class A",Process Industries,Industrial Specialties,3.09,209.37,2.96,-4.21,979779,0.6,44496161,1919088,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:AEO,AEO,"American Eagle Outfitters, Inc.",Retail Trade,Apparel/Footwear Retail,21.01,-4.76,18.8201,-10.42,3953951,0.73,3520715656,155834511,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:AI,AI,"C3.ai, Inc. Class A",Technology Services,Packaged Software,10.97,1.67,8.89,-18.96,2717785,0.57,1725360073,143279563,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:BEPC,BEPC,Brookfield Renewable Holdings Corporation Class A,Utilities,Electric Utilities,34.68,2.06,32.7583,-5.54,187206,0.09,5232503681,150873663,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:BG,BG,Bunge Global SA,Process Industries,Agricultural Commodities/Milling,92.74,0.62,88.9939,-4.04,365618,0.21,17819414134,158895210,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:CRM,CRM,"Salesforce, Inc.",Technology Services,Packaged Software,192.37,-1.09,171.9,-10.64,4283380,0.39,158320514471,797048341,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:CXM,CXM,"Sprinklr, Inc. Class A",Technology Services,Packaged Software,6.36,-4.07,5.9984,-5.69,398708,0.14,1476609810,101775815,bmo
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:INVX,INVX,"Innovex International, Inc.",Industrial Services,Oilfield Services/Equipment,23.95,-1.88,25.0,4.38,110672,0.16,1679084255,51205337,
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:SNOW,SNOW,"Snowflake, Inc.",Technology Services,Packaged Software,298.75,-0.32,319.3,6.88,2513355,0.51,105398996782,342254808,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:TLYS,TLYS,"Tilly's, Inc. Class A",Retail Trade,Apparel/Footwear Retail,4.14,2.48,3.13,-24.4,509659,1.15,126630826,22332630,amc
+2026-12-02,2026-12-02T23:52:50+00:00,false,NYSE:WTTR,WTTR,"Select Water Solutions, Inc. Class A",Energy Minerals,Oil & Gas Production,17.76,3.38,17.0,-4.28,373571,0.22,2423005927,124894803,
