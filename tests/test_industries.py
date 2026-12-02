@@ -38,7 +38,7 @@ price = {
     "DDD": [30.0] * n,
     "EEE": [40.0] * n,
     "SPL": [100.0] * 40 + [50.0] * 40,                        # split 2-pour-1 à la séance 40 : stable une fois ajusté
-    "PNY": [2.0] * n,                                         # prix < 3 $ : écarté
+    "PNY": [0.5] * n,                                         # prix sous min_price (1 $ depuis le 02/12/2026) : écarté
     "JMP": [10.0] * 50 + [40.0] * 30,                         # +300 % en un jour : plafonné à +50 % dans l'indice
 }
 history = {d: {t: [p[k], 500_000] for t, p in price.items()} for k, d in enumerate(dates)}
