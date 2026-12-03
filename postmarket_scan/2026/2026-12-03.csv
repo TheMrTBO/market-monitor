@@ -38,3 +38,23 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-03,2026-12-03T21:37:40+00:00,false,NYSE:PD,PD,"PagerDuty, Inc.",Technology Services,Packaged Software,14.69,-1.74,16.7585,14.08,388390,0.26,1155366602,71024241,amc
 2026-12-03,2026-12-03T21:37:40+00:00,false,NYSE:S,S,"SentinelOne, Inc. Class A",Technology Services,Packaged Software,26.58,3.71,29.5474,11.16,2981515,0.3,9251145659,325009785,amc
 2026-12-03,2026-12-03T21:37:40+00:00,false,NYSE:VEEV,VEEV,Veeva Systems Inc. Class A,Technology Services,Packaged Software,267.48,-1.73,247.0,-7.66,348939,0.21,43307379534,147832631,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:AGLT,AGLT,"Agility Robotics, Inc.",Producer Manufacturing,Industrial Machinery,8.77,4.03,9.5,8.32,201874,0.07,2123128274,,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:ASST,ASST,"Strive, Inc. Class A",Finance,Financial Conglomerates,11.73,-19.88,12.2,4.01,855703,0.11,1498097495,116017052,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:BCTX,BCTX,BriaCell Therapeutics Corp,Health Technology,Biotechnology,3.21,-8.81,2.3304,-27.4,250798,1.16,28030941,8719656,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:CBIO,CBIO,"Crescent Biopharma, Inc.",Health Technology,Biotechnology,23.27,-12.12,24.25,4.21,194498,0.48,905096942,32370268,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:CGON,CGON,"CG Oncology, Inc.",Health Technology,Biotechnology,85.69,-8.55,90.0,5.03,217238,0.18,7653737690,59547226,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:LAES,LAES,SEALSQ Corp.,Electronic Technology,Semiconductors,3.53,17.28,3.27,-7.37,1936432,0.17,815182088,215910090,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:LNT,LNT,Alliant Energy Corporation,Utilities,Electric Utilities,73.86,0.68,70.23,-4.91,338235,0.12,19156452648,258940796,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:OLMA,OLMA,"Olema Oncology, Inc.",Health Technology,Pharmaceuticals: Major,9.36,1.74,9.9,5.77,197064,0.16,819994597,70380360,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:OMH,OMH,Ohmyhome Limited Class A,Finance,Real Estate Development,3.17,-21.14,3.31,4.42,270117,0.05,6694701,2111893,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,4.17,108.5,3.98,-4.56,534238,0.38,44251842,14414736,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:RETO,RETO,"ReTo Eco-Solutions, Inc. Class A",Non-Energy Minerals,Other Metals/Minerals,10.37,-66.54,9.12,-12.05,200387,0.19,59362181,,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:SWBI,SWBI,"Smith & Wesson Brands, Inc.",Electronic Technology,Aerospace & Defense,16.43,3.86,17.5,6.51,213960,0.36,884486831,51960675,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NASDAQ:SXTP,SXTP,"60 Degrees Pharmaceuticals, Inc.",Health Technology,Biotechnology,3.745,-3.73,4.56,21.76,490007,4.07,2399271,,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:CHPT,CHPT,"ChargePoint Holdings, Inc.",Producer Manufacturing,Electrical Products,8.44,-4.74,10.26,21.56,250120,0.16,226616731,23721568,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:GWRE,GWRE,"Guidewire Software, Inc.",Technology Services,Information Technology Services,151.1,-1.24,128.65,-14.86,392596,0.32,12485573574,81917018,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:KGS,KGS,"Kodiak Gas Services, Inc.",Industrial Services,Oilfield Services/Equipment,47.38,-1.09,45.03,-4.96,346100,0.18,4803265133,100398771,
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:PATH,PATH,"UiPath, Inc. Class A",Technology Services,Packaged Software,11.41,-4.12,10.4416,-8.49,11956794,0.27,5946386245,398721264,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:PD,PD,"PagerDuty, Inc.",Technology Services,Packaged Software,14.69,-1.74,16.2849,10.86,416978,0.28,1155366602,71024241,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:S,S,"SentinelOne, Inc. Class A",Technology Services,Packaged Software,26.58,3.71,29.96,12.72,3601355,0.37,9251145659,325009785,amc
+2026-12-03,2026-12-03T21:52:43+00:00,false,NYSE:VEEV,VEEV,Veeva Systems Inc. Class A,Technology Services,Packaged Software,267.48,-1.73,246.8,-7.73,389230,0.24,43307379534,147832631,amc
