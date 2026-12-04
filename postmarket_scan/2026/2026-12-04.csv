@@ -2,3 +2,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-04,2026-12-04T21:22:52+00:00,false,NASDAQ:GOVX,GOVX,"GeoVax Labs, Inc.",Health Technology,Biotechnology,8.31,53.6,5.18,-37.67,751145,1.86,4532963,,
 2026-12-04,2026-12-04T21:22:52+00:00,false,NASDAQ:NCI,NCI,Neo-Concept International Group Holdings Limited Class A,Retail Trade,Apparel/Footwear Retail,4.13,30.7,3.96,-4.12,150738,1.23,4451090,,
 2026-12-04,2026-12-04T21:22:52+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,142.59,-3.66,206.78,45.02,426650,0.23,7585348325,51978850,
+2026-12-04,2026-12-04T21:37:45+00:00,false,NASDAQ:FFIV,FFIV,"F5, Inc.",Technology Services,Packaged Software,395.9,1.02,380.0,-4.02,258354,0.34,22540997110,56640146,
+2026-12-04,2026-12-04T21:37:45+00:00,false,NASDAQ:GOVX,GOVX,"GeoVax Labs, Inc.",Health Technology,Biotechnology,8.31,53.6,6.8388,-17.7,1277462,3.1,4532963,,
+2026-12-04,2026-12-04T21:37:45+00:00,false,NASDAQ:NCI,NCI,Neo-Concept International Group Holdings Limited Class A,Retail Trade,Apparel/Footwear Retail,4.13,30.7,3.37,-18.4,225345,1.82,4451090,,
+2026-12-04,2026-12-04T21:37:45+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,142.59,-3.66,227.96,59.87,764316,0.42,7585348325,51978850,
