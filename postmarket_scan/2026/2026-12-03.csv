@@ -278,3 +278,28 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-03,2026-12-04T00:07:53+00:00,false,NYSE:PD,PD,"PagerDuty, Inc.",Technology Services,Packaged Software,14.69,-1.74,16.35,11.3,433539,0.29,1155366602,71024241,amc
 2026-12-03,2026-12-04T00:07:53+00:00,false,NYSE:S,S,"SentinelOne, Inc. Class A",Technology Services,Packaged Software,26.58,3.71,30.2148,13.67,4441940,0.45,9251145659,325009785,amc
 2026-12-03,2026-12-04T00:07:53+00:00,false,NYSE:VEEV,VEEV,Veeva Systems Inc. Class A,Technology Services,Packaged Software,267.48,-1.73,244.62,-8.55,456937,0.28,43307379534,147832631,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:AGLT,AGLT,"Agility Robotics, Inc.",Producer Manufacturing,Industrial Machinery,8.77,4.03,9.42,7.41,364949,0.12,2123128274,,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:AKAN,AKAN,Akanda Corp,Process Industries,Agricultural Commodities/Milling,3.08,-22.61,2.75,-10.71,251230,0.04,8109719,2388212,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:ALEC,ALEC,"Alector, Inc.",Health Technology,Biotechnology,3.28,11.95,3.1102,-5.18,192691,0.06,488316817,109387077,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:BCTX,BCTX,BriaCell Therapeutics Corp,Health Technology,Biotechnology,3.21,-8.81,2.08,-35.2,508565,2.32,28030941,8719656,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:BNAI,BNAI,Brand Engagement Network Inc.,Technology Services,Packaged Software,10.36,-36.01,8.47,-18.24,139626,0.11,79304579,5215514,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:CBIO,CBIO,"Crescent Biopharma, Inc.",Health Technology,Biotechnology,23.27,-12.12,24.25,4.21,194498,0.48,905096942,32370268,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:CCTG,CCTG,CCSC Technology International Holdings Limited Class A,Electronic Technology,Electronic Components,12.31,145.95,11.61,-5.69,177086,0.65,3398440,654009,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:CGEM,CGEM,"Cullinan Therapeutics, Inc.",Health Technology,Pharmaceuticals: Major,11.75,-1.01,11.13,-5.28,116282,0.13,762820907,48928285,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:IART,IART,Integra LifeSciences Holdings Corporation,Health Technology,Medical Specialties,13.1,-5.76,13.6855,4.47,441196,0.44,1019192805,66536893,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:LIFE,LIFE,Ethos Technologies Inc. Class A,Technology Services,Packaged Software,36.38,4.87,37.8493,4.04,107674,0.07,2365252758,16803853,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:LNT,LNT,Alliant Energy Corporation,Utilities,Electric Utilities,73.86,0.68,70.23,-4.91,338235,0.12,19156452648,258940796,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:PTRN,PTRN,"Pattern Group, Inc. Class A",Commercial Services,Advertising/Marketing Services,23.31,-1.85,21.5687,-7.47,232754,0.16,4118893583,40845590,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:RETO,RETO,"ReTo Eco-Solutions, Inc. Class A",Non-Energy Minerals,Other Metals/Minerals,10.37,-66.54,9.02,-13.02,418574,0.39,59362181,,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:SNDK,SNDK,Sandisk Corporation,Electronic Technology,Computer Peripherals,101.12,12.27,105.59,4.42,13141151,0.13,115106394141,1123334774,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:SWBI,SWBI,"Smith & Wesson Brands, Inc.",Electronic Technology,Aerospace & Defense,16.43,3.86,17.7798,8.22,313852,0.52,884486831,51960675,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:SXTC,SXTC,"China Sxt Pharmaceuticals, Inc. Class A",Health Technology,Pharmaceuticals: Major,3.1,-1.27,4.8,54.84,2386626,11.05,2129008,,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:SXTP,SXTP,"60 Degrees Pharmaceuticals, Inc.",Health Technology,Biotechnology,3.745,-3.73,4.3,14.82,814201,6.5,2399271,,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NASDAQ:WLTH,WLTH,Wealthfront Corporation,Technology Services,Packaged Software,9.56,-7.63,10.05,5.13,224546,0.1,1493046795,105636182,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:CHPT,CHPT,"ChargePoint Holdings, Inc.",Producer Manufacturing,Electrical Products,8.44,-4.74,9.67,14.57,364923,0.24,226616731,23721568,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:GWRE,GWRE,"Guidewire Software, Inc.",Technology Services,Information Technology Services,151.1,-1.24,132.79,-12.12,507422,0.41,12485573574,81917018,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:NRG,NRG,"NRG Energy, Inc.",Utilities,Electric Utilities,102.9,1.1,97.0,-5.73,984285,0.3,21611190071,200216589,
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:PATH,PATH,"UiPath, Inc. Class A",Technology Services,Packaged Software,11.41,-4.12,9.98,-12.53,15029219,0.34,5946386245,398721264,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:PD,PD,"PagerDuty, Inc.",Technology Services,Packaged Software,14.69,-1.74,16.35,11.3,434056,0.29,1155366602,71024241,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:S,S,"SentinelOne, Inc. Class A",Technology Services,Packaged Software,26.58,3.71,30.13,13.36,4463892,0.45,9251145659,325009785,amc
+2026-12-03,2026-12-04T00:22:57+00:00,false,NYSE:VEEV,VEEV,Veeva Systems Inc. Class A,Technology Services,Packaged Software,267.48,-1.73,245.9878,-8.04,459972,0.28,43307379534,147832631,amc
