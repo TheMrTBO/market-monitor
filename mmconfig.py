@@ -253,7 +253,7 @@ def check():
             and "{d}" in bd.get("cell_tip", "") and "{n}" in bd.get("cell_tip", "") and "{s}" in bd.get("cell_ep", "") and "{d}" in bd.get("cell_none", "") and bd.get("cell_touch") and "{g}" in bd.get("day_title", "") and bd.get("day_loading") and bd.get("day_own")
             and "{r}" in bd.get("rank_tip", "") and bd.get("rank_up_tip") and "{n}" in bd.get("moves_label", "") and "{n}" in bd.get("moves_in", "")
             and "{n}" in bd.get("moves_out", "") and bd.get("moves_none") and bd.get("gone_note") and "{n}" in bd.get("gone_label", "")
-            and bd.get("theme_tag") and bd.get("theme_tip") and bd.get("theme_in") and bd.get("theme_in_tip") and bd.get("howto") and ints("rows_max", "row_tickers") and bd.get("in9") and ints("moves_names") and isinstance(bd.get("groups_word"), list) and len(bd["groups_word"]) == 2
+            and bd.get("theme_tag") and bd.get("theme_tip") and bd.get("theme_in") and bd.get("theme_in_tip") and bd.get("open_group") and bd.get("howto") and ints("rows_max", "row_tickers") and bd.get("in9") and ints("moves_names") and isinstance(bd.get("groups_word"), list) and len(bd["groups_word"]) == 2
             and "{n}" in bd.get("more_rows", "") and bd.get("less_rows") and "{z}" in bd.get("copy_zone", "") and bd.get("view_grid") and bd.get("view_map") and bd.get("view_tip")
             and isinstance(bd.get("help"), list) and bd["help"] and all(isinstance(x, str) and " : " in x for x in bd["help"])
             and all(bd.get(k) for k in ("gone_title", "first_label", "filter_label", "filter_all", "tip_cells", "tip_rank", "tips_phase_title"))
@@ -261,7 +261,7 @@ def check():
             and all(v.get("title") and isinstance(v.get("text"), list) and v["text"] for v in bd.get("tips", {}).values())):
         errors.append("display.sectors.map.board : grille de convergence attendue (grid_sessions 1-63, grid_legend ({n}), cell_tip ({d}, {n}), cell_ep ({s}), "
                       "cell_none ({d}), cell_touch, day_title ({g}), day_loading, day_own, rank_tip ({r}), rank_up_sessions, rank_up_pts > 0, rank_up_tip, moves_sessions, moves_label / moves_in / moves_out ({n}), "
-                      "moves_none, gone_sessions, gone_max, gone_note, gone_label ({n}), theme_tag, theme_tip, theme_in, theme_in_tip, howto, rows_max, row_tickers, in9, "
+                      "moves_none, gone_sessions, gone_max, gone_note, gone_label ({n}), theme_tag, theme_tip, theme_in, theme_in_tip, open_group, howto, rows_max, row_tickers, in9, "
                       "more_rows ({n}), less_rows, copy_zone ({z}), view_grid, view_map, view_tip, help (paragraphes « Titre : texte »), gone_title, first_label, filter_label, filter_all, tip_cells, "
                       "tip_rank, tips_phase_title, tips (lo, rev, both, neuf, gone, moves, cells, rank, detail : title, text))")
     zk, pk = {"rev", "both", "neuf"}, [x.get("key") for x in load("display").get("phases", {}).get("phase", [])]
@@ -287,6 +287,9 @@ def check():
     tp = load("display").get("ticker_popup", {})
     if not (tp.get("range") in ("3M", "6M", "YTD", "1A", "2A", "5A", "Tout") and all(tp.get(k) for k in ("loading", "no_index", "not_found", "no_chart", "fiche", "fiche_tip", "close", "prev", "next")) and "{d}" in tp.get("mark", "")):
         errors.append("display.ticker_popup : range (3M, 6M, YTD, 1A, 2A, 5A, Tout) et libellés (loading, no_index, not_found, no_chart, fiche, fiche_tip, close, prev, next, mark ({d})) attendus")
+    wz = tp.get("wheel_zoom", ["pop"])
+    if not (isinstance(wz, list) and set(wz) <= {"pop", "sec", "tk", "pm", "price"}):
+        errors.append("display.ticker_popup.wheel_zoom : liste parmi pop, sec, tk, pm, price (graphiques où la molette seule zoome)")
     tt, tf = tp.get("trend", {}), tp.get("find", {})
     tt_need = ("stock", "ind", "sec", "conv", "conv_none", "conv_tip", "conv_n", "nine", "nine_n", "nine_strong", "nine_last", "leader", "go_ind", "go_ind_tip")
     if not (all(isinstance(tt.get(k), str) and tt[k] for k in tt_need) and "{n}" in tt.get("conv_n", "") and "{w}" in tt.get("nine_n", "")
@@ -307,7 +310,7 @@ def check():
     if not (all(mt.get(k) for k in mk_need) and isinstance(mt.get("repeat"), list) and len(mt["repeat"]) == 2):
         errors.append("sources.tv_breadth.breakouts.marks_text : libellés des repères attendus (" + ", ".join(mk_need) + ", repeat [singulier, pluriel])")
     tt = load("display")["sectors"]["kpis"].get("tiles_text", {})
-    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
+    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("tq_unit"), list) and len(tt["tq_unit"]) == 2 and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
         errors.append("display.sectors.kpis.tiles_text : libellés des cases 9M attendus (bo9, bo9_none, bo9_ext [singulier, pluriel], bo9_kw, bo9_own, t9, t9_none, t9_loading, t9_sub, t9_kw)")
     et = load("etf_themes")
     if not (isinstance(et.get("etfs"), dict) and len(et["etfs"]) >= 5 and all(isinstance(v, str) and v for v in et["etfs"].values())

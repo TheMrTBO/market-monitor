@@ -46,7 +46,7 @@ views = [["etf", "ETF"], ["tv", "TradingView"]]
 # de 1 en `rotation_window` séances ; pas les rangs : un classement est à somme nulle, ▲ et ▼ s'y équilibrent toujours) ·
 # stk : actions retenues au TI65 > 1 (série calculée par fetch_industries.py). Ordre d'affichage = ordre de la liste.
 tiles = ["ind", "rot", "tq"]   # 06/12/2026 : tq (Thèmes qui durent, avec leurs noms) ajoutée ; bo9 et t9 retirés (doublons de « Ce matin » et des blocs, sans avance mesurée ; réactivables) ; audit du 31/10/2026 : 6 → 4 cases (avant : "sec", "ind", "rot", "rr", "stk", "th") ;
-tiles_text = { bo9 = "9M à regarder", bo9_none = "pas de repères pour cette séance", bo9_ext = ["étendu", "étendus"], bo9_kw = "bougie forte", bo9_own = "actions retenues, calcul maison", t9 = "Groupes en convergence", t9_none = "pas de liste 9M", t9_loading = "chargement…", t9_sub = "{n} {r}", t9_kw = "{k} titres et {p} % en {w} s", tq = "Thèmes qui durent", tq_none = "aucun ce jour", tq_more = "+{n}", tq_first = "à regarder en premier", tq_after = "{p} : {z} d'abord" }   # cases 9M (01/11/2026)
+tiles_text = { bo9 = "9M à regarder", bo9_none = "pas de repères pour cette séance", bo9_ext = ["étendu", "étendus"], bo9_kw = "bougie forte", bo9_own = "actions retenues, calcul maison", t9 = "Groupes en convergence", t9_none = "pas de liste 9M", t9_loading = "chargement…", t9_sub = "{n} {r}", t9_kw = "{k} titres et {p} % en {w} s", tq = "Thèmes qui durent", tq_none = "aucun ce jour", tq_more = "+{n} autres", tq_first = "à regarder en premier", tq_after = "{p} : {z} d'abord", tq_unit = ["groupe", "groupes"] }   # cases 9M (01/11/2026)
 # secteurs, actions TI65 > 1 : même mesure que les industries ; ratio de rotation : mêmes entrées / sorties que « rot » ; thèmes
 # chauds : « chaud » seul sans avance mesurée. bo9 : 9M à regarder (bougie forte pas étendue) ; t9 : Thèmes 9M (sectors.actifs nine_*)
 # th (thèmes chauds de config/themes.toml, 27/10/2026), sec, rr, stk : toujours disponibles en les remettant dans la liste
@@ -178,6 +178,7 @@ gone_max = 4
 gone_note = "47 % des groupes sortis reviennent sous 20 séances (2008-2025)"
 gone_label = "sorti il y a {n} s"
 theme_tag = "thème"
+open_group = "Ouvrir le groupe ›"   # détail d'une ligne de la Convergence : ses actions une par une dans le Classement (06/12/2026)
 # 06/12/2026 : un thème suivi dont tous les membres sont des actions retenues d'un même groupe affiché dans une zone n'a pas sa
 # propre ligne (doublon : ses titres en 9M sont déjà dans la ligne du groupe) ; il reste en étiquette dans la ligne du groupe.
 theme_in = "thème {n}/{m}"           # nom complet, titres et zone du panier dans la bulle (theme_in_tip)
@@ -324,6 +325,7 @@ copy = "Copier"
 
 [ticker_popup]
 # Fenêtre graphique d'un ticker (01/11/2026) : titres du tableau par zone et du bloc 9M
+wheel_zoom = ["pop", "sec"]   # graphiques où la molette seule zoome (pop = fenêtre, sec = Classement de Secteurs, 06/12/2026) ; ailleurs Ctrl / ⌘ + molette
 range = "6M"                  # préréglage à l'ouverture (3M, 6M, YTD, 1A, 2A, 5A, Tout) ; 6M depuis le 03/11/2026 (demande de l'utilisateur ; molette = zoom)
 loading = "chargement…"
 no_index = "index des tickers indisponible"

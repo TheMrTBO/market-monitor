@@ -384,6 +384,7 @@
   .secmap tr.zd > td { padding: 0 0 6px; } .secmap .zdi { padding: 10px 14px 12px; margin: 2px 0 6px; background: var(--panel2); border-radius: 8px; white-space: normal; text-align: left; }
   .secmap .zdi .mbr { cursor: default; padding-left: 0; padding-right: 0; }
   .secmap .zdh { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; }
+  .secmap .zdh .zgo { margin-left: auto; border: 1px solid var(--up); background: var(--upbg); color: var(--up); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; min-height: 30px; }   /* Ouvrir le groupe (06/12/2026) */
   .secmap .zdh .mi-x { border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; min-width: 32px; min-height: 28px; }
   /* zones de la grille : couleur par zone (--zc), en-têtes, filtres (02/11/2026) */
   /* « Ce matin » (02/11/2026) */
@@ -733,9 +734,17 @@
   .irow { height: 26px; } .irow .rec { line-height: 14px; padding-top: 0; padding-bottom: 0; } .g3 { height: 14px; }
   .kpi .val { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .kpi .ksub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-  .kpi .tqn { flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: 12px; line-height: 16px; }   /* Thèmes qui durent : noms à droite */
-  .kpi[data-sk=tq] .body { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-  .kpi .tqn div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kpi .tqn b { font-weight: 600; } .kpi .tqn .tqc { color: var(--muted); font-weight: 400; }
+  /* Thèmes qui durent (06/12/2026) : couleur de la zone de la Convergence (--up), noms en liste à droite, pied selon la phase */
+  .kpi[data-sk=tq] { --zc: var(--up); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--zc) 70%, transparent); }
+  .kpi[data-sk=tq] .body { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+  .kpi[data-sk=tq] .val { color: var(--zc); }
+  .kpi .tqn { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 16px; }
+  .kpi .tqn div { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+  .kpi .tqn i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--zc); }
+  .kpi .tqn b { font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .tqn .tqc { flex: none; min-width: 18px; text-align: center; font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 6px; color: var(--zc); background: color-mix(in srgb, var(--zc) 16%, transparent); }
+  .kpi .tqf { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; }
+  .kpi .tqf .tqd { flex: none; width: 8px; height: 8px; border-radius: 2px; } .kpi .tqf.on { color: var(--zc); font-weight: 600; }
   .kpi .body { display: grid; grid-template-columns: minmax(0, 1fr) 44%; align-items: end; gap: 8px; }
   .kpi svg.spark { width: 100%; height: 34px; margin-bottom: 3px; }
   .kidx .rows { display: grid; gap: 2px; margin-top: 6px; }
@@ -2648,7 +2657,8 @@
     if (isPrice(kind)) cv.addEventListener('wheel', e => withCtx(kind, () => {   // seuls les graphiques de prix zooment
       // molette verticale seule = défilement de la page ; Ctrl / ⌘ + molette (ou pincement du trackpad) = zoom ; molette horizontale = déplacement
       // fenêtre graphique (03/11/2026) : rien à faire défiler derrière, la molette seule zoome
-      if (kind !== 'pop' && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { wheelHint(cv); return; }
+      // 06/12/2026 : graphique du Classement (sec) comme la fenêtre, si [ticker_popup] wheel_zoom le contient (demande de l'utilisateur)
+      if (!(CFG.ticker_popup.wheel_zoom || ['pop']).includes(kind) && !e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) >= Math.abs(e.deltaX)) { wheelHint(cv); return; }
       e.preventDefault();
       const r = cv.getBoundingClientRect(), pw = r.width - PAD.l - PAD.r, k = e.deltaMode === 1 ? 33 : 1;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { panBars(e.deltaX * k / (pw / (vp.to - vp.from + 1))); return; }
@@ -3341,8 +3351,10 @@
   function goInd(k) {                                  // actions d'une industrie dans le Classement (Réveil, carte des thèmes)
     const I = IND.industries.find(x => x.k === k); if (!I) return;
     if (secView !== 'tv') { secView = 'tv'; store.set('mm.secview', 'tv'); }
+    if (!listOpen) { listOpen = true; foldSet('list', true); }   // Classement replié : déplié pour montrer les actions (06/12/2026)
     tvNav = { lvl: 'stk', sec: I.sec, ind: I.k }; tvSave(); secSel = null; $('view-sec').classList.remove('detail'); renderSectors();
-    const t = $('secTable'); if (t && t.scrollIntoView && typeof window.scrollTo === 'function' && t.getBoundingClientRect && t.getBoundingClientRect().top > window.innerHeight) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const t = $('secSplit') || $('secTable');            // haut du Classement (fil, liste et graphique), s'il est hors de l'écran
+    if (t && t.scrollIntoView && typeof window.scrollTo === 'function' && t.getBoundingClientRect && (t.getBoundingClientRect().top > window.innerHeight || t.getBoundingClientRect().top < 0)) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
   function goAct(key) {                                // ouvre Leaders actifs (tous, ou ceux d'un groupe), sélection remise à zéro
     actGrp = key || null; actAll = false; secSel = null;
@@ -3899,6 +3911,9 @@
     const ZN = { rev: MP.zones.reveil, both: MP.zones.lasting, neuf: BD.neuf_label }, ZT = { rev: MP.zone_notes.reveil, both: MP.zone_notes.lasting, neuf: BD.notes.neuf };
     const tOf = m => m ? m.t.slice().sort((a, b) => strong.has(b) - strong.has(a) || (last.get(b) ?? -1) - (last.get(a) ?? -1) || (a < b ? -1 : 1)) : [];   // bougie forte, puis 9M le plus récent
     const chip = s => `<span class="mb-t${strong.has(s) ? ' ok' : ''}" role="button" tabindex="0" data-pop="${escA(s)}" title="${escA([tpl(MT.chip_tip, { s }), themesOf(s).join(', ')].filter(Boolean).join(' · '))}">${escH(s)}${strong.has(s) ? ' ▲' : ''}</span>`;
+    // 06/12/2026 : ouvrir le groupe dans le Classement (ses actions une par une) ; thème suivi : ses leaders s'il est chaud ou neuf
+    const openBtn = o => o.th ? (o.x.hot || o.x.neuf ? `<button type="button" class="go zgo" data-actg="${escA(o.x.g.key)}">${escH(MT.go_leaders)}</button>` : '')
+      : `<button type="button" class="go zgo" data-actind="${escA(o.x.g.k)}">${escH(BD.open_group)}</button>`;
     const detail = o => {
       const x = o.x, m = o.m, n = x.g.n, key = x.g.key, t = tOf(m);
       const ag = m && m.n >= AC.nine_min ? ageOf(key) : null, bi = ag ? BD.age_buckets.filter(b => ag.a > b).length : 0;
@@ -3966,7 +3981,7 @@
         `<td class="n"><span class="gn"><b>${escH(x.g.k)}</b>${o.th ? `<span class="mb-tt" title="${escA(BD.theme_tip)}">${escH(BD.theme_tag)}</span>` : ''}${(o.thIn || []).map(q => `<span class="mb-tt" title="${escA(tpl(BD.theme_in_tip, { k: q.x.g.k, n: q.m ? q.m.n : 0, m: q.x.g.n, t: q.m ? q.m.t.join(', ') : '—', z: ZN[q.cl] || q.cl }))}">${escH(tpl(BD.theme_in, { k: q.x.g.k, n: q.m ? q.m.n : 0, m: q.x.g.n }))}</span>`).join('')}${badge}</span>` +
         `<span class="gt">${rankHtml(o)}<span class="sep">·</span><span class="mb-c">${m ? m.n : 0} / ${n}<span class="in9"> ${escH(BD.in9)}</span></span>${chips ? `<span class="sep sep2">·</span>${chips}` : ''}</span></td>${tds(key)}</tr>` +
         (zoneDay && zoneDay.startsWith(key + '|') ? dayPanel(o, +zoneDay.slice(key.length + 1)) : '') +
-        (sel ? `<tr class="zd"><td colspan="${gks.length + 1}"><div class="zdi"><div class="zdh"><b>${escH(x.g.k)}${tipI('conv_detail', x.g.k)}</b><button type="button" class="mi-x" data-mapsel="" aria-label="${escA(MT.close)}">✕</button></div>${detail(o)}</div></td></tr>` : '');   // détail sous la ligne
+        (sel ? `<tr class="zd"><td colspan="${gks.length + 1}"><div class="zdi"><div class="zdh"><b>${escH(x.g.k)}${tipI('conv_detail', x.g.k)}</b>${openBtn(o)}<button type="button" class="mi-x" data-mapsel="" aria-label="${escA(MT.close)}">✕</button></div>${detail(o)}</div></td></tr>` : '');   // détail sous la ligne
     };
     const byN = (a, b) => (b.m ? b.m.n : 0) - (a.m ? a.m.n : 0) || b.py - a.py;
     const order = PR ? PR.order : BD.default_order;
@@ -4141,11 +4156,14 @@
         const PR = pk ? (MP.board.phase_rule || []).find(x => x.phases.includes(pk)) || null : null, first = PR ? PR.order[0] : null;
         const ZN = { rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
         const note = !first ? '' : first === 'both' ? TT.tq_first : tpl(TT.tq_after, { p: PHK[pk] ? PHK[pk].name : pk, z: ZN[first] || first });
+        // pied : zone à regarder d'abord selon la phase ; mise en avant (couleur de la zone) quand c'est Thème qui dure, sinon pastille de la phase
+        const foot = !note ? '' : first === 'both' ? `<div class="g3 tqf on"><span>▲ ${escH(note)}</span></div>`
+          : `<div class="g3 tqf"><span class="tqd" style="background:${escA(PHK[pk] ? PHK[pk].color : 'var(--faint)')}"></span><span>${escH(note)}</span></div>`;
         // noms à droite (à la place de la courbe), un par ligne, avec leur nombre de titres en 9M ; le reste en « +n » sous le chiffre
-        const nm = o => `<div title="${escA(o.x.g.k + ' : ' + (o.m ? o.m.t.join(', ') : ''))}"><b>${escH(o.x.g.k)}</b> <span class="tqc">${o.m ? o.m.n : 0}</span></div>`;
+        const nm = o => `<div title="${escA(o.x.g.k + ' : ' + (o.m ? o.m.t.join(', ') : ''))}"><i></i><b>${escH(o.x.g.k)}</b><span class="tqc">${o.m ? o.m.n : 0}</span></div>`;
         const names = L.length ? `<div class="tqn">${L.slice(0, 3).map(nm).join('')}</div>` : '';
         const sub = !L.length ? escH(TT.tq_none) : L.length > 3 ? escH(tpl(TT.tq_more, { n: L.length - 3 })) : '';
-        return [lbl, String(L.length), sub, names, { html: note ? `<div class="g3 gflow"><span>${escH(note)}</span></div>` : '', rec: 0 }];
+        return [lbl, String(L.length), sub || escH(L.length > 1 ? TT.tq_unit[1] : TT.tq_unit[0]), names, { html: foot, rec: 0 }];
       },
       stk: () => {
         const v = K.stk ? K.stk[e] : null, b = K.stk && past >= 0 ? K.stk[past] : null;
@@ -4433,7 +4451,7 @@
     // tableau du marché (groupes de tout le marché) sur la carte des secteurs et sur celle de tous les groupes ; secMap : les lignes
     // y sont des groupes mais les points des secteurs (toucher une ligne = son secteur en avant)
     const tabInd = lvl === 'sec' || allInd, secMap = lvl === 'sec', tItems = tabInd ? D.ind : items, tLvl = tabInd ? 'ind' : lvl, scope = tabInd ? 'ind:*' : lvl + ':' + (lvl === 'stk' ? tvNav.ind : tvNav.sec);
-    rrgTabInd = secMap;
+    rrgTabInd = secMap; rrgTabMkt = tabInd;   // rrgTabMkt : le tableau affiche la vue du marché (rrgView), boutons compris
     // vue du tableau : une pour la liste du marché (carte des secteurs), une autre dans un secteur ou une industrie (Tous par défaut :
     // Pistes y filtre presque tout, on y revoyait la seule ligne déjà touchée — retour du 21/10/2026)
     const VW = tabInd ? rrgView : rrgViewIn;
@@ -4589,7 +4607,7 @@
   }
   const RVS = ['conf', 'pist', 'chg', 'all'], rvGet = (k, d) => RVS.includes(store.get(k)) ? store.get(k) : d;
   let rrgView = rvGet('mm.rrgview', RRG.default_view), rrgViewIn = rvGet('mm.rrgviewin', RRG.default_view_in), rrgAll = false;   // vues du tableau : marché / dans un secteur ou une industrie
-  let rrgTabInd = false, rrgTabHot = null;           // tableau des industries sur la carte des secteurs : industrie touchée (son secteur est rrgHot)
+  let rrgTabInd = false, rrgTabMkt = false, rrgTabHot = null;           // tableau des industries sur la carte des secteurs : industrie touchée (son secteur est rrgHot)
   $('rrgTab').addEventListener('keydown', ev => {      // clavier : Entrée / Espace sur une ligne = toucher ; le focus reste sur la ligne redessinée
     if (ev.key !== 'Enter' && ev.key !== ' ') return; const t = ev.target.closest && ev.target.closest('tr[data-mv]'); if (!t) return;
     ev.preventDefault(); ev.stopPropagation(); const k = t.dataset.mv; t.click();   // stop : pas le raccourci Entrée du classement
@@ -4599,7 +4617,7 @@
   $('rrgTab').addEventListener('click', ev => {        // vue ; « Voir les N autres » ; une ligne : met le point en avant, à nouveau : l'ouvre
     const t = ev.target.closest('[data-rtog]'); if (t && t.dataset.rtog) { rrgTabOpen = !rrgTabOpen; store.set('mm.rrgtab', rrgTabOpen ? '1' : '0'); drawRrg(rrgE); return; }
     const v = ev.target.closest('[data-rv]'); if (v && v.dataset.rv) {
-      if (rrgTabInd) { rrgView = v.dataset.rv; store.set('mm.rrgview', rrgView); } else { rrgViewIn = v.dataset.rv; store.set('mm.rrgviewin', rrgViewIn); }
+      if (rrgTabMkt) { rrgView = v.dataset.rv; store.set('mm.rrgview', rrgView); } else { rrgViewIn = v.dataset.rv; store.set('mm.rrgviewin', rrgViewIn); }
       rrgAll = false; rrgHot = null; rrgTabHot = null; drawRrg(rrgE); return; }
     const m = ev.target.closest('[data-rall]'); if (m && m.dataset.rall) { rrgAll = true; drawRrg(rrgE); return; }
     const b = ev.target.closest('[data-mv]'); if (!b || !b.dataset.mv) return;
@@ -4874,7 +4892,9 @@
     mapSel = t.dataset.mapsel !== mapSel ? t.dataset.mapsel : null; renderSecKpis(); });
   // tableau par zone : repli, copie (tout ou une zone), un titre = sa fenêtre graphique, une ligne = son point sur la carte
   function zoneAct(t) {
-    const b = t.closest('[data-pop],[data-zonefold],[data-zcopy],[data-mapother],[data-zoneall],[data-otheropen],[data-zview],[data-zfilter],[data-zday],[data-mapsel]'); if (!b) return false;
+    const b = t.closest('[data-pop],[data-zonefold],[data-zcopy],[data-mapother],[data-zoneall],[data-otheropen],[data-zview],[data-zfilter],[data-zday],[data-mapsel],[data-actind],[data-actg]'); if (!b) return false;
+    if (b.dataset.actind != null) { goInd(b.dataset.actind); return true; }   // « Ouvrir le groupe » : ses actions dans le Classement
+    if (b.dataset.actg != null) { goAct(b.dataset.actg); return true; }
     if (b.dataset.pop != null) { openPop(b.dataset.pop, b.dataset.popd, popListAt(b, $('secZone'))); return true; }   // depuis la liste d'un jour : ce jour en pointillé
     if (b.dataset.zonefold != null) { zoneOpen = !zoneOpen; foldSet('zone', zoneOpen); renderSecKpis(); return true; }
     if (b.dataset.zcopy != null) { copyTickers(b, b.dataset.zcopy === 'all' ? zoneSyms : b.dataset.zcopy.split(',')); return true; }

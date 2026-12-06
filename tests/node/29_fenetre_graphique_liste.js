@@ -70,7 +70,9 @@ A.L.secBo.click({target:{closest:()=>el}});
 let pv=false; A.L.popCanvas.wheel({deltaY:120,deltaX:0,deltaMode:0,ctrlKey:false,metaKey:false,clientX:400,preventDefault(){pv=true;}});
 ok('molette seule dans la fenêtre : zoom (événement pris)',pv===true);
 let ps=false; A.L.secCanvas.wheel({deltaY:120,deltaX:0,deltaMode:0,ctrlKey:false,metaKey:false,clientX:400,preventDefault(){ps=true;}});
-ok('molette seule sur le graphique de l\'onglet : la page défile (inchangé)',ps===false);
+ok('molette seule sur le graphique du Classement : zoom comme la fenêtre (06/12/2026, [ticker_popup] wheel_zoom)',ps===true&&A.sb.MM_CONFIG.ticker_popup.wheel_zoom.includes('sec'));
+let pt=null; if(A.L.tkCanvas){pt=false;A.L.tkCanvas.wheel({deltaY:120,deltaX:0,deltaMode:0,ctrlKey:false,metaKey:false,clientX:400,preventDefault(){pt=true;}});}
+ok('molette seule sur un graphique hors liste (onglet Tickers) : la page défile (Ctrl / ⌘ pour zoomer)',pt!==true);
 
 console.log(bad?`\n${bad} échec(s)`:'\nOK');
 process.exit(bad?1:0);

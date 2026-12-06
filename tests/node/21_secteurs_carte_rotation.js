@@ -258,5 +258,9 @@ ok('✕ : barre de recherche vidée (liste mémorisée mm.srch vide)',lsT['mm.sr
   ok('fil de la carte « Secteurs » : carte et liste des secteurs',/· secteurs · /.test(G.$('rrgWhat')._t)&&curLvl(G)==='0'&&/data-up="sec" class="on"/.test(navG()));
   G.L.rrgNav.click({target:{closest:()=>({dataset:{up:'all',sec:''}})}});
   ok('fil de la carte « Groupes » : tous les groupes, liste au niveau Groupes (Tous)',/tout le marché/.test(G.$('rrgWhat')._t)&&curLvl(G)==='1'&&JSON.parse(lsG['mm.tvnav']).sec==='all');
+  // boutons de vue du tableau sur la carte des groupes (bug du 06/12/2026 : le choix allait à la vue « dans un secteur »)
+  const rvG=v=>G.L.rrgTab.click({target:{closest:sel=>sel==='[data-rv]'?{dataset:{rv:v}}:null}}), onV=()=>(G.$('rrgTab')._h.match(/data-rv="(\w+)" class="on"/)||[])[1];
+  rvG('conf'); const v1=onV(); rvG('chg'); const v2=onV(); rvG('pist'); const v3=onV();
+  ok('carte des groupes : Confirmés, Changements, Pistes changent la vue du tableau (mémorisée mm.rrgview)',v1==='conf'&&v2==='chg'&&v3==='pist'&&lsG['mm.rrgview']==='pist',[v1,v2,v3].join(','));
   ok('tableau du marché sous la carte des groupes : des groupes, aucune ligne de secteur',/<tr data-mv=/.test(G.$('rrgTab')._h)&&[...G.$('rrgTab')._h.matchAll(/<tr data-mv="([^"]+)"/g)].every(m=>IND.industries.some(x=>x.k===m[1].replace(/&amp;/g,'&'))),nG); }
 if(bad) console.log('Error : '+bad+' contrôle(s) en échec');
