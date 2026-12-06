@@ -2521,7 +2521,8 @@
   }
   function setHover(i, kind, e) {
     hover = i;
-    if (kind === 'sec' || kind === 'secscore' || kind === 'secbrd') { drawPrice(cvSec); drawSecScore(); drawSecBreadth(); secOverlay(); renderSecKpis(i >= 0 && T[i] ? T[i] : null); }
+    // graphique du Classement : le survol reste dans le graphique (06/12/2026, demande de l'utilisateur) ; seule la frise change la séance des cases et des blocs
+    if (kind === 'sec' || kind === 'secscore' || kind === 'secbrd') { drawPrice(cvSec); drawSecScore(); drawSecBreadth(); secOverlay(); }
     else if (kind === 'tk' || kind === 'tkscore') { drawPrice(cvTk); drawTkScore(); tkOverlay(); } else if (kind === 'pop') { drawPrice(cvPop); popOverlay(); } else if (kind === 'pm') { drawPrice(cvPm); pmOverlay(); } else { drawAll(); highlightRow(); updateLegend(); scheduleKpis(); }
     const finger = e && e.pointerType === 'touch';
     if (i < 0 || (kind === 'price' && !finger)) { tip.style.display = 'none'; return; }   // prix à la souris : valeurs dans la légende
