@@ -516,7 +516,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
 - **Frise temporelle** (Secteurs / TradingView, sous les cases) : bande des phases de marché seule (demande du 27/10/2026 ; la
   courbe Industries TI65 > 1 est retirée, la case du même nom la donne) ; survol souris ou
   glisser au doigt = cases, flux et carte de rotation à cette séance (aperçu, comme le survol du MM) ; clic ou doigt levé = la
-  séance devient celle de « Stats du » (`showDate`, le classement suit). `touch-action: pan-y` : la page défile toujours à la verticale.
+  séance devient celle de « Stats du » (`showDate`, le classement suit). `touch-action: pan-y` : la page défile toujours à la verticale. Le survol du **graphique du Classement** ne change plus la séance des cases et des blocs (06/12/2026, `setHover`) : seule la frise fait un aperçu.
 - **Carte de rotation** (retirée de la page le 27/10/2026, remise le 03/11/2026 : `shown = true`, fin d'onglet, repliée par défaut) (type RRG, Secteurs / TradingView) : chaque secteur (ou industrie du secteur filtré) placé par sa force
   relative au **marché** (x = 100 × TI65 de indice ÷ marché) et son accélération (y = 100 × x / x d'il y a `momentum` séances),
   traînée sur `trail` séances, taille = volume en dollars relatif au marché ; zones Meneur / S'affaiblit / En retard / S'améliore

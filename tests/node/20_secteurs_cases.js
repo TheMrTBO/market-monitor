@@ -138,12 +138,12 @@ sk(A,'sec');
 ok('Ratio puis Secteurs : seul Secteurs actif, filtre « entrées » levé',onNow()==='sec'&&rows(A).length===nAbS(),onNow());
 sk(A,'sec');
 ok('case active touchée : plus aucune case active',onNow()===''&&ls['mm.tvabove']==='0');
-// survol du graphique : les cases suivent la séance survolée, puis reviennent à la séance du classement
+// survol du graphique du Classement : la séance des cases ne bouge pas (06/12/2026 ; seule la frise fait un aperçu)
 const note0=strip(A.$('secKpiNote')._t);
 A.L.secCanvas.pointermove({clientX:200,clientY:50,pageX:200,pageY:50,pointerType:'mouse'});
 const note1=strip(A.$('secKpiNote')._t);
 A.L.secCanvas.mouseleave({});
-ok('survol : « Survol : <séance> », puis retour à la séance du classement',/^Séance du /.test(note0)&&/^Survol : /.test(note1)&&strip(A.$('secKpiNote')._t)===note0,note1);
+ok('survol du graphique : séance des cases inchangée (pas de « Survol : »)',/^Séance du /.test(note0)&&note1===note0&&strip(A.$('secKpiNote')._t)===note0,note1);
 if(bad) console.log('Error : '+bad+' contrôle(s) en échec');// --- cases par défaut depuis l'audit du 31/10/2026 : Industries, Rotation, 9M à regarder (sans liste 9M : absente), Thèmes 9M
 { const D0=boot({},{tiles:false}); tab(D0); view(D0,'tv');
   const ks0=[...D0.$('secKpis')._h.matchAll(/data-sk="(\w+)"/g)].map(m=>m[1]).join(',');
