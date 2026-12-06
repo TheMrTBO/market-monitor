@@ -220,6 +220,11 @@ ok('pionniers, ⚑ et ◆ absents du bloc (information au survol)',!/Pionniers/.
     ok('thème contenu dans un groupe en zone : pas de ligne à part, étiquette « '+lab+' » dans la ligne du groupe',!hz.includes('data-mapsel="t:TestDedans"')&&rowG.includes(lab)&&rowG.includes('Thème suivi TestDedans'),strip(rowG).slice(0,160));
     ok('aucun ticker perdu : les 9M du thème sont dans la ligne du groupe',pick.every(x=>rowG.includes(`data-pop="${x}"`)));
     ok('thème qui déborde du groupe (un membre ailleurs) : garde sa propre ligne',hz.includes('data-mapsel="t:TestDebord"')); }
+  // 06/12/2026 : « Ouvrir le groupe » dans le détail d'une ligne → ses actions une par une dans le Classement (déplié)
+  { const O=bootN(days), dh=det(O), kq=cand.g.k.replace(/&/g,'&amp;');
+    ok('détail d\'une ligne : bouton « '+BD.open_group+' »',dh.includes(`data-actind="${kq}"`)&&dh.includes(BD.open_group));
+    zc(O,{actind:cand.g.k});
+    ok('« Ouvrir le groupe » : Classement au niveau des actions du groupe',new RegExp(`data-lvl="2"[^>]*aria-current="page"[^>]*>${kq.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}`).test(O.$('secFilt')._h),strip(O.$('secFilt')._h).slice(0,120)); }
   // 06/12/2026 : case « Thèmes qui durent » = zone Thème qui dure de la Convergence (nombre, trois premiers noms) ; toucher = filtre.
   // Cas fabriqué : un groupe chaud à la séance, ses actions retenues en 9M → zone Thème qui dure
   { const T0=TV9.sb.TICKERS, ci=T0.cols.indexOf('ind'), ck=T0.cols.indexOf('kept'), cs=T0.cols.indexOf('s');

@@ -307,7 +307,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
   un autre ; `openPop(sym, mark, list)`) ; « ‹ n / N › » (`#popNav`, `popGo`, `popShow`) et ← → (ou ↑ ↓) au clavier passent d'un
   titre à l'autre sans fermer, en gardant la durée affichée (`popSpan` ; double-clic = retour au préréglage) ; ↑ ↓ du Classement
   inactifs pendant ce temps. Ouverte seule (recherche) : pas de navigation. **6 mois à l'ouverture** (`[ticker_popup] range`) ;
-  **molette seule = zoom** dans la fenêtre (ailleurs, Ctrl / ⌘ + molette ; la molette fait défiler la page).
+  **molette seule = zoom** dans la fenêtre et, depuis le 06/12/2026, dans le graphique du Classement de Secteurs (`[ticker_popup] wheel_zoom` = pop, sec) ; ailleurs, Ctrl / ⌘ + molette (la molette fait défiler la page).
   **Ligne de tendance** (`#popTr`, `popTrend`, 03/11/2026, `display.toml [ticker_popup.trend]`) : à la dernière séance, TI65 de
   l'action (sens, rang dans l'industrie, MM `trendShort`), rangs de son industrie (chaud / émergent) et de son secteur (`tkRanks`),
   zones de la Convergence des 9M de son industrie et de ses thèmes suivis (`mapAt`, même règle « délaissée » selon la phase ;
@@ -344,7 +344,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
      de la première zone de la phase (`groups_max`) ; toucher un titre = graphique avec le jour en pointillé, un groupe = ouvert dans
      la grille. Le croisement EP × groupe n'est pas testé à part (information).
   2. **Noms et comptes** : case « Groupes en convergence » (`tiles_text.t9`) = même compte que le bloc (`zoneAt` : industries, thèmes
-     suivis et neufs des zones), « dont N en Réveil délaissée » (case retirée de l'affichage le 06/12/2026, réactivable) ; thème suivi dont tous les membres sont des actions retenues d'un même groupe affiché dans une zone (`thHome`, index Tickers) : pas de ligne à part (`o.dup`, `zList`), étiquette `theme_in` dans la ligne du groupe (06/12/2026, aucun titre perdu) ; « 11 groupes » (`groups_word`) ; « groupe » défini dans la bulle.
+     suivis et neufs des zones), « dont N en Réveil délaissée » (case retirée de l'affichage le 06/12/2026, réactivable) ; thème suivi dont tous les membres sont des actions retenues d'un même groupe affiché dans une zone (`thHome`, index Tickers) : pas de ligne à part (`o.dup`, `zList`), étiquette `theme_in` dans la ligne du groupe (06/12/2026, aucun titre perdu) ; détail d'une ligne : « Ouvrir le groupe › » (`open_group`, `goInd` : Classement déplié au niveau de ses actions ; thème suivi chaud ou neuf : ses leaders) ; « 11 groupes » (`groups_word`) ; « groupe » défini dans la bulle.
   3. **Leaders actifs selon la phase** : déplié par défaut dans `[sectors.actifs] open_phases` (Expansion A, B, C, chaude), replié
      ailleurs avec `fold_note` ; un choix à la main est gardé par famille de phases (`mm.fold.act@exp` / `@def`).
   4. **Convergence allégée** : phrase de lecture retirée (dans « Ce matin » et la bulle), « Sur N séances » en une ligne (`moves_names`

@@ -178,6 +178,7 @@ gone_max = 4
 gone_note = "47 % des groupes sortis reviennent sous 20 séances (2008-2025)"
 gone_label = "sorti il y a {n} s"
 theme_tag = "thème"
+open_group = "Ouvrir le groupe ›"   # détail d'une ligne de la Convergence : ses actions une par une dans le Classement (06/12/2026)
 # 06/12/2026 : un thème suivi dont tous les membres sont des actions retenues d'un même groupe affiché dans une zone n'a pas sa
 # propre ligne (doublon : ses titres en 9M sont déjà dans la ligne du groupe) ; il reste en étiquette dans la ligne du groupe.
 theme_in = "thème {n}/{m}"           # nom complet, titres et zone du panier dans la bulle (theme_in_tip)
@@ -324,6 +325,7 @@ copy = "Copier"
 
 [ticker_popup]
 # Fenêtre graphique d'un ticker (01/11/2026) : titres du tableau par zone et du bloc 9M
+wheel_zoom = ["pop", "sec"]   # graphiques où la molette seule zoome (pop = fenêtre, sec = Classement de Secteurs, 06/12/2026) ; ailleurs Ctrl / ⌘ + molette
 range = "6M"                  # préréglage à l'ouverture (3M, 6M, YTD, 1A, 2A, 5A, Tout) ; 6M depuis le 03/11/2026 (demande de l'utilisateur ; molette = zoom)
 loading = "chargement…"
 no_index = "index des tickers indisponible"
