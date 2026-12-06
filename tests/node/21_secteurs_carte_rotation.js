@@ -30,6 +30,7 @@ function boot(ls,opts={}){
   sb.window=sb;vm.createContext(sb);
   for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   vm.runInContext('MM_CONFIG.sectors.rrg.shown=true;',sb);   // carte retirée de la page le 27/10/2026 (config shown = false) : testée réactivée
+  if(!opts.rrgDefault)vm.runInContext('MM_CONFIG.sectors.rrg.default_level="sec";',sb);   // contrôles écrits pour la carte des secteurs ; défaut « ind » depuis le 06/12/2026 : opts.rrgDefault
   if(opts.after)vm.runInContext(opts.after,sb);
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
@@ -40,6 +41,7 @@ let bad=0; const ok=(label,cond,extra)=>{ if(!cond)bad++; console.log((cond?'ok 
 const heads=A=>[...A.$('secHead')._h.matchAll(/<th[^>]*data-c="([^"]+)"[^>]*>(.*?)<\/th>/g)].map(m=>m[1]);
 const rows=A=>[...A.$('secRows')._h.matchAll(/<tr data-s="([^"]+)"[^>]*>(.*?)<\/tr>/g)].map(m=>({s:m[1].replace(/&amp;/g,'&'),h:m[2],cells:[...m[2].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(x=>strip(x[1]))}));
 const crumbs=A=>[...A.$('secFilt')._h.matchAll(/<button data-lvl="(\d)"[^>]*>(.*?)<\/button>/g)].map(m=>strip(m[2]));
+const curLvl=A=>((A.$('secFilt')._h.match(/<button data-lvl="(\d)"[^>]*aria-current="page"/)||[])[1]);   // niveau courant du fil (06/12/2026 : « Groupes » toujours affiché)
 const chips=A=>[...A.$('secChips')._h.matchAll(/<button data-(sec|above)="([^"]*)"([^>]*)>(.*?)<\/button>/g)].map(m=>({k:m[2].replace(/&amp;/g,'&'),on:/class="on"/.test(m[3]),t:strip(m[4])}));
 const tab=A=>A.L.tabs.click({target:{closest:()=>({dataset:{tab:'sec'}})}});
 const view=(A,v)=>A.L.secView.click({target:{closest:()=>({dataset:{v},disabled:false})}});
@@ -92,7 +94,7 @@ tapAt(A,X(far.p[0]),Y(far.p[1]));
 const lab=(CFG.sector_fr||{})[far.k]||far.k;
 ok('premier toucher sur un point : détail (nom, zone, force relative)',strip(A.$('rrgInfo')._h).startsWith(lab)&&/force relative/.test(strip(A.$('rrgInfo')._h)),strip(A.$('rrgInfo')._h).slice(0,100));
 tapAt(A,X(far.p[0]),Y(far.p[1]));
-ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre ses industries',crumbs(A).length===2&&chips(A).some(c=>c.on&&c.k===far.k)&&/industries · /.test(A.$('rrgWhat')._t),A.$('rrgWhat')._t);
+ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre ses industries',curLvl(A)==='1'&&chips(A).some(c=>c.on&&c.k===far.k)&&/groupes · /.test(A.$('rrgWhat')._t),A.$('rrgWhat')._t);
 // une seule page, dans l'ordre (demande du 20/10/2026 ; refonte du 27/10/2026 : groupes actifs avant le classement, carte en fin d'onglet)
 { const H=fs.readFileSync('stockbee_dashboard.html','utf8'), at=id=>H.indexOf('id="'+id+'"');
   const ids=['secKpis','secFrise','frisePh','secKpiNote','secNow','secFlow','listFold','secAct','secTable','secRrg','view-pm'];   // 27/10 : cases fixes, frise en séparateur ; 02/11 : « Ce matin » sous la frise, Leaders actifs dans le Classement
@@ -128,9 +130,9 @@ ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre 
   const ns=x=>x.replace(/[+\-−]/g,''), E=exp(mk), f1=v=>{const r=Math.round(v*10)/10||0;return (r>0?'+':'')+Math.abs(r).toFixed(1).replace('.',',');};
   console.log('      (fixtures, '+IS.length+' industries : '+E.pist.length+' piste(s), '+E.conf.length+' confirmé(s), '+E.chg.length+' changement(s))');
   ok('tableau au niveau secteurs : industries de tout le marché, vue '+R.default_view+' par défaut, compteurs des trois vues, lien « Tous »',/Depuis la veille/.test(strip(A.$('rrgTab')._h))
-    &&new RegExp('data-rv="'+R.default_view+'" class="on"').test(A.$('rrgTab')._h)&&/<th class="rtn">Industrie/.test(A.$('rrgTab')._h)
+    &&new RegExp('data-rv="'+R.default_view+'" class="on"').test(A.$('rrgTab')._h)&&/<th class="rtn">Groupe/.test(A.$('rrgTab')._h)
     &&['pist','conf','chg'].every(v=>new RegExp('data-rv="'+v+'"[^>]*>[^<]*<b>'+E[v].length+'</b>').test(A.$('rrgTab')._h))&&new RegExp('data-rv="all">Tous \\('+E.all.length+'\\)').test(A.$('rrgTab')._h),strip(A.$('rrgTab')._h).slice(0,140));
-  ok('en-tête du tableau : son périmètre écrit (« '+E.all.length+' industries, tout le marché »)',strip(A.$('rrgTab')._h).includes(E.all.length+' industries, tout le marché'));
+  ok('en-tête du tableau : son périmètre écrit (« '+E.all.length+' groupes, tout le marché »)',strip(A.$('rrgTab')._h).includes(E.all.length+' groupes, tout le marché'));
   rv(A,'pist'); let T=same(A,E.pist,'Pistes = recalcul (force ≤ '+R.pistes_max_rs+', Δ '+W2+' j > 0, accélération en hausse, part des actions > 1 en hausse ; tri persistance, élargissement, Δ '+W2+' j ; puis surveillance)');
   ok('Pistes : colonne « Depuis » = séances consécutives recalculées, « '+R.tags.watch+' » sur les En retard dont la baisse ralentit',T.every((t,i)=>{const r=E.pist[i];return cl(t.h,'rts')===(r.np?(r.np>=R.streak_max?R.streak_max+'+':r.np)+' j':'—')&&t.h.includes('>'+R.tags.watch+'<')===!!r.watch;}),T.map(t=>cl(t.h,'rts')).join(' '));
   ok('secteur et nombre de titres sous chaque industrie',T.every((t,i)=>new RegExp('<span class="rtsec">'+by(E.pist[i].sec).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' · '+E.pist[i].n+' titres</span>').test(t.h.replace(/&amp;/g,'&'))),T.length&&strip(T[0].h).slice(0,80));
@@ -145,7 +147,7 @@ ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre 
     &&ns(cl(t.h,'rd1'))===ns(f1(r.d1))&&ns(cl(t.h,'rd2'))===(r.d2==null?'—':ns(f1(r.d2)))&&(r.br?b.startsWith(Math.round(r.br.pct)+' %'):b==='—');}),
     T.slice(0,3).map(t=>['rtt','rd1','rd2','rtb'].map(c=>cl(t.h,c)).join(' ')).join(' | '));
   const hd=X=>[...X.$('rrgTab')._h.matchAll(/<th(?:[^>"]|"[^"]*")*>(.*?)<\/th>/g)].map(m=>strip(m[1].replace(/<span class="tipbtn.*?<\/span>/g,'').replace(/<span class="rtmob">.*?<\/span><\/span>/g,'')));
-  ok('en-têtes (vue Tous) : 8 colonnes bien formées',hd(A).length===8&&hd(A)[0]==='Industrie'&&hd(A)[6]==='Act. &gt; 1'&&hd(A)[7]==='Vol.',hd(A).join(' | '));
+  ok('en-têtes (vue Tous) : 8 colonnes bien formées',hd(A).length===8&&hd(A)[0]==='Groupe'&&hd(A)[6]==='Act. &gt; 1'&&hd(A)[7]==='Vol.',hd(A).join(' | '));
   rv(A,'pist');
   ok('en-têtes (vue Pistes) : colonne « Depuis » en plus',hd(A).length===9&&hd(A)[2]==='Depuis',hd(A).join(' | '));
   // explications dans des bulles ⓘ placées là où elles servent : une par vue, une par colonne, le titre
@@ -173,12 +175,12 @@ ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre 
   ok('industrie touchée à nouveau : l\'industrie s\'ouvre (ses actions)',A.$('rrgWhat')._t.includes('actions · '+r0.k),A.$('rrgWhat')._t);
   A.L.rrgNav.click({target:{closest:()=>({dataset:{up:'ind',sec:r0.sec}})}});
   ok('dans un secteur : le tableau suit la carte (ses industries), vue « '+R.views[R.default_view_in]+' » par défaut, celle du marché gardée',
-    A.$('rrgWhat')._t.includes('industries · '+by(r0.sec))&&trs(A).length===IND.industries.filter(x=>x.sec===r0.sec&&x.n>=min).length&&!/class="rtsec"/.test(A.$('rrgTab')._h)
+    A.$('rrgWhat')._t.includes('groupes · '+by(r0.sec))&&trs(A).length===IND.industries.filter(x=>x.sec===r0.sec&&x.n>=min).length&&!/class="rtsec"/.test(A.$('rrgTab')._h)
     &&!/data-rv="(pist|conf|chg)" class="on"/.test(A.$('rrgTab')._h)&&ls['mm.rrgview']==='chg',trs(A).map(t=>t.k).join(', '));
-  ok('dans un secteur : périmètre « industries de '+by(r0.sec)+' »',strip(A.$('rrgTab')._h).includes('industries de '+by(r0.sec)));
+  ok('dans un secteur : périmètre « groupes de '+by(r0.sec)+' »',strip(A.$('rrgTab')._h).includes('groupes de '+by(r0.sec)));
   rv(A,'pist');
   ok('vue choisie dans un secteur : mémorisée à part, la vue du marché inchangée',ls['mm.rrgviewin']==='pist'&&ls['mm.rrgview']==='chg');
-  ok('niveau industries : en-têtes « Industrie » et « Act. > 1 »',/<th class="rtn">Industrie/.test(A.$('rrgTab')._h)&&/>Act\. &gt; 1/.test(A.$('rrgTab')._h));
+  ok('niveau industries : en-têtes « Groupe » et « Act. > 1 »',/<th class="rtn">Groupe/.test(A.$('rrgTab')._h)&&/>Act\. &gt; 1/.test(A.$('rrgTab')._h));
   rv(A,'all');
   // réduire le tableau sans réduire la carte : en-tête et vues gardés, lignes masquées, mémorisé
   const tog=X=>X.L.rrgTab.click({target:{closest:sel=>sel==='[data-rtog]'?{dataset:{rtog:'1'}}:null}});
@@ -208,7 +210,7 @@ ok('second toucher : ouvre le secteur (industries filtrées) et la carte montre 
       tpi.slice(tpi.indexOf('Repère'),tpi.indexOf('Repère')+300)); }
   // ancien fichier sans séries « b » (part des actions > 1) : colonne « — », aucun critère de largeur, pas d'erreur
   const O=boot({},{after:'INDUSTRIES.industries.forEach(x=>delete x.b);INDUSTRIES.sectors.forEach(x=>delete x.b);'}); tab(O); view(O,'tv'); rv(O,'all');
-  ok('ancien fichier sans part des actions : colonne « — », tableau rendu',/<th class="rtn">Industrie/.test(O.$('rrgTab')._h)&&trs(O).length>0&&trs(O).every(t=>cl(t.h,'rtb')==='—'),trs(O).length);
+  ok('ancien fichier sans part des actions : colonne « — », tableau rendu',/<th class="rtn">Groupe/.test(O.$('rrgTab')._h)&&trs(O).length>0&&trs(O).every(t=>cl(t.h,'rtb')==='—'),trs(O).length);
   // volume relatif (B : une industrie sur deux à ×1,5, les autres à ×0,7) : colonne Vol. seulement, aucun critère n'en dépend
   B.L.rrgNav.click({target:{closest:()=>({dataset:{up:'sec',sec:''}})}}); rv(B,'all'); rall(B);
   const EB=exp(m2), TB=trs(B);
@@ -241,10 +243,20 @@ ok('tickers : pastille « '+sym+' → secteur › industrie », ticker inconnu s
 ok('tickers : leur secteur mis en avant sur la carte',strip(Dd.$('rrgInfo')._h).startsWith('En avant : '+secLab),strip(Dd.$('rrgInfo')._h).slice(0,80));
 Dd.L.rrgChips.click({target:{closest:s=>s==='[data-tkgo]'?{dataset:{tkgo:sym}}:null}});
 const navH=strip(Dd.$('rrgNav')._h);
-ok('pastille : les industries du secteur du ticker, la sienne en avant (pas de descente aux actions, 03/11/2026)',/^‹ Secteurs › /.test(navH)&&navH.endsWith(secLab)&&/industries · /.test(Dd.$('rrgWhat')._t)&&strip(Dd.$('rrgInfo')._h).startsWith('En avant : '+indName),navH+' | '+strip(Dd.$('rrgInfo')._h).slice(0,60));
+ok('pastille : les industries du secteur du ticker, la sienne en avant (pas de descente aux actions, 03/11/2026)',/^‹ Secteurs › /.test(navH)&&navH.endsWith(secLab)&&/groupes · /.test(Dd.$('rrgWhat')._t)&&strip(Dd.$('rrgInfo')._h).startsWith('En avant : '+indName),navH+' | '+strip(Dd.$('rrgInfo')._h).slice(0,60));
 ok('pastille : l\'industrie choisie dans le Classement',Dd.sb.localStorage.getItem('mm.tvnav')&&JSON.parse(Dd.sb.localStorage.getItem('mm.tvnav')).lvl==='ind');
 Dd.L.rrgNav.click({target:{closest:()=>({dataset:{up:'sec',sec:secName}})}});
 ok('fil « Secteurs » : retour aux secteurs',/· secteurs · /.test(Dd.$('rrgWhat')._t));
 Dd.L.rrgChips.click({target:{closest:s=>s==='[data-tkclear]'?{dataset:{tkclear:'1'}}:null}});
 ok('✕ : barre de recherche vidée (liste mémorisée mm.srch vide)',lsT['mm.srch']===''&&strip(Dd.$('rrgChips')._h)===''&&Dd.$('secFindIn').value==='');
+// 06/12/2026 : défaut [sectors.rrg] default_level = "ind" : hors d'un secteur choisi (Leaders actifs), la carte montre les groupes de
+// tout le marché ; fil de la carte « Secteurs · Groupes » ; la liste au niveau Secteurs garde la carte des secteurs
+{ const lsG={'mm.secview':'tv','mm.tvnav':JSON.stringify({lvl:'act',sec:'all',ind:null})}, G=boot(lsG,{rrgDefault:true}); tab(G);
+  const navG=()=>G.$('rrgNav')._h, nG=IND.industries.filter(x=>x.n>=CFG.industries.min_members).length;
+  ok('défaut : carte des groupes de tout le marché (Leaders actifs affichés dans la liste)',/· groupes · tout le marché · /.test(G.$('rrgWhat')._t)&&/data-up="all" class="on" aria-current="page"/.test(navG())&&!/class="back"/.test(navG()),G.$('rrgWhat')._t);
+  G.L.rrgNav.click({target:{closest:()=>({dataset:{up:'sec',sec:''}})}});
+  ok('fil de la carte « Secteurs » : carte et liste des secteurs',/· secteurs · /.test(G.$('rrgWhat')._t)&&curLvl(G)==='0'&&/data-up="sec" class="on"/.test(navG()));
+  G.L.rrgNav.click({target:{closest:()=>({dataset:{up:'all',sec:''}})}});
+  ok('fil de la carte « Groupes » : tous les groupes, liste au niveau Groupes (Tous)',/tout le marché/.test(G.$('rrgWhat')._t)&&curLvl(G)==='1'&&JSON.parse(lsG['mm.tvnav']).sec==='all');
+  ok('tableau du marché sous la carte des groupes : des groupes, aucune ligne de secteur',/<tr data-mv=/.test(G.$('rrgTab')._h)&&[...G.$('rrgTab')._h.matchAll(/<tr data-mv="([^"]+)"/g)].every(m=>IND.industries.some(x=>x.k===m[1].replace(/&amp;/g,'&'))),nG); }
 if(bad) console.log('Error : '+bad+' contrôle(s) en échec');

@@ -45,8 +45,8 @@ views = [["etf", "ETF"], ["tv", "TradingView"]]
 # ind : industries au TI65 > 1 · sec : secteurs au TI65 > 1 · rot : rotation (industries qui passent au-dessus / en dessous
 # de 1 en `rotation_window` séances ; pas les rangs : un classement est à somme nulle, ▲ et ▼ s'y équilibrent toujours) ·
 # stk : actions retenues au TI65 > 1 (série calculée par fetch_industries.py). Ordre d'affichage = ordre de la liste.
-tiles = ["ind", "rot", "bo9", "t9"]   # audit du 31/10/2026 : 6 → 4 cases (avant : "sec", "ind", "rot", "rr", "stk", "th") ;
-tiles_text = { bo9 = "9M à regarder", bo9_none = "pas de repères pour cette séance", bo9_ext = ["étendu", "étendus"], bo9_kw = "bougie forte", bo9_own = "actions retenues, calcul maison", t9 = "Groupes en convergence", t9_none = "pas de liste 9M", t9_loading = "chargement…", t9_sub = "{n} {r}", t9_kw = "{k} titres et {p} % en {w} s" }   # cases 9M (01/11/2026)
+tiles = ["ind", "rot", "tq"]   # 06/12/2026 : tq (Thèmes qui durent, avec leurs noms) ajoutée ; bo9 et t9 retirés (doublons de « Ce matin » et des blocs, sans avance mesurée ; réactivables) ; audit du 31/10/2026 : 6 → 4 cases (avant : "sec", "ind", "rot", "rr", "stk", "th") ;
+tiles_text = { bo9 = "9M à regarder", bo9_none = "pas de repères pour cette séance", bo9_ext = ["étendu", "étendus"], bo9_kw = "bougie forte", bo9_own = "actions retenues, calcul maison", t9 = "Groupes en convergence", t9_none = "pas de liste 9M", t9_loading = "chargement…", t9_sub = "{n} {r}", t9_kw = "{k} titres et {p} % en {w} s", tq = "Thèmes qui durent", tq_none = "aucun ce jour", tq_more = "+{n}", tq_first = "à regarder en premier", tq_after = "{p} : {z} d'abord" }   # cases 9M (01/11/2026)
 # secteurs, actions TI65 > 1 : même mesure que les industries ; ratio de rotation : mêmes entrées / sorties que « rot » ; thèmes
 # chauds : « chaud » seul sans avance mesurée. bo9 : 9M à regarder (bougie forte pas étendue) ; t9 : Thèmes 9M (sectors.actifs nine_*)
 # th (thèmes chauds de config/themes.toml, 27/10/2026), sec, rr, stk : toujours disponibles en les remettant dans la liste
@@ -178,6 +178,10 @@ gone_max = 4
 gone_note = "47 % des groupes sortis reviennent sous 20 séances (2008-2025)"
 gone_label = "sorti il y a {n} s"
 theme_tag = "thème"
+# 06/12/2026 : un thème suivi dont tous les membres sont des actions retenues d'un même groupe affiché dans une zone n'a pas sa
+# propre ligne (doublon : ses titres en 9M sont déjà dans la ligne du groupe) ; il reste en étiquette dans la ligne du groupe.
+theme_in = "thème {n}/{m}"           # nom complet, titres et zone du panier dans la bulle (theme_in_tip)
+theme_in_tip = "Thème suivi {k} (config/themes.toml) : tous ses membres sont dans ce groupe, donc pas de ligne à part ; {n} / {m} en 9M ({t}), zone du panier : {z}."
 theme_tip = "Thème suivi (config/themes.toml) : panier suivi comme une industrie, rang TI65 de son indice placé parmi les industries. Pas d'étiquette « délaissée » : l'avance a été mesurée sur les industries ; un panier très volatil touche vite le bas du classement après une baisse (non testé)."
 
 # Ordre des zones du tableau selon la phase de marché de la séance (01/11/2026). Tests hors dépôt, phases du site 2019-2025
@@ -403,6 +407,10 @@ measure_sessions = [5, 10]    # repère mesuré des bulles Confirmés / Pistes :
 measure_streak = 3            # repère : Pistes présentes depuis au moins ce nombre de séances, mesurées à part
 streak_max = 20               # colonne « Depuis » : séances consécutives comptées au plus (affiché « 20+ j »)
 default_view = "pist"         # vue du tableau à la première visite (mesure du 21/10/2026 : Confirmés arrive tard)
+default_level = "ind"         # 06/12/2026 (demande de l'utilisateur) : carte hors d'un secteur choisi = groupes de tout le marché ("ind") ou secteurs ("sec")
+dense_from = 40               # carte d'au moins ce nombre de points (groupes de tout le marché) : échelle, traînées et noms allégés
+dense_quantile = 0.95         # carte dense : échelle sur ce quantile des positions du jour, les extrêmes posés sur le bord, cerclés
+dense_labels = 12             # carte dense : noms écrits au plus (les plus éloignés du centre), en plus des points mis en avant
 default_view_in = "all"       # vue dans un secteur ou une industrie (peu de membres : Pistes y filtre presque tout)
 # refonte du 27/10/2026 : la carte et son tableau ne prédisent rien sur 2019-2026 (tests 13 et 14 du document d'analyse) ;
 # gardés comme description, repliés par défaut (un toucher sur le titre les ouvre ; choix mémorisé)

@@ -23,6 +23,7 @@ function boot(ls,opts={}){
     getComputedStyle:()=>({getPropertyValue:()=>'#000'}),setTimeout,clearTimeout,console};
   sb.window=sb;vm.createContext(sb);
   for(const f of ["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"])vm.runInContext(fs.readFileSync(f,'utf8'),sb);
+  vm.runInContext('MM_CONFIG.sectors.kpis.tiles=["ind","rot","bo9","t9"];',sb);   // cases 9M retirées le 06/12/2026, code réactivable : testé ici
   if(opts.after)vm.runInContext(opts.after,sb);
   vm.runInContext(main,sb);
   return {L,els,DL,sb,$};
