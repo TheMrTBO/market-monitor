@@ -307,7 +307,7 @@ def check():
     if not (all(mt.get(k) for k in mk_need) and isinstance(mt.get("repeat"), list) and len(mt["repeat"]) == 2):
         errors.append("sources.tv_breadth.breakouts.marks_text : libellés des repères attendus (" + ", ".join(mk_need) + ", repeat [singulier, pluriel])")
     tt = load("display")["sectors"]["kpis"].get("tiles_text", {})
-    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
+    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("tq_unit"), list) and len(tt["tq_unit"]) == 2 and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
         errors.append("display.sectors.kpis.tiles_text : libellés des cases 9M attendus (bo9, bo9_none, bo9_ext [singulier, pluriel], bo9_kw, bo9_own, t9, t9_none, t9_loading, t9_sub, t9_kw)")
     et = load("etf_themes")
     if not (isinstance(et.get("etfs"), dict) and len(et["etfs"]) >= 5 and all(isinstance(v, str) and v for v in et["etfs"].values())

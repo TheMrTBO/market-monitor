@@ -229,7 +229,7 @@ ok('pionniers, ⚑ et ◆ absents du bloc (information au survol)',!/Pionniers/.
     const hi=IND.industries.findIndex(x=>x.k===hot.g.k), dq=days.map(x=>x.slice()); dq[e]=dq[e].concat(hot.t.map(x=>[x,hi]));
     const Q=bootN(dq,'MM_CONFIG.sectors.kpis.tiles=["ind","rot","tq"];'), kh=(Q.$('secKpis')._h.split('data-sk="tq"')[1]||'').split('<div class="kpi')[0], zh=Q.$('secZone')._h;
     const n=(zh.match(/data-zfilter="both"[^>]*>[\s\S]*?<b>(\d+)<\/b>/)||[,'0'])[1], val=(kh.match(/<div class="val">(\d+)</)||[])[1];
-    ok('case Thèmes qui durent : même nombre que la zone du bloc, le groupe chaud en 9M nommé avec son nombre de 9M',n!=='0'&&val===n&&kh.includes(`<b>${hot.g.k.replace(/&/g,'&amp;')}</b> <span class="tqc">${hot.t.length}</span>`),val+' / '+n+' · '+hot.g.k);
+    ok('case Thèmes qui durent : même nombre que la zone du bloc, le groupe chaud en 9M nommé avec son nombre de 9M',n!=='0'&&val===n&&kh.includes(`<i></i><b>${hot.g.k.replace(/&/g,'&amp;')}</b><span class="tqc">${hot.t.length}</span>`)&&kh.includes(TV9.sb.MM_CONFIG.sectors.kpis.tiles_text.tq_unit[0]),val+' / '+n+' · '+hot.g.k);
     Q.L.secKpis.click({target:{closest:()=>({dataset:{sk:'tq'}})}});
     ok('toucher la case : Convergence filtrée sur Thème qui dure',/data-zfilter="both" aria-pressed="true"/.test(Q.$('secZone')._h)); }
   ok('grille : composant à part (titre, Copier, poignée du bloc), une ligne pour l\'industrie sous l\'en-tête de sa zone (couleur, bulle ⓘ, « '+BD.first_label+' »)',TV9.$('secZone').hidden===false&&hb.includes(`<b>${BD.label}</b>`)

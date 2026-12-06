@@ -733,9 +733,17 @@
   .irow { height: 26px; } .irow .rec { line-height: 14px; padding-top: 0; padding-bottom: 0; } .g3 { height: 14px; }
   .kpi .val { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .kpi .ksub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-  .kpi .tqn { flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: 12px; line-height: 16px; }   /* Thèmes qui durent : noms à droite */
-  .kpi[data-sk=tq] .body { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
-  .kpi .tqn div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kpi .tqn b { font-weight: 600; } .kpi .tqn .tqc { color: var(--muted); font-weight: 400; }
+  /* Thèmes qui durent (06/12/2026) : couleur de la zone de la Convergence (--up), noms en liste à droite, pied selon la phase */
+  .kpi[data-sk=tq] { --zc: var(--up); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--zc) 70%, transparent); }
+  .kpi[data-sk=tq] .body { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+  .kpi[data-sk=tq] .val { color: var(--zc); }
+  .kpi .tqn { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 16px; }
+  .kpi .tqn div { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+  .kpi .tqn i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--zc); }
+  .kpi .tqn b { font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi .tqn .tqc { flex: none; min-width: 18px; text-align: center; font-size: 11px; font-weight: 600; padding: 0 5px; border-radius: 6px; color: var(--zc); background: color-mix(in srgb, var(--zc) 16%, transparent); }
+  .kpi .tqf { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; }
+  .kpi .tqf .tqd { flex: none; width: 8px; height: 8px; border-radius: 2px; } .kpi .tqf.on { color: var(--zc); font-weight: 600; }
   .kpi .body { display: grid; grid-template-columns: minmax(0, 1fr) 44%; align-items: end; gap: 8px; }
   .kpi svg.spark { width: 100%; height: 34px; margin-bottom: 3px; }
   .kidx .rows { display: grid; gap: 2px; margin-top: 6px; }
@@ -4141,11 +4149,14 @@
         const PR = pk ? (MP.board.phase_rule || []).find(x => x.phases.includes(pk)) || null : null, first = PR ? PR.order[0] : null;
         const ZN = { rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
         const note = !first ? '' : first === 'both' ? TT.tq_first : tpl(TT.tq_after, { p: PHK[pk] ? PHK[pk].name : pk, z: ZN[first] || first });
+        // pied : zone à regarder d'abord selon la phase ; mise en avant (couleur de la zone) quand c'est Thème qui dure, sinon pastille de la phase
+        const foot = !note ? '' : first === 'both' ? `<div class="g3 tqf on"><span>▲ ${escH(note)}</span></div>`
+          : `<div class="g3 tqf"><span class="tqd" style="background:${escA(PHK[pk] ? PHK[pk].color : 'var(--faint)')}"></span><span>${escH(note)}</span></div>`;
         // noms à droite (à la place de la courbe), un par ligne, avec leur nombre de titres en 9M ; le reste en « +n » sous le chiffre
-        const nm = o => `<div title="${escA(o.x.g.k + ' : ' + (o.m ? o.m.t.join(', ') : ''))}"><b>${escH(o.x.g.k)}</b> <span class="tqc">${o.m ? o.m.n : 0}</span></div>`;
+        const nm = o => `<div title="${escA(o.x.g.k + ' : ' + (o.m ? o.m.t.join(', ') : ''))}"><i></i><b>${escH(o.x.g.k)}</b><span class="tqc">${o.m ? o.m.n : 0}</span></div>`;
         const names = L.length ? `<div class="tqn">${L.slice(0, 3).map(nm).join('')}</div>` : '';
         const sub = !L.length ? escH(TT.tq_none) : L.length > 3 ? escH(tpl(TT.tq_more, { n: L.length - 3 })) : '';
-        return [lbl, String(L.length), sub, names, { html: note ? `<div class="g3 gflow"><span>${escH(note)}</span></div>` : '', rec: 0 }];
+        return [lbl, String(L.length), sub || escH(L.length > 1 ? TT.tq_unit[1] : TT.tq_unit[0]), names, { html: foot, rec: 0 }];
       },
       stk: () => {
         const v = K.stk ? K.stk[e] : null, b = K.stk && past >= 0 ? K.stk[past] : null;
@@ -4433,7 +4444,7 @@
     // tableau du marché (groupes de tout le marché) sur la carte des secteurs et sur celle de tous les groupes ; secMap : les lignes
     // y sont des groupes mais les points des secteurs (toucher une ligne = son secteur en avant)
     const tabInd = lvl === 'sec' || allInd, secMap = lvl === 'sec', tItems = tabInd ? D.ind : items, tLvl = tabInd ? 'ind' : lvl, scope = tabInd ? 'ind:*' : lvl + ':' + (lvl === 'stk' ? tvNav.ind : tvNav.sec);
-    rrgTabInd = secMap;
+    rrgTabInd = secMap; rrgTabMkt = tabInd;   // rrgTabMkt : le tableau affiche la vue du marché (rrgView), boutons compris
     // vue du tableau : une pour la liste du marché (carte des secteurs), une autre dans un secteur ou une industrie (Tous par défaut :
     // Pistes y filtre presque tout, on y revoyait la seule ligne déjà touchée — retour du 21/10/2026)
     const VW = tabInd ? rrgView : rrgViewIn;
@@ -4589,7 +4600,7 @@
   }
   const RVS = ['conf', 'pist', 'chg', 'all'], rvGet = (k, d) => RVS.includes(store.get(k)) ? store.get(k) : d;
   let rrgView = rvGet('mm.rrgview', RRG.default_view), rrgViewIn = rvGet('mm.rrgviewin', RRG.default_view_in), rrgAll = false;   // vues du tableau : marché / dans un secteur ou une industrie
-  let rrgTabInd = false, rrgTabHot = null;           // tableau des industries sur la carte des secteurs : industrie touchée (son secteur est rrgHot)
+  let rrgTabInd = false, rrgTabMkt = false, rrgTabHot = null;           // tableau des industries sur la carte des secteurs : industrie touchée (son secteur est rrgHot)
   $('rrgTab').addEventListener('keydown', ev => {      // clavier : Entrée / Espace sur une ligne = toucher ; le focus reste sur la ligne redessinée
     if (ev.key !== 'Enter' && ev.key !== ' ') return; const t = ev.target.closest && ev.target.closest('tr[data-mv]'); if (!t) return;
     ev.preventDefault(); ev.stopPropagation(); const k = t.dataset.mv; t.click();   // stop : pas le raccourci Entrée du classement
@@ -4599,7 +4610,7 @@
   $('rrgTab').addEventListener('click', ev => {        // vue ; « Voir les N autres » ; une ligne : met le point en avant, à nouveau : l'ouvre
     const t = ev.target.closest('[data-rtog]'); if (t && t.dataset.rtog) { rrgTabOpen = !rrgTabOpen; store.set('mm.rrgtab', rrgTabOpen ? '1' : '0'); drawRrg(rrgE); return; }
     const v = ev.target.closest('[data-rv]'); if (v && v.dataset.rv) {
-      if (rrgTabInd) { rrgView = v.dataset.rv; store.set('mm.rrgview', rrgView); } else { rrgViewIn = v.dataset.rv; store.set('mm.rrgviewin', rrgViewIn); }
+      if (rrgTabMkt) { rrgView = v.dataset.rv; store.set('mm.rrgview', rrgView); } else { rrgViewIn = v.dataset.rv; store.set('mm.rrgviewin', rrgViewIn); }
       rrgAll = false; rrgHot = null; rrgTabHot = null; drawRrg(rrgE); return; }
     const m = ev.target.closest('[data-rall]'); if (m && m.dataset.rall) { rrgAll = true; drawRrg(rrgE); return; }
     const b = ev.target.closest('[data-mv]'); if (!b || !b.dataset.mv) return;
