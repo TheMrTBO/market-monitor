@@ -185,7 +185,7 @@
   .secfilt button span { color: var(--faint); margin-left: 4px; font-variant-numeric: tabular-nums; }
   /* cases en tête de la vue TradingView (Secteurs) : mêmes cases que le MM ; un toucher = raccourci, case active encadrée */
   .kpis.secstrip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 0 var(--blk); }   /* une colonne par case */
-  @media (max-width: 1100px) { .kpis.secstrip { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* comme le MM ; 2 colonnes sous 640 px */
+  @media (max-width: 1100px) { .kpis.secstrip { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); } }   /* jusqu'à 3 colonnes, sans trou quand il y a moins de cases (2 depuis le 06/12/2026) ; 2 colonnes sous 640 px */
   .secstrip .kpi { cursor: pointer; } .secstrip .kpi:hover { border-color: var(--faint); }
   .secstrip .kpi.on { box-shadow: inset 0 0 0 1.5px var(--up); border-color: var(--up); }
   .secstrip .kden { color: var(--muted); font-weight: 500; font-size: .7em; }
@@ -733,6 +733,9 @@
   .irow { height: 26px; } .irow .rec { line-height: 14px; padding-top: 0; padding-bottom: 0; } .g3 { height: 14px; }
   .kpi .val { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .kpi .ksub { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .kpi .tqn { flex: 1 1 auto; min-width: 0; margin-left: auto; text-align: right; font-size: 12px; line-height: 16px; }   /* Thèmes qui durent : noms à droite */
+  .kpi[data-sk=tq] .body { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .kpi .tqn div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kpi .tqn b { font-weight: 600; } .kpi .tqn .tqc { color: var(--muted); font-weight: 400; }
   .kpi .body { display: grid; grid-template-columns: minmax(0, 1fr) 44%; align-items: end; gap: 8px; }
   .kpi svg.spark { width: 100%; height: 34px; margin-bottom: 3px; }
   .kidx .rows { display: grid; gap: 2px; margin-top: 6px; }
@@ -2866,7 +2869,7 @@
                      stk: ['rank', 'sym', 'cap', 'adr', 'spark', 'dev', 'delta'],
                      act: ['rank', 'sym', 'grp', 'cap', 'adr', 'spark', 'g21', 'hi20'],   // Leaders actifs (refonte du 27/10/2026)
                      bo: ['rank', 'sym', 'dv', 'pbo', 'bvol', 'grp', 'adr', 'spark'] };      // Breakouts 9M (27/10/2026)
-  const TV_HEAD = { sec: { sym: 'Secteur' }, ind: { sym: 'Industrie' }, stk: { sym: 'Symbole' }, act: { sym: 'Symbole', grp: 'Groupe' }, bo: { sym: 'Symbole', grp: 'Industrie' } };
+  const TV_HEAD = { sec: { sym: 'Secteur' }, ind: { sym: 'Groupe' }, stk: { sym: 'Symbole' }, act: { sym: 'Symbole', grp: 'Groupe' }, bo: { sym: 'Symbole', grp: 'Groupe' } };
   const SEC_VAL = { rank: r => r.rank, sym: r => r.x.lbl || r.x.s, nm: r => r.x.n, grp: r => secView === 'etf' ? theme(r.x) : r.x.grp ? r.x.grp.join(', ') : r.x.sub,
                     dev: r => r.dev, delta: r => r.delta, cnt: r => r.x.cnt, brd: r => r.brd, cap: r => r.x.cap, adr: r => r.adr, g21: r => r.x.g21, hi20: r => r.hi20,
                     dv: r => r.x.dv, pbo: r => r.x.pbo, bvol: r => r.x.bvol };
@@ -3035,7 +3038,8 @@
     const parts = (AT ? [`<button data-act="1" class="${onA ? 'on' : ''}" aria-pressed="${onA}"${onA ? ' aria-current="page"' : ''}>${escH(AC.leaders_label)}<span>${AT.leaders.length}</span>${tipI('lvl:act', AC.leaders_label)}</button>`] : [])
       .concat(BL.days.length ? [`<button data-bo="1" class="${onB ? 'on' : ''}" aria-pressed="${onB}"${onB ? ' aria-current="page"' : ''}>${escH(BOC.short_label)}<span>${BL.rows ? BL.rows.length : 0}</span>${tipI('bo', BOC.label)}</button>`] : [])
       .concat(AT || BL.days.length ? ['<span class="fsep" aria-hidden="true"></span>'] : []).concat([crumb(0, 'Secteurs', IND.sectors.length, 'lvl:sec')]);
-    if (cur >= 1) parts.push('<span class="crumb" aria-hidden="true">›</span>', crumb(1, 'Industries', IND.industries.length, 'lvl:ind'));
+    // « Groupes » toujours visible (06/12/2026) : depuis Secteurs, Leaders actifs ou Breakouts 9M, les groupes classés (tous secteurs) en un toucher
+    parts.push('<span class="crumb" aria-hidden="true">›</span>', crumb(1, 'Groupes', IND.industries.length, 'lvl:ind'));
     if (cur >= 2) parts.push('<span class="crumb" aria-hidden="true">›</span>', crumb(2, tvNav.ind, (IND.industries.find(i => i.k === tvNav.ind) || {}).n, 'lvl:stk'));
     // ETF (retour UX du 27/10/2026 : plus de bascule ETF / TradingView) : un niveau du fil, en dernier ; ta liste TC2000 et les bougies
     if (SEC) parts.push('<span class="fsep" aria-hidden="true"></span>', `<button data-etf="1">ETF<span>${SEC.symbols.length}</span>${tipI('secview', 'ETF')}</button>`);
@@ -3103,8 +3107,9 @@
         <p><b>Action</b> : toucher la case affiche les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances <b>et toujours au-dessus</b> : c'est là qu'apparaissent les nouveaux meneurs (ouvre une industrie pour voir ses actions).</p>
         <p>Repère mesuré sur l'historique disponible (${IND.dates.length} séances ; fenêtres qui se chevauchent, un seul cycle : un repère, pas une prévision) :</p><ul>${rrBack('rr', SKP.rotation_ratio_sessions)}</ul>${g3.replace('pointillé : 50 %', 'pointillé : 1')}<p class="src">Information, pas un conseil d'investissement.</p>`],
       bo9: ['9M à regarder', `<p>Nombre de titres de la liste Breakouts 9M de la séance avec une <b>bougie forte</b> (clôture à au moins ${BOC.candle_close_pct} % de la bougie, range ≥ l'ADR et &gt; celui de la veille) et une semaine sous +${BOC.extended_pct} % ; dessous : les bougies fortes déjà étendues.</p><p>${escH(BOC.edge_note)}</p><p>Toucher : le bloc Breakouts 9M.</p><p>Courbe et jauge : le même compte sur toute la fenêtre publiée, calculé par le robot sur les actions retenues (cache Polygon) ; le chiffre du jour vient de la liste TradingView quand elle existe (elle compte aussi ETF et ADR), sinon du calcul maison (mention sous le chiffre).</p>`],
-      t9: ['Thèmes 9M', `<p>Industries dont au moins ${AC.nine_min} actions retenues, et ${AC.nine_share} % des membres, sont apparues dans les listes Breakouts 9M des ${AC.nine_window} dernières séances ; dessous : celles qui ne sont ni chaudes ni neuves (${escH(AC.reveil_label)}).</p><p>${escH(AC.nine_tip)}</p><p>${escH(AC.reveil_label)} : ${escH(AC.reveil_tip)}</p><p>Toucher : le bloc Groupes actifs.</p>`],
-      ind: [`Industries ${TIN} > 1`, `<p>Industries classées (au moins ${TIC.min_members} titres) dont le ${TIN} dépasse 1, sur toutes celles qui ont un ${TIN} à cette séance : la <b>largeur</b> du mouvement, industrie par industrie. Dessous : la même part ${TI.delta} séances plus tôt.</p>${g3}<p>Toucher : affiche les industries au-dessus de 1 ; à nouveau : retour au classement.</p><p class="src">Indices équipondérés des industries TradingView (clôtures Polygon / Massive).</p>`],
+      tq: [SKP.tiles_text.tq, `<p>Groupes et thèmes suivis de la zone <b>${escH(MP.zones.lasting)}</b> de la Convergence des 9M : à la fois chauds (même règle que les Leaders actifs) et en 9M fort (au moins ${AC.nine_min} titres et ${AC.nine_share} % des membres sur ${AC.nine_window} séances). Les trois premiers par nombre de titres en 9M, ce nombre à côté.</p><p>Dessous : où regarder d'abord selon la phase de la séance. ${escH(MP.zone_notes.lasting)}</p><p>Pas de courbe : le compte des groupes n'a pas d'avance mesurée ; l'avance porte sur le groupe (thème 9M déjà en cours, tests 2008-2025).</p><p>Toucher : la Convergence des 9M, filtrée sur ${escH(MP.zones.lasting)}.</p>`],
+      t9: [SKP.tiles_text.t9, `<p>Même compte que le bloc Convergence des 9M (groupes et thèmes suivis des zones). Règle d'un groupe : au moins ${AC.nine_min} actions retenues, et ${AC.nine_share} % des membres, sont apparues dans les listes Breakouts 9M des ${AC.nine_window} dernières séances ; dessous : ceux de la zone ${escH(AC.reveil_label)} au rang ${TIN} sous ${MP.board.low_rank} (${escH(MP.board.low_label)}s).</p><p>${escH(AC.nine_tip)}</p><p>${escH(AC.reveil_label)} : ${escH(AC.reveil_tip)}</p><p>Toucher : le bloc Convergence des 9M.</p>`],
+      ind: [`Groupes ${TIN} > 1`, `<p>Groupes classés (au moins ${TIC.min_members} titres) dont le ${TIN} dépasse 1, sur tous ceux qui ont un ${TIN} à cette séance : la <b>largeur</b> du mouvement, groupe par groupe. Dessous : la même part ${TI.delta} séances plus tôt.</p>${g3}<p>Toucher : affiche les groupes au-dessus de 1 ; à nouveau : retour au classement. Tous les groupes : bouton « Groupes » du fil.</p><p class="src">Indices équipondérés des groupes de config/groups.toml (clôtures Polygon / Massive).</p>`],
       sec: [`Secteurs ${TIN} > 1`, `<p>Secteurs TradingView dont le ${TIN} dépasse 1 : la tendance de fond, moins nerveuse que les industries.</p>${g3}<p>Toucher : affiche les secteurs au-dessus de 1 ; à nouveau : retour au classement.</p><p class="src">Indices équipondérés des secteurs TradingView (clôtures Polygon / Massive).</p>`],
       rot: [`Rotation ${SKP.rotation_window} j`, `<p>Industries qui <b>franchissent 1</b> en ${SKP.rotation_window} séances : <b>entrées</b> (${TIN} à 1 ou en dessous il y a ${SKP.rotation_window} séances, au-dessus aujourd'hui) et <b>sorties</b> (l'inverse). Le grand chiffre est le <b>solde</b> (entrées − sorties), comme le solde des ±4 % : au-dessus de 0, la hausse s'élargit à de nouvelles industries.</p>
         <p>Le solde est la variation du nombre d'industries au-dessus de 1 ; les deux chiffres dessous disent comment il se forme (+8 = 14 entrées et 6 sorties, ou 8 entrées et aucune sortie).</p>${g3.replace('pointillé : 50 %', 'barres : solde à chaque séance')}<p>Dernière ligne : le secteur où arrivent le plus d'industries (↑) et celui qu'elles quittent le plus (↓). <b>Toucher</b> : le <b>flux par secteur</b> détaillé (quelles industries entrent, lesquelles sortent) ; toucher un secteur ouvre ses industries.</p><p class="src">Pourquoi pas les rangs : un classement est à somme nulle, les places gagnées par les unes sont perdues par les autres.</p>`],
@@ -3118,7 +3123,7 @@
     if (kind === 'tk') return {
       sym: ['Ticker', '<p>Symbole ; dessous, nom de la société (« hors filtres » : pas dans l\'indice de son industrie).</p>'],
       sec: ['Secteur', `<p>Secteur TradingView ; rang du ${TIN} de son indice parmi les secteurs, à la dernière séance.</p>`],
-      ind: ['Industrie', `<p>Industrie TradingView ; rang du ${TIN} de son indice parmi les industries classées, part de ses actions au ${TIN} &gt; 1, étiquette chaud / émergent (voir la bulle de l'onglet).</p>`],
+      ind: ['Groupe', `<p>Groupe (config/groups.toml) ; rang du ${TIN} de son indice parmi les groupes classés, part de ses actions au ${TIN} &gt; 1, étiquette chaud / émergent (voir la bulle de l'onglet).</p>`],
       ti: [TIN, `<p>${TIN} de l'action − 1, en % (flèche : sens depuis ${TI.delta} séances) ; dessous, son rang dans son industrie.</p>`],
       dv: ['Volume en dollars', `<p>Volume en dollars de la séance du scan ${escH(CFG.sectors.breakouts.label)} : clôture × volume, relevé TradingView du soir (M = millions, Md = milliards). Colonne et filtre « Vol $ &gt; x M$ » affichés quand la liste vient de ce scan (bouton « Tickers » ou un titre du bloc, onglet Secteurs) ; « — » : ticker absent de la liste. « Effacer » les retire.</p>`],
       adr: ['ADR', ADR_TIP],
@@ -3137,8 +3142,8 @@
     }
     if (kind === 'lvl') return {
       sec: ['Secteurs TradingView', `<p>Les ${IND.sectors.length} secteurs de TradingView, classés par le ${TIN} de leur indice équipondéré (une action = un poids).</p><p>Actions retenues : ${filt}. Moins de ${TIC.min_members} titres : pas de rang.</p><p><b>›</b>, double-clic ou → : industries du secteur.</p>`],
-      ind: ['Industries TradingView', `<p>Les ${IND.industries.length} industries, avec un <b>rang global</b> (tous secteurs confondus). Les pastilles de secteur et « ${TIN} &gt; 1 » masquent des lignes sans changer les rangs.</p><p>Industrie de ${TIC.min_members} ou ${TIC.few_members - 1} titres : classée, marquée « peu de titres » ; moins de ${TIC.min_members} : pas de rang.</p><p><b>›</b>, double-clic ou → : actions de l'industrie.</p>`],
-      stk: ['Actions de l\'industrie', `<p>Les actions retenues de l'industrie (${filt}), classées par leur propre ${TIN}, calculé sur les clôtures ajustées des splits.</p><p>Fiche : bougies journalières, ${TIN} dans le temps, lien Finviz.</p>`],
+      ind: ['Groupes', `<p>Les ${IND.industries.length} groupes (config/groups.toml), avec un <b>rang global</b> (tous secteurs confondus). Les pastilles de secteur et « ${TIN} &gt; 1 » masquent des lignes sans changer les rangs.</p><p>Industrie de ${TIC.min_members} ou ${TIC.few_members - 1} titres : classée, marquée « peu de titres » ; moins de ${TIC.min_members} : pas de rang.</p><p>Accès direct : bouton « Groupes » du fil, depuis n'importe quel niveau ; « Copier » : les tickers des groupes affichés.</p><p><b>›</b>, double-clic ou → : actions du groupe.</p>`],
+      stk: ['Actions du groupe', `<p>Les actions retenues du groupe (${filt}), classées par leur propre ${TIN}, calculé sur les clôtures ajustées des splits.</p><p>Fiche : bougies journalières, ${TIN} dans le temps, lien Finviz.</p>`],
     }[key] || null;
     if (kind === 'tvsec') {
       if (key === 'all') return ['Tous les secteurs', `<p>Les ${IND.industries.length} industries, rang global.</p>`];
@@ -3153,7 +3158,7 @@
     }
     if (id === 'tv:above') return [`${TIN} > 1`, `<p>Ne montre que les lignes dont le ${TIN} dépasse 1 (moyenne des ${TI.short} dernières clôtures au-dessus de celle des ${TI.long} dernières). Les rangs ne changent pas.</p><p>Vaut pour les trois niveaux ; mémorisé.</p>`];
     if (kind === 'col') {
-      const of = { etf: 'des ETF', sec: 'des secteurs', ind: 'de toutes les industries (rang global, même filtrées)', stk: 'des actions de l\'industrie' }[lvl];
+      const of = { etf: 'des ETF', sec: 'des secteurs', ind: 'de tous les groupes (rang global, même filtrés)', stk: 'des actions du groupe' }[lvl];
       return {
         rank: ['Rang', `<p>Rang du ${TIN} parmi l'ensemble ${of}, à la séance du classement (<b>Stats du</b>). 1 = le plus élevé. « — » : pas de rang (historique trop court ou trop peu de titres).</p>`],
         sym: lvl === 'etf' ? ['Symbole', '<p>Ticker de l\'ETF ; nom complet au survol.</p>']
@@ -3566,7 +3571,7 @@
     const NI = IND.nine && Array.isArray(IND.nine.days) ? IND.nine : null, ki = IND.dates.indexOf(d), epS = new Set(), conv = new Map();
     if (NI && ki >= NI.start) (NI.days[ki - NI.start] || []).forEach(([s_, , q]) => { if (q & 4) epS.add(s_); });
     const MZ = mapAt(k);
-    if (MZ && MZ.ok9) [...MZ.pts, ...MZ.th].filter(o => o.m && ['rev', 'both', 'neuf'].includes(o.cl)).forEach(o => o.m.t.forEach(s_ => {   // nom et zone du groupe sur l'étiquette
+    if (MZ && MZ.ok9) zList(MZ).filter(o => o.m && ['rev', 'both', 'neuf'].includes(o.cl)).forEach(o => o.m.t.forEach(s_ => {   // nom et zone du groupe sur l'étiquette
       const z = o.cl === 'rev' && !o.th && o.px < MP.board.low_rank ? 'lo' : o.cl; (conv.get(s_) || conv.set(s_, []).get(s_)).push(o.x.g.k); if (!conv.z) conv.z = new Map(); if (!conv.z.has(s_)) conv.z.set(s_, z); }));
     items.forEach(r => { r.ep = epS.has(r.s) || r.epx === 1; r.cv = conv.get(r.s) || null; r.cz = conv.z ? conv.z.get(r.s) || null : null; });   // EP : matin (nine) ou soir (TradingView)
     const marked = items.some(r => r.pos != null), lanesN = [0, 1, 2].map(i => items.filter(r => r.lane === i).length);
@@ -3645,6 +3650,16 @@
   let mapSel = null;                                    // mapSel : industrie choisie (traînée, barre d'information) ; la carte n'a plus de repli propre (vue du bloc, 02/11/2026)
   // positions des industries à la séance k (mémorisé) : px = rang TI65 parmi les industries classées (0-100), py = part en 9M
   const mapMemo = new Map();
+  const MAP_ZONES = new Set(['rev', 'both', 'neuf']), thHomeMemo = new Map();
+  const zList = M => [...M.pts, ...(M.th || []).filter(o => !o.dup)];   // groupes et thèmes suivis qui ont leur propre ligne
+  function thHome(g) {                                  // clé du groupe qui contient tous les membres du thème g, sinon null
+    if (thHomeMemo.has(g.key)) return thHomeMemo.get(g.key);
+    if (!window.TICKERS) { if (!tkLoaded.tickers && typeof tkLoad === 'function') tkLoad(renderSecKpis); return null; }
+    const T = window.TICKERS, ci = T.cols.indexOf('ind'), ck = T.cols.indexOf('kept'); let home = null;
+    for (const s of g.m) { const r = tkLookup(s), k = r && r[ck] ? 'i:' + T.inds[r[ci]][0] : null;
+      if (!k || (home && k !== home)) { home = null; break; } home = k; }
+    thHomeMemo.set(g.key, home); return home;
+  }
   function mapAt(k) {
     if (mapMemo.has(k)) return mapMemo.get(k);
     const at = actAt(k), N9 = at ? nineAt(k) : null, ok9 = N9 && N9.days; if (!at) return null;
@@ -3662,8 +3677,12 @@
       o.cl = x.neuf ? 'neuf' : o.strong && x.hot ? 'both' : o.strong ? 'rev' : x.hot ? 'hot' : 'calm'; return o;
     }).filter(Boolean);
     const r = { pts, th, by: new Map(pts.map(o => [o.x.g.key, o])), tby: new Map(th.map(o => [o.x.g.key, o])), ok9, N9 };
+    // thème suivi contenu dans un seul groupe (06/12/2026) : pas de ligne à part si ce groupe est lui-même dans une zone ;
+    // règle stricte pour ne perdre aucun titre : tous les membres du panier sont des actions retenues de ce groupe (index Tickers)
+    th.forEach(o => { const gk = thHome(o.x.g), G = gk ? r.by.get(gk) : null;
+      if (G && MAP_ZONES.has(G.cl)) { o.dup = G; (G.thIn = G.thIn || []).push(o); } });
     if (mapMemo.size > 400) mapMemo.clear();
-    if (N9) mapMemo.set(k, r);                          // index Tickers en chargement (secours) : pas mémorisé
+    if (N9 && window.TICKERS) mapMemo.set(k, r);       // sans l'index Tickers : doublons pas encore repérés, pas mémorisé                          // index Tickers en chargement (secours) : pas mémorisé
     return r;
   }
   const MAP_TRAIL = MP.trail;                            // séances de la traînée (la séance affichée comprise)
@@ -3871,7 +3890,7 @@
     const rankHtml = o => `<span class="mb-rk" title="${escA(tpl(BD.rank_tip, { r: nf(o.px, 0), low: BD.low_rank }))}"><span class="rb" style="--low:${BD.low_rank}%"><i style="left:${o.px.toFixed(0)}%"></i></span>` +
       `<span class="rkl">${escH(tpl(MT.rank, { ti: TIN, r: '' }).trim())}</span> ${nf(o.px, 0)}${upOf(o) ? `<b class="mb-up" title="${escA(tpl(BD.rank_up_tip, { p: BD.rank_up_pts, s: BD.rank_up_sessions, low: BD.low_rank }))}">↑</b>` : ''}</span>`;
     const ZC = new Set(['rev', 'both', 'neuf']);
-    const zoneKeys = P => P && P.ok9 ? new Map([...P.pts, ...(P.th || [])].filter(o => ZC.has(o.cl)).map(o => [o.x.g.key, o.x.g.k])) : null;
+    const zoneKeys = P => P && P.ok9 ? new Map(zList(P).filter(o => ZC.has(o.cl)).map(o => [o.x.g.key, o.x.g.k])) : null;
     const ageTip = escA(BD.age_tip.replace('{k}', AC.nine_min).replace('{w}', AC.nine_window).replace('{notes}', BD.age_notes.join(' ; ')));
     // grille (02/11/2026, forme de la maquette validée) : une ligne par groupe = nom, zone en clair (ou sortie), rang TI65 en barre,
     // n / m en 9M et ses premiers titres ; une case par séance (nombre de titres en 9M, point = EP probable). Toucher une ligne :
@@ -3944,14 +3963,14 @@
         `${t.length > BD.row_tickers ? ` <span class="mb-more">+${t.length - BD.row_tickers}</span>` : ''}</span>` : '';
       const tip = m ? tpl(MT.row_tip, { k: x.g.k, n: m.n, m: n, p: nf(m.share, 0) }) : tpl(MT.row_tip_none, { k: x.g.k, m: n });
       return `<tr class="zr ${o.cl} z-${gone ? 'gone' : lo ? 'lo' : o.cl}${gone ? ' gone' : ''}${sel ? ' on' : ''}" role="button" tabindex="0" data-mapsel="${escA(key)}" aria-expanded="${sel}" title="${escA(tip)}">` +
-        `<td class="n"><span class="gn"><b>${escH(x.g.k)}</b>${o.th ? `<span class="mb-tt" title="${escA(BD.theme_tip)}">${escH(BD.theme_tag)}</span>` : ''}${badge}</span>` +
+        `<td class="n"><span class="gn"><b>${escH(x.g.k)}</b>${o.th ? `<span class="mb-tt" title="${escA(BD.theme_tip)}">${escH(BD.theme_tag)}</span>` : ''}${(o.thIn || []).map(q => `<span class="mb-tt" title="${escA(tpl(BD.theme_in_tip, { k: q.x.g.k, n: q.m ? q.m.n : 0, m: q.x.g.n, t: q.m ? q.m.t.join(', ') : '—', z: ZN[q.cl] || q.cl }))}">${escH(tpl(BD.theme_in, { k: q.x.g.k, n: q.m ? q.m.n : 0, m: q.x.g.n }))}</span>`).join('')}${badge}</span>` +
         `<span class="gt">${rankHtml(o)}<span class="sep">·</span><span class="mb-c">${m ? m.n : 0} / ${n}<span class="in9"> ${escH(BD.in9)}</span></span>${chips ? `<span class="sep sep2">·</span>${chips}` : ''}</span></td>${tds(key)}</tr>` +
         (zoneDay && zoneDay.startsWith(key + '|') ? dayPanel(o, +zoneDay.slice(key.length + 1)) : '') +
         (sel ? `<tr class="zd"><td colspan="${gks.length + 1}"><div class="zdi"><div class="zdh"><b>${escH(x.g.k)}${tipI('conv_detail', x.g.k)}</b><button type="button" class="mi-x" data-mapsel="" aria-label="${escA(MT.close)}">✕</button></div>${detail(o)}</div></td></tr>` : '');   // détail sous la ligne
     };
     const byN = (a, b) => (b.m ? b.m.n : 0) - (a.m ? a.m.n : 0) || b.py - a.py;
     const order = PR ? PR.order : BD.default_order;
-    const rs = [...M.pts, ...(M.th || [])].filter(o => order.includes(o.cl))
+    const rs = zList(M).filter(o => order.includes(o.cl))
       .sort((a, b) => order.indexOf(a.cl) - order.indexOf(b.cl) || lowOf(b) - lowOf(a) || byN(a, b));   // zone selon la phase, délaissées, nombre de 9M
     const inZ = new Set(rs.map(o => o.x.g.key)), parts = [], syms = [];
     rs.forEach(o => (o.m ? o.m.t.slice().sort() : []).forEach(s => syms.includes(s) || syms.push(s)));
@@ -4011,7 +4030,7 @@
       `<rect x="1" y="${(y - 1.5).toFixed(1)}" width="8" height="3" rx="1"/></svg>`;
   }
   // séance sans aucune liste 9M dans la fenêtre (avant le premier relevé) : inconnue, pas zéro (courbe et repère 3 mois justes)
-  const zoneAt = e => { const M = mapAt(e); return M && M.ok9 ? [...M.pts, ...M.th].filter(o => o.cl === 'rev' || o.cl === 'both' || o.cl === 'neuf') : null; };   // groupes du bloc Convergence des 9M
+  const zoneAt = e => { const M = mapAt(e); return M && M.ok9 ? zList(M).filter(o => o.cl === 'rev' || o.cl === 'both' || o.cl === 'neuf') : null; };   // groupes du bloc Convergence des 9M
   const nineCount = e => { const Z = zoneAt(e); return Z ? Z.length : null; };
   const skVal = (K, id, e) => { const v = id === 'bo9' ? (nineBo(e) || boCountAt(IND.dates[e]) || {}).a : id === 't9' ? nineCount(e) : id === 'th' ? actThAt(e) : id === 'stk' ? K.stk && K.stk[e] : id === 'rot' ? K.rot[e] && K.rot[e].net : id === 'rr' ? K.rr[e] && K.rr[e].ratio : K[id][e] && K[id][e].pct; return v == null ? null : v; };
   const RRT = SKP.rotation_ratio, rrCls = v => v == null ? '' : v < RRT[0] ? 'neg' : v >= RRT[1] ? 'pos' : '';
@@ -4041,6 +4060,7 @@
     // 9M à regarder / Thèmes 9M (31/10/2026) : ouvrent leur bloc et y mènent (pas d'état durable)
     bo9: { state: () => false, set: () => { boOpen = true; foldSet('bo', true); setTimeout(() => { const b = $('secBo'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 0); }, unset: () => {} },
     t9: { state: () => false, set: () => { zoneOpen = true; foldSet('zone', true); setTimeout(() => { const b = $('secMapRow'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 0); }, unset: () => {} },   // 02/11/2026 : vers Convergence des 9M
+    tq: { state: () => false, set: () => { zoneOpen = true; zoneFilter = 'both'; store.set('mm.zonefilter', 'both'); foldSet('zone', true); setTimeout(() => { const b = $('secMapRow'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 0); }, unset: () => {} },   // 06/12/2026 : Convergence filtrée sur Thème qui dure
     rr: { state: () => tvNav.lvl === 'ind' && skEntries === 'rr', set: () => { goLevel('ind'); skEntries = 'rr'; }, unset: () => { skEntries = false; } },
     stk: { state: () => tvNav.lvl === skStkLvl && secSort.k === 'brd' && secSort.dir < 0,
            set: () => { skStkLvl = tvNav.lvl === 'stk' || tvNav.lvl === 'act' ? 'sec' : tvNav.lvl; goLevel(skStkLvl); sortLevel(skStkLvl, { k: 'brd', dir: -1 }); },
@@ -4053,7 +4073,7 @@
     if (was === id) { skMode = null; return; }             // case active touchée : retour au classement
     SK_ACT[id].set(); skMode = id;
   }
-  const SK_GO = { bo9: 'Voir les Breakouts 9M, couloir « À regarder en premier »', t9: 'Voir la Convergence des 9M (groupes et leurs 9M)', th: 'Afficher les leaders actifs (groupes neufs et chauds)', ind: 'Afficher les industries au-dessus de 1', sec: 'Afficher les secteurs au-dessus de 1', rot: 'Voir le flux par secteur : où arrive et d\'où part le mouvement', rr: `Afficher les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances et toujours au-dessus`, stk: 'Classer par % des actions au-dessus de 1' };
+  const SK_GO = { tq: 'Voir les Thèmes qui durent dans la Convergence des 9M', bo9: 'Voir les Breakouts 9M, couloir « À regarder en premier »', t9: 'Voir la Convergence des 9M (groupes et leurs 9M)', th: 'Afficher les leaders actifs (groupes neufs et chauds)', ind: 'Afficher les industries au-dessus de 1', sec: 'Afficher les secteurs au-dessus de 1', rot: 'Voir le flux par secteur : où arrive et d\'où part le mouvement', rr: `Afficher les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances et toujours au-dessus`, stk: 'Classer par % des actions au-dessus de 1' };
   function renderSecKpis(dHover) {
     if (!dHover) renderSrch();                         // récap de la barre de recherche et surbrillance (03/11/2026)
     const box = $('secKpis'), note = $('secKpiNote'); if (!box || !note) return;
@@ -4066,13 +4086,13 @@
     const cnt = id => {                              // industries / secteurs au TI65 > 1
       const a = K[id][e], b = past >= 0 ? K[id][past] : null;
       // industries : la variation sur 5 j est le solde de la case Rotation (pas répétée ici) ; secteurs : part d'il y a Δ séances
-      return a ? [`${a.up}<span class="kden"> / ${a.n}</span>`, `${nf(a.pct, 0)} %<span class="kw"> des ${id === 'ind' ? 'industries' : 'secteurs'}</span>` +
+      return a ? [`${a.up}<span class="kden"> / ${a.n}</span>`, `${nf(a.pct, 0)} %<span class="kw"> des ${id === 'ind' ? 'groupes' : 'secteurs'}</span>` +
         (id === 'sec' && b ? `<span class="kw"> · il y a ${TI.delta} j : ${nf(b.pct, 0)} %</span>` : '')] : ['—', 'historique trop court'];   // « il y a 5 j » masqué sur mobile : la mini-courbe suffit
     };
     const series = id => Array.from({ length: TI.spark }, (_, j) => { const k = e - TI.spark + 1 + j; return k >= 0 ? skVal(K, id, k) : null; });
     const col = v => css(v == null ? '--muted' : v >= SKP.breadth_mid ? '--up' : '--down');
     const T_ = {
-      ind: () => { const [v, s] = cnt('ind'), g = skGauge(K, 'ind', e, f0); return [`Industries ${TIN} > 1`, v, s, spark(series('ind'), { ref: SKP.breadth_mid }, col(skVal(K, 'ind', e))), g]; },
+      ind: () => { const [v, s] = cnt('ind'), g = skGauge(K, 'ind', e, f0); return [`Groupes ${TIN} > 1`, v, s, spark(series('ind'), { ref: SKP.breadth_mid }, col(skVal(K, 'ind', e))), g]; },
       sec: () => { const [v, s] = cnt('sec'), g = skGauge(K, 'sec', e, f0); return [`Secteurs ${TIN} > 1`, v, s, spark(series('sec'), { ref: SKP.breadth_mid }, col(skVal(K, 'sec', e))), g]; },
       rot: () => {                                   // même lecture que « ±4 % du jour » : solde en grand, entrées / sorties dessous
         const lbl = `Rotation ${SKP.rotation_window} j`, r = K.rot[e]; if (!r) return [lbl, '—', 'historique trop court', '', { html: '', rec: 0 }];
@@ -4113,6 +4133,20 @@
         return [lbl, String(v), `${escH(tpl(TT.t9_sub, { n: nr, r: MP.board.low_label + (nr > 1 ? 's' : '') }))}<span class="kw"> · ${escH(tpl(TT.t9_kw, { k: AC.nine_min, p: AC.nine_share, w: AC.nine_window }))}</span>`,
           spark(series('t9'), { ref: 0 }, css(v ? '--ok' : '--muted')), skGauge(K, 't9', e, x => String(x))];
       },
+      tq: () => {                                    // Thèmes qui durent (06/12/2026) : les noms plutôt qu'une courbe (aucune avance mesurée pour un compte)
+        const TT = SKP.tiles_text, lbl = TT.tq, N9 = nineAt(e);
+        if (!N9 || !N9.days) return [lbl, '—', escH(window.TICKERS ? TT.t9_none : TT.t9_loading), '', { html: '', rec: 0 }];
+        const L = (zoneAt(e) || []).filter(o => o.cl === 'both').sort((a, b) => (b.m ? b.m.n : 0) - (a.m ? a.m.n : 0) || b.py - a.py);
+        const pd = IND.dates[e], pk = phaseKeyAt(pd) || (PHASES.length && pd > PHASES[PHASES.length - 1].d ? PHASES[PHASES.length - 1].k : null);
+        const PR = pk ? (MP.board.phase_rule || []).find(x => x.phases.includes(pk)) || null : null, first = PR ? PR.order[0] : null;
+        const ZN = { rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
+        const note = !first ? '' : first === 'both' ? TT.tq_first : tpl(TT.tq_after, { p: PHK[pk] ? PHK[pk].name : pk, z: ZN[first] || first });
+        // noms à droite (à la place de la courbe), un par ligne, avec leur nombre de titres en 9M ; le reste en « +n » sous le chiffre
+        const nm = o => `<div title="${escA(o.x.g.k + ' : ' + (o.m ? o.m.t.join(', ') : ''))}"><b>${escH(o.x.g.k)}</b> <span class="tqc">${o.m ? o.m.n : 0}</span></div>`;
+        const names = L.length ? `<div class="tqn">${L.slice(0, 3).map(nm).join('')}</div>` : '';
+        const sub = !L.length ? escH(TT.tq_none) : L.length > 3 ? escH(tpl(TT.tq_more, { n: L.length - 3 })) : '';
+        return [lbl, String(L.length), sub, names, { html: note ? `<div class="g3 gflow"><span>${escH(note)}</span></div>` : '', rec: 0 }];
+      },
       stk: () => {
         const v = K.stk ? K.stk[e] : null, b = K.stk && past >= 0 ? K.stk[past] : null;
         if (v == null) return [`Actions ${TIN} > 1`, '—', K.stk ? 'historique trop court' : 'disponible au prochain passage du robot', '', { html: '', rec: 0 }];
@@ -4121,7 +4155,7 @@
       },
     };
     // « Actions TI65 > 1 » : série publiée par le robot ; tant qu'elle manque (ancien fichier), la case n'est pas affichée
-    box.innerHTML = SKP.tiles.filter(id => (id !== 'stk' || K.stk) && (id !== 'th' && id !== 't9' || actData()) && (id !== 'bo9' || (window.TV_BREADTH || {}).breakouts)).map(id => {
+    box.innerHTML = SKP.tiles.filter(id => (id !== 'stk' || K.stk) && (id !== 'th' && id !== 't9' && id !== 'tq' || actData()) && (id !== 'bo9' || (window.TV_BREADTH || {}).breakouts)).map(id => {
       const [lbl, val, sub, sp, g] = T_[id](), on = SK_ACT[id].on();
       const ban = g.rec ? `<div class="kban" title="Indicateur retardé : information, pas un signal">${g.rec > 0 ? '▲ Plus haut' : '▼ Plus bas'} ${escH(SKP.record_text)}</div>` : '';
       return `<div class="kpi ${g.rec ? 'hot-warn' : ''}${on ? ' on' : ''}" data-sk="${id}" role="button" tabindex="0" aria-pressed="${on}" title="${escA(on ? 'Revenir au classement' : SK_GO[id])}">${ban}` +
@@ -4335,17 +4369,21 @@
     card.hidden = !D; if (!D) return;
     rrgE = e; $('rrgBody').hidden = !rrgOpen; $('rrgHead').setAttribute('aria-expanded', String(rrgOpen)); $('rrgHead').querySelector('.car').textContent = rrgOpen ? '▾' : '▸';
     // arbre de la carte (demande du 20/10/2026) : suit le niveau de la liste — secteurs, industries d'un secteur, actions d'une industrie
-    const lvl = tvNav.lvl === 'stk' && tvNav.ind ? 'stk' : tvNav.lvl === 'ind' && tvNav.sec !== 'all' ? 'ind' : 'sec', showInd = lvl === 'ind';
+    // 06/12/2026 : hors d'un secteur ou d'une industrie choisis (Leaders actifs, Breakouts 9M, Groupes · Tous), la carte montre les
+    // groupes de tout le marché par défaut ([sectors.rrg] default_level) ; niveau Secteurs de la liste = carte des secteurs
+    const lvl = tvNav.lvl === 'stk' && tvNav.ind ? 'stk' : tvNav.lvl === 'ind' ? 'ind' : tvNav.lvl === 'sec' ? 'sec' : RRG.default_level === 'sec' ? 'sec' : 'ind';
+    const showInd = lvl === 'ind', allInd = showInd && (tvNav.lvl !== 'ind' || tvNav.sec === 'all');
     const indRec = lvl === 'stk' ? IND.industries.find(x => x.k === tvNav.ind) : null, secK = lvl === 'stk' ? (indRec ? indRec.sec : tvNav.sec) : tvNav.sec;
     const stkItems = lvl === 'stk' ? rrgStocks(D, tvNav.ind) : null;
-    const items = lvl === 'stk' ? stkItems || [] : showInd ? D.ind.filter(x => x.sec === tvNav.sec) : D.sec;
-    $('rrgWhat').textContent = `· ${lvl === 'stk' ? 'actions · ' + tvNav.ind : showInd ? 'industries · ' + tvSecLabel(tvNav.sec) : 'secteurs'} · relatif au marché · ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })}` + (D.approx ? ' · marché approché' : '');
+    const items = lvl === 'stk' ? stkItems || [] : allInd ? D.ind : showInd ? D.ind.filter(x => x.sec === tvNav.sec) : D.sec;
+    $('rrgWhat').textContent = `· ${lvl === 'stk' ? 'actions · ' + tvNav.ind : allInd ? 'groupes · tout le marché' : showInd ? 'groupes · ' + tvSecLabel(tvNav.sec) : 'secteurs'} · relatif au marché · ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })}` + (D.approx ? ' · marché approché' : '');
     if (!rrgOpen) return;
-    const crumbs = [['sec', 'Secteurs']].concat(lvl !== 'sec' ? [['ind', tvSecLabel(secK)]] : [], lvl === 'stk' ? [['stk', tvNav.ind]] : []);
-    $('rrgNav').innerHTML = (lvl !== 'sec' ? `<button class="back" data-up="${lvl === 'stk' ? 'ind' : 'sec'}" aria-label="Niveau précédent" title="Niveau précédent">‹</button>` : '') +
-      crumbs.map(([k, l], i) => (i ? '<span class="sep">›</span>' : '') + `<button data-up="${k}" class="${k === lvl ? 'on' : ''}"${k === lvl ? ' aria-current="page"' : ''} data-sec="${escA(secK || '')}">${escH(l)}</button>`).join('');
+    const top = lvl === 'sec' || allInd, cur = allInd ? 'all' : lvl;   // niveau du haut : Secteurs ou Groupes (tout le marché)
+    const crumbs = top ? [['sec', 'Secteurs'], ['all', 'Groupes']] : [['sec', 'Secteurs']].concat([['ind', tvSecLabel(secK)]], lvl === 'stk' ? [['stk', tvNav.ind]] : []);
+    $('rrgNav').innerHTML = (!top ? `<button class="back" data-up="${lvl === 'stk' ? 'ind' : 'sec'}" aria-label="Niveau précédent" title="Niveau précédent">‹</button>` : '') +
+      crumbs.map(([k, l], i) => (i ? `<span class="sep">${top ? '·' : '›'}</span>` : '') + `<button data-up="${k}" class="${k === cur ? 'on' : ''}"${k === cur ? ' aria-current="page"' : ''} data-sec="${escA(secK || '')}">${escH(l)}</button>`).join('');
     // tickers : clés mises en avant au niveau affiché, pastilles « NVDA → Électronique › Semiconductors »
-    const TKs = rrgTickers(), tkKey = t => !t.r ? null : lvl === 'sec' ? t.r.secName : lvl === 'ind' ? (t.r.secName === tvNav.sec ? t.r.indName : null) : (t.r.indName === tvNav.ind ? t.s : null);
+    const TKs = rrgTickers(), tkKey = t => !t.r ? null : lvl === 'sec' ? t.r.secName : lvl === 'ind' ? (allInd || t.r.secName === tvNav.sec ? t.r.indName : null) : (t.r.indName === tvNav.ind ? t.s : null);
     const tkFocus = new Set(TKs.list.map(tkKey).filter(Boolean));
     $('rrgChips').innerHTML = TKs.wait ? '<span class="unk">chargement de l\'index des tickers…</span>' : TKs.list.map(t => t.r
       ? `<button data-tkgo="${escA(t.s)}" title="Les industries de son secteur, la sienne en avant (la toucher : ses actions)${t.r.kept ? '' : ' (action hors filtres : pas dans l\'indice de son industrie)'}"><b>${escH(t.s)}</b> → ${escH(tvSecLabel(t.r.secName))} › ${escH(t.r.indName)}${grpTag(t.r)}${t.r.kept ? '' : ' · hors filtres'}</button>`
@@ -4360,9 +4398,16 @@
     rrgHits = [];
     g.font = '11px -apple-system, "Segoe UI", sans-serif';
     if (!pts.length) { g.fillStyle = css('--ctext'); g.textAlign = 'center'; g.fillText('Historique trop court', W / 2, H / 2); $('rrgInfo').textContent = ''; $('rrgTab').innerHTML = ''; return; }
-    let hx = 0, hy = 0; pts.forEach(o => o.tr.forEach(([a, b]) => { hx = Math.max(hx, Math.abs(a - 100)); hy = Math.max(hy, Math.abs(b - 100)); }));
+    // carte dense (06/12/2026 : ~200 groupes de tout le marché) : échelle sur le quantile dense_quantile des positions du jour (les
+    // extrêmes sont posés sur le bord, cerclés), traînées des seuls points mis en avant, points plus petits, dense_labels noms au plus
+    const dense = pts.length >= RRG.dense_from;
+    let hx = 0, hy = 0;
+    if (dense) { const qa = pts.map(o => Math.abs(o.tr[o.tr.length - 1][0] - 100)).sort((a, b) => a - b), qb = pts.map(o => Math.abs(o.tr[o.tr.length - 1][1] - 100)).sort((a, b) => a - b), qi = Math.min(pts.length - 1, Math.floor(RRG.dense_quantile * pts.length)); hx = qa[qi]; hy = qb[qi]; }
+    else pts.forEach(o => o.tr.forEach(([a, b]) => { hx = Math.max(hx, Math.abs(a - 100)); hy = Math.max(hy, Math.abs(b - 100)); }));
     hx = (hx || 1) * 1.18; hy = (hy || 1) * 1.18;
-    const P = 6, X = v => P + (v - 100 + hx) / (2 * hx) * (W - 2 * P), Y = v => H - P - (v - 100 + hy) / (2 * hy) * (H - 2 * P);
+    const P = 6, Xr = v => P + (v - 100 + hx) / (2 * hx) * (W - 2 * P), Yr = v => H - P - (v - 100 + hy) / (2 * hy) * (H - 2 * P);
+    const E0 = P + 7, clampX = x => Math.max(E0, Math.min(W - E0, x)), clampY = y => Math.max(E0, Math.min(H - E0, y));
+    const X = v => dense ? clampX(Xr(v)) : Xr(v), Y = v => dense ? clampY(Yr(v)) : Yr(v);
     const cx = X(100), cy = Y(100);
     [[cx, P, W - P - cx, cy - P, '--upbg'], [cx, cy, W - P - cx, H - P - cy, '--warnbg'], [P, cy, cx - P, H - P - cy, '--downbg'], [P, P, cx - P, cy - P, '--rrgimpr']]
       .forEach(([x0, y0, w, h, c]) => { g.fillStyle = css(c); g.fillRect(x0, y0, w, h); });
@@ -4385,8 +4430,10 @@
     const lab = k => { const s = lvl === 'sec' ? tvSecLabel(k) : k; return s.length > 18 ? s.slice(0, 17) + '…' : s; };
     // au niveau secteurs, le tableau liste les industries de tout le marché, secteur sous le nom (mesure du 21/10/2026 : le signal
     // apparaît au niveau des industries) ; la carte reste sur les secteurs. Ailleurs, le tableau suit la carte.
-    const tabInd = lvl === 'sec', tItems = tabInd ? D.ind : items, tLvl = tabInd ? 'ind' : lvl, scope = tabInd ? 'ind:*' : lvl + ':' + (lvl === 'stk' ? tvNav.ind : tvNav.sec);
-    rrgTabInd = tabInd;
+    // tableau du marché (groupes de tout le marché) sur la carte des secteurs et sur celle de tous les groupes ; secMap : les lignes
+    // y sont des groupes mais les points des secteurs (toucher une ligne = son secteur en avant)
+    const tabInd = lvl === 'sec' || allInd, secMap = lvl === 'sec', tItems = tabInd ? D.ind : items, tLvl = tabInd ? 'ind' : lvl, scope = tabInd ? 'ind:*' : lvl + ':' + (lvl === 'stk' ? tvNav.ind : tvNav.sec);
+    rrgTabInd = secMap;
     // vue du tableau : une pour la liste du marché (carte des secteurs), une autre dans un secteur ou une industrie (Tous par défaut :
     // Pistes y filtre presque tout, on y revoyait la seule ligne déjà touchée — retour du 21/10/2026)
     const VW = tabInd ? rrgView : rrgViewIn;
@@ -4398,7 +4445,7 @@
       chg: dv.filter(r => r.fort || r.bas).sort((p, q) => p.weak - q.weak || q.m - p.m), all: dv.slice().sort((p, q) => q.a - p.a) };
     // table_rows lignes dans toutes les vues, Tous compris (183 actions de Packaged Software : 47 ms par mouvement de frise sinon)
     const shown = rrgAll ? views[VW] : views[VW].slice(0, RRG.table_rows);
-    const inView = new Set(VW === 'all' ? [] : shown.map(r => tabInd ? r.sec : r.k));   // industries listées : leur secteur en avant
+    const inView = new Set(VW === 'all' ? [] : shown.map(r => secMap ? r.sec : r.k));   // industries listées : leur secteur en avant
     // mise en avant : survol ou toucher > tickers saisis > lignes de la vue Confirmés / Pistes / Changements ; les autres en retrait
     const focus = rrgHot ? new Set([rrgHot]) : tkFocus, byMv = !focus.size && inView.size > 0;
     const emph = k => focus.size ? focus.has(k) : byMv ? inView.has(k) : false, dim = k => focus.size ? !focus.has(k) : byMv ? !inView.has(k) : false;
@@ -4408,12 +4455,18 @@
       g.fillStyle = c; g.beginPath(); g.moveTo(tx, ty); g.lineTo(bx - uy * 5, by + ux * 5); g.lineTo(bx + uy * 5, by - ux * 5); g.closePath(); g.fill(); };
     pts.slice().sort((u, v) => dim(v.x.k) - dim(u.x.k) || emph(u.x.k) - emph(v.x.k)).forEach(o => {
       const [a, b] = o.tr[o.tr.length - 1], q = rrgQ(a, b), c = col(q), rv = o.x.rv ? o.x.rv[e] : null, f = emph(o.x.k), d = dim(o.x.k), soft = byMv && d;
-      g.strokeStyle = c; g.globalAlpha = soft ? .28 : d ? .12 : f ? .95 : .5; g.lineWidth = f ? 2.2 : 1.2;
-      g.beginPath(); o.tr.forEach(([u, v], i) => i ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v))); g.stroke();
-      o.tr.slice(0, -1).forEach(([u, v]) => { g.fillStyle = c; g.beginPath(); g.arc(X(u), Y(v), f ? 2.4 : 1.4, 0, 2 * Math.PI); g.fill(); });
-      const r = rv == null ? 5 : Math.max(3, Math.min(10, 2 + 4 * rv));   // taille : volume en dollars relatif au marché (1 = comme le marché)
+      if (!dense || f) {                              // carte dense : traînée des seuls points mis en avant
+        g.strokeStyle = c; g.globalAlpha = soft ? .28 : d ? .12 : f ? .95 : .5; g.lineWidth = f ? 2.2 : 1.2;
+        g.beginPath(); o.tr.forEach(([u, v], i) => i ? g.lineTo(X(u), Y(v)) : g.moveTo(X(u), Y(v))); g.stroke();
+        o.tr.slice(0, -1).forEach(([u, v]) => { g.fillStyle = c; g.beginPath(); g.arc(X(u), Y(v), f ? 2.4 : 1.4, 0, 2 * Math.PI); g.fill(); });
+      }
+      // taille : volume en dollars relatif au marché (1 = comme le marché) ; plus petite sur la carte dense
+      const r = dense ? (rv == null ? 3.5 : Math.max(2.5, Math.min(7, 1.5 + 3 * rv))) : rv == null ? 5 : Math.max(3, Math.min(10, 2 + 4 * rv));
+      const out = dense && (Xr(a) !== X(a) || Yr(b) !== Y(b));   // hors échelle : posé sur le bord, cerclé
       if (f && o.tr.length > 1) { const [u1, v1] = o.tr[o.tr.length - 2]; g.globalAlpha = 1; arrow(X(u1), Y(v1), X(a), Y(b), r, c); }
-      g.globalAlpha = soft ? .55 : d ? .25 : 1; g.fillStyle = c; g.beginPath(); g.arc(X(a), Y(b), r, 0, 2 * Math.PI); g.fill(); g.globalAlpha = 1;
+      g.globalAlpha = soft ? (dense ? .4 : .55) : d ? .25 : 1; g.fillStyle = c; g.beginPath(); g.arc(X(a), Y(b), r, 0, 2 * Math.PI); g.fill();
+      if (out) { g.strokeStyle = css('--ctext'); g.lineWidth = 1; g.beginPath(); g.arc(X(a), Y(b), r + 2, 0, 2 * Math.PI); g.stroke(); }
+      g.globalAlpha = 1;
       if (f && focus.size) {
         g.strokeStyle = css('--ccross'); g.lineWidth = 2; g.beginPath(); g.arc(X(a), Y(b), r + 3, 0, 2 * Math.PI); g.stroke();
         const [u0, v0] = o.tr[0];                     // début de la traînée daté : d'où vient le point
@@ -4423,15 +4476,18 @@
     });
     // étiquettes : d'abord les points les plus éloignés du centre (les plus nets) ; une étiquette qui en recouvrirait une autre
     // est omise (le point reste touchable, son nom s'affiche dessous) ; celle du point touché est toujours écrite
-    const placed = [];
+    const placed = []; let plain = 0;                // carte dense : dense_labels noms au plus hors points mis en avant
     rrgHits.slice().sort((p, q) => (q.emph ? 1 : 0) - (p.emph ? 1 : 0) || ((q.x - cx) ** 2 + (q.y - cy) ** 2) - ((p.x - cx) ** 2 + (p.y - cy) ** 2)).forEach(p => {
+        if (dense && !p.emph && plain >= RRG.dense_labels) return;
         if (p.emph) g.font = '600 12px -apple-system, "Segoe UI", sans-serif';
         const s = lab(p.k), w = g.measureText(s).width, right = p.x > W * 0.72, x0 = right ? p.x - p.r - 3 - w : p.x + p.r + 3;
         const hit = bx => placed.some(b => !(bx[2] < b[0] || bx[0] > b[2] || bx[3] < b[1] || bx[1] > b[3]));
         // nom mis en avant qui en recouvre un autre : décalé au-dessus, puis au-dessous (il reste toujours écrit) ; les autres : omis
         let y = p.y; const at = dy => [x0 - 1, p.y + dy - 7, x0 + w + 1, p.y + dy + 7];
+        if (dense && (p.y < P + 20 || p.y > H - P - 20)) { const dy = p.y < P + 20 ? 14 : -14; if (!hit(at(dy))) { placed.push(at(dy)); if (!p.emph) plain++; g.fillStyle = css(p.emph ? '--ccross' : '--ctext'); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(s, x0, p.y + dy); g.font = '11px -apple-system, "Segoe UI", sans-serif'; return; } }   // bord haut ou bas : nom à l'intérieur
         if (hit(at(0))) { if (!p.emph || p.dim) { g.font = '11px -apple-system, "Segoe UI", sans-serif'; return; } y = p.y + ([-14, 14, -28, 28].find(dy => !hit(at(dy))) ?? 0); }
         else if (p.dim) return;                                                                                      // atténués : sans nom
+        if (!p.emph) plain++;
         placed.push(at(y - p.y)); g.fillStyle = css(p.emph ? '--ccross' : '--ctext'); g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(s, x0, y);
         g.font = '11px -apple-system, "Segoe UI", sans-serif';
       });
@@ -4455,7 +4511,7 @@
     const actLeg = AT && AT.active.length && lvl !== 'stk' ? ` · ${lvl === 'sec' ? 'pastille' : 'anneau'} = groupes actifs du ${lvl === 'sec' ? 'secteur' : 'jour'} (couleurs Neuf / Chaud du bloc Groupes actifs)` : '';
     const h = rrgHits.find(p => p.k === rrgHot), cnt = q => rrgHits.filter(p => p.q === q).length, nm = k => escH(lvl === 'sec' ? tvSecLabel(k) : k);
     const tkLine = tkFocus.size ? 'En avant : ' + rrgHits.filter(p => tkFocus.has(p.k)).map(p => `<b>${nm(p.k)}</b> (${escH(RRG.labels[p.q])})`).join(' · ') + ' · ' : '';
-    const tr0 = tabInd && rrgTabHot ? dv.find(r => r.k === rrgTabHot) : null;
+    const tr0 = secMap && rrgTabHot ? dv.find(r => r.k === rrgTabHot) : null;
     $('rrgInfo').innerHTML = tr0 ? `<b>${escH(tr0.k)}</b> · ${escH(tvSecLabel(tr0.sec))} (en avant sur la carte) · ${escH(RRG.labels[tr0.to])} · force relative ${nf(tr0.a, 1)}` +
         ` <button type="button" class="rrgopen" data-openind="1">Ouvrir ›</button>` + actOf(tr0.k, true)
       : h ? `<b>${nm(h.k)}</b> · ${escH(RRG.labels[h.q])} · force relative ${nf(h.a, 1)} · accélération ${nf(h.b, 1)}` +
@@ -4483,7 +4539,7 @@
     const dep = VW === 'conf' || VW === 'pist', ns = r => VW === 'conf' ? r.nc : r.np;   // colonne « Depuis » : vues Confirmés et Pistes
     const depc = r => { const n = ns(r); return n ? `${n >= RRG.streak_max ? RRG.streak_max + '+' : n} j` : '—'; };
     const tn = k => escH(tLvl === 'sec' ? tvSecLabel(k) : k);
-    const tr = r => `<tr data-mv="${escA(r.k)}" tabindex="0" class="${(tabInd ? rrgTabHot : rrgHot) === r.k ? 'on' : ''}${(r.weak && VW === 'chg') || (r.watch && VW === 'pist') ? ' rtweak' : ''}">` +
+    const tr = r => `<tr data-mv="${escA(r.k)}" tabindex="0" class="${(secMap ? rrgTabHot : rrgHot) === r.k ? 'on' : ''}${(r.weak && VW === 'chg') || (r.watch && VW === 'pist') ? ' rtweak' : ''}">` +
       `<td class="rtn"><i style="background:var(${zc(r.to)})"></i>${tLvl === 'ind' && actInd.has(r.k) ? `<span class="etat ${actInd.get(r.k).neuf ? 'neuf' : 'chaud'}">${actInd.get(r.k).neuf ? 'Neuf' : 'Chaud'}</span>` : ''}${tn(r.k)}${tags(r)}${tabInd ? `<span class="rtsec">${escH(tvSecLabel(r.sec))} · ${r.n} titres</span>` : ''}` +
       `<small>${dep && ns(r) ? `depuis ${depc(r)} · ` : ''}${zone(r)} · ${escH(TIN)} ${t65c(r)}</small></td>` +   // mobile : la persistance d'abord (ligne coupée à droite)
       `<td class="rtz">${zone(r)}</td>${dep ? `<td class="rts">${depc(r)}</td>` : ''}<td class="rtf">${spark(r.sp)}${nf(r.a, 1)}</td><td class="rtt rtv${r.t65 != null && r.t65 > RRG.confirm_ti65 ? ' hi' : ''}">${t65c(r)}</td>` +
@@ -4503,7 +4559,7 @@
       `<p>Passées en « ${escH(RRG.views.conf)} » dans les ${MS.out.map(o => `${o.H} séances : ${rate(o.hit.pist)}`).join(', ')} ; « ${escH(RRG.tags.watch)} » passés en « ${escH(RRG.views.pist)} » ou « ${escH(RRG.views.conf)} » dans les ${MS.out.map(o => `${o.H} séances : ${rate(o.hit.watch)}`).join(', ')}.</p>`;
     rrgNotes = {
       use: [`Depuis ${W1 === 1 ? 'la veille' : W1 + ' séances'}`, `<p>La séance affichée comparée à ${W1 === 1 ? 'la veille' : W1 + ' séances avant'} (Δ ${W1} j) et à ${W2} séances avant (Δ ${W2} j) ; le tableau suit la frise et le niveau de la carte.</p>
-        <p>Trois vues : <b>${escH(RRG.views.pist)}</b> (le prochain), <b>${escH(RRG.views.conf)}</b> (déjà en place), <b>${escH(RRG.views.chg)}</b> (ce qui a bougé) ; chaque bouton a sa bulle. ${tabInd ? "Sur la carte des secteurs, le tableau liste les <b>industries de tout le marché</b> (secteur et nombre de titres sous le nom), là où le repère mesuré trouve un signal ; leurs secteurs sont mis en avant sur la carte. Toucher une ligne : son secteur en avant (et « Ouvrir › » sous la carte) ; à nouveau : l'industrie s'ouvre (ses actions). Dans un secteur ou une industrie, le tableau a sa propre vue (${escH(RRG.views[RRG.default_view_in])} au départ)." : "Les lignes de la vue sont mises en avant sur la carte ; toucher une ligne : la mettre en avant, à nouveau : l'ouvrir."} ▾ réduit le tableau sans réduire la carte.</p>`],
+        <p>Trois vues : <b>${escH(RRG.views.pist)}</b> (le prochain), <b>${escH(RRG.views.conf)}</b> (déjà en place), <b>${escH(RRG.views.chg)}</b> (ce qui a bougé) ; chaque bouton a sa bulle. ${secMap ? "Sur la carte des secteurs, le tableau liste les <b>industries de tout le marché</b> (secteur et nombre de titres sous le nom), là où le repère mesuré trouve un signal ; leurs secteurs sont mis en avant sur la carte. Toucher une ligne : son secteur en avant (et « Ouvrir › » sous la carte) ; à nouveau : l'industrie s'ouvre (ses actions). Dans un secteur ou une industrie, le tableau a sa propre vue (${escH(RRG.views[RRG.default_view_in])} au départ)." : "Les lignes de la vue sont mises en avant sur la carte ; toucher une ligne : la mettre en avant, à nouveau : l'ouvrir."} ▾ réduit le tableau sans réduire la carte.</p>`],
       conf: [escH(RRG.views.conf), `<p>${escH(RRG.views.conf)} : ${escH(RRG.labels.lead)}, ${escH(TIN)} seul > ${nf(RRG.confirm_ti65, 2)} (il monte, pas seulement moins que le marché)${tLvl === 'stk' ? '' : `, au moins ${bpc} de ses ${mem} au-dessus de 1`}, Δ ${W2} j positif ; triés par force relative. « ${escH(RRG.tags.fade)} » : accélération en baisse sur ${W2} j.</p>${mConf}`],
       pist: [escH(RRG.views.pist), `<p>${escH(RRG.views.pist)} : force relative ≤ ${nf(RRG.pistes_max_rs, 0)} (pas encore étendue), en hausse sur ${W2} j, accélération en hausse${tLvl === 'sec' ? `, plus d'${mem} entrées au-dessus de 1 que sorties en ${RW} j` : tLvl === 'ind' ? `, part des ${mem} au-dessus de 1 en hausse` : ''} ; triées par persistance (depuis), puis élargissement, puis Δ ${W2} j. « ${escH(RRG.tags.watch)} » : ${escH(RRG.labels.lag)} dont la baisse ralentit.</p>${mPist}`],
       chg: [escH(RRG.views.chg), `<p>Mouvements forts, puis bascules de zone. <b>${escH(RRG.tags.strong)}</b> : déplacement sur la carte ≥ ${nf(RRG.major_factor, 1)} × le mouvement médian de la séance (${nf(med, 2)}) ; bascules « ${escH(RRG.tags.edge)} » (à moins de ${nf(RRG.zone_margin, 1)} de l'axe) en dernier.</p>`],
@@ -4520,10 +4576,10 @@
     rrgNotes.name[1] = rrgNotes.zone[1] + rrgNotes.ti65[1];
     const empty = { conf: 'Aucun confirmé à cette séance', pist: 'Aucune piste à cette séance', chg: 'Aucun changement majeur', all: '' }[VW];
     $('rrgTab').innerHTML = !dv.length ? '' : `<div class="rthead"><button type="button" class="rttog" data-rtog="1" aria-expanded="${rrgTabOpen}" title="${rrgTabOpen ? 'Réduire' : 'Afficher'} le tableau (la carte reste)">` +
-      `<span class="car">${rrgTabOpen ? '▾' : '▸'}</span><b>Depuis ${W1 === 1 ? 'la veille' : W1 + ' séances'}</b></button>${tipI('skpi:rtuse', 'tableau « Depuis la veille »')}<span class="rtd">${sh(e)} vs ${sh(e - W1)} · ${tabInd ? `${dv.length} industries, tout le marché` : tLvl === 'stk' ? `actions de ${escH(tvNav.ind)}` : `industries de ${escH(tvSecLabel(tvNav.sec))}`}</span>` +
+      `<span class="car">${rrgTabOpen ? '▾' : '▸'}</span><b>Depuis ${W1 === 1 ? 'la veille' : W1 + ' séances'}</b></button>${tipI('skpi:rtuse', 'tableau « Depuis la veille »')}<span class="rtd">${sh(e)} vs ${sh(e - W1)} · ${tabInd ? `${dv.length} groupes, tout le marché` : tLvl === 'stk' ? `actions de ${escH(tvNav.ind)}` : `groupes de ${escH(tvSecLabel(tvNav.sec))}`}</span>` +
       `<span class="rtseg" role="group" aria-label="Vue du tableau">${['pist', 'conf', 'chg'].map(k => [k, escH(RRG.views[k])]).map(([k, l]) =>
         `<button type="button" data-rv="${k}" class="${VW === k ? 'on' : ''}" aria-pressed="${VW === k}">${l} <b>${views[k].length}</b>${tipI('skpi:rt' + k, l)}</button>`).join('')}</span></div>` +
-      (!rrgTabOpen ? '' : `<table class="rtab"><thead><tr><th class="rtn">${tLvl === 'sec' ? 'Secteur' : tLvl === 'ind' ? 'Industrie' : 'Action'}<span class="rtmob">${tipI('skpi:rtname', 'zone et TI65')}</span></th><th class="rtz">Zone${tipI('skpi:rtzone', 'zone')}</th>${dep ? `<th class="rts">Depuis${tipI('skpi:rtsince', 'depuis')}</th>` : ''}<th class="rtf">Force rel. ${RRG.trail} j${tipI('skpi:rtforce', 'force relative')}</th>` +
+      (!rrgTabOpen ? '' : `<table class="rtab"><thead><tr><th class="rtn">${tLvl === 'sec' ? 'Secteur' : tLvl === 'ind' ? 'Groupe' : 'Action'}<span class="rtmob">${tipI('skpi:rtname', 'zone et TI65')}</span></th><th class="rtz">Zone${tipI('skpi:rtzone', 'zone')}</th>${dep ? `<th class="rts">Depuis${tipI('skpi:rtsince', 'depuis')}</th>` : ''}<th class="rtf">Force rel. ${RRG.trail} j${tipI('skpi:rtforce', 'force relative')}</th>` +
       `<th class="rtt">${escH(TIN)}${tipI('skpi:rtti65', TIN)}</th><th>Δ ${W1} j</th><th>Δ ${W2} j${tipI('skpi:rtdelta', 'Δ')}</th>` +
       `<th class="rtb">${tLvl === 'sec' ? 'Ind. &gt; 1' : 'Act. &gt; 1'}${tipI('skpi:rtbrd', tLvl === 'sec' ? 'industries au-dessus de 1' : 'actions au-dessus de 1')}</th>` +
       `<th>Vol.${tipI('skpi:rtvol', 'volume')}</th></tr></thead><tbody>` +
@@ -4573,7 +4629,7 @@
       secSel = p.k; if (isStacked()) { $('view-sec').classList.add('detail'); if (window.scrollTo) window.scrollTo(0, 0); }
       renderSectors(); return;
     }
-    tvNav = p.lvl === 'ind' ? { lvl: 'stk', sec: tvNav.sec, ind: p.k } : { lvl: 'ind', sec: p.k, ind: null }; tvSave(); secSel = null;
+    tvNav = p.lvl === 'ind' ? { lvl: 'stk', sec: tvNav.lvl === 'ind' ? tvNav.sec : 'all', ind: p.k } : { lvl: 'ind', sec: p.k, ind: null }; tvSave(); secSel = null;   // groupe de la carte du marché : retour = tous les groupes
     renderSectors(); const sc = $('secScroll'); if (sc) sc.scrollTop = 0;
   }
   $('rrgInfo').addEventListener('click', ev => {     // « Ouvrir › » / « Fiche › » du point mis en avant (le double toucher reste possible)
@@ -4583,9 +4639,10 @@
   });
   $('rrgNav').addEventListener('click', ev => {       // fil de la carte : Secteurs › secteur › industrie ; ‹ = niveau précédent (l'élément quitté reste choisi)
     const b = ev.target.closest('[data-up]'); if (!b) return;
-    const to = b.dataset.up, from = tvNav.lvl === 'stk' ? 'stk' : tvNav.lvl === 'ind' && tvNav.sec !== 'all' ? 'ind' : 'sec'; if (to === from) return;
+    const to = b.dataset.up, from = tvNav.lvl === 'stk' ? 'stk' : tvNav.lvl === 'ind' && tvNav.sec !== 'all' ? 'ind' : tvNav.lvl === 'sec' ? 'sec' : tvNav.lvl === 'ind' ? 'all' : null; if (to === from) return;
     const indK = tvNav.ind, secK = b.dataset.sec || tvNav.sec;
-    if (to === 'sec') { tvNav = { lvl: 'sec', sec: secK, ind: null }; secSel = secK; }
+    if (to === 'all') { tvNav = { lvl: 'ind', sec: 'all', ind: null }; secSel = null; }   // tous les groupes (06/12/2026)
+    else if (to === 'sec') { tvNav = { lvl: 'sec', sec: secK, ind: null }; secSel = secK; }
     else { tvNav = { lvl: 'ind', sec: secK, ind: null }; secSel = indK; }
     tvSave(); rrgHot = null; skMode = null; renderSectors();
   });
@@ -4697,7 +4754,7 @@
         : `<td><span class="tag">${r.count}/${TI.long} séances</span></td>`,
       delta: r => `<td class="c-delta">${delta(r)}</td>`,
       spark: r => `<td class="spark c-spark" title="${escA(`${TIN} : ` + r.sp.map(v => v == null ? '—' : nf(v, 3)).slice(-5).join(' → '))}">${sparkSvg(r.sp)}</td>`,
-      open: r => `<td class="open c-open"><button class="drill" type="button" data-open="${escA(r.x.s)}" aria-label="Ouvrir ${escA(r.x.lbl || r.x.s)}" title="${D.kind === 'sec' ? 'Industries du secteur' : 'Actions de l\'industrie'}">›</button></td>`,
+      open: r => `<td class="open c-open"><button class="drill" type="button" data-open="${escA(r.x.s)}" aria-label="Ouvrir ${escA(r.x.lbl || r.x.s)}" title="${D.kind === 'sec' ? 'Groupes du secteur' : 'Actions du groupe'}">›</button></td>`,
     };
     const dmax = Math.max(1e-9, ...secRows.filter(r => r.dev != null).map(r => Math.abs(r.dev)));   // échelle commune à tous les filtres
     const dbar = v => `<i class="${v >= 0 ? 'u' : 'd'}" style="width:${Math.max(2, Math.abs(v) / dmax * 100)}%"></i>`;
@@ -4710,7 +4767,7 @@
       return `<tr data-s="${escA(r.x.s)}" class="${cl}">${cols.map(id => cell[id](r)).join('')}</tr>`;
     }).join('') + (D.kind === 'act' && sorted.length > lim ? `<tr class="rkmore"><td colspan="${cols.length}"><button type="button" data-actall="1">${actAll ? `Revenir aux ${lim} premiers` : `+ ${sorted.length - lim} autres`}</button></td></tr>` : '');
     const nRanked = secRows.filter(r => r.rank != null).length, short = secRows.length - nRanked;
-    const unit = { etf: 'ETF classés', sec: 'secteurs classés', ind: 'industries classées', stk: 'actions classées', act: 'leaders actifs', bo: 'titres' }[D.kind];
+    const unit = { etf: 'ETF classés', sec: 'secteurs classés', ind: 'groupes classés', stk: 'actions classées', act: 'leaders actifs', bo: 'titres' }[D.kind];
     $('secMeta').textContent = D.kind === 'bo' ? `${BOC.short_label} du ${fmtDate(D.day)} · ${secRows.length} ${unit} · graphiques jusqu'au ${fmtDate(D.dates[secBuiltEnd], { day: 'numeric', month: 'short' })}`
       : `${fmtDate(D.dates[secBuiltEnd])} · ${nRanked} ${unit}${short ? ` · ${short} sans rang` : ''}`;
     const late = secView === 'tv' && !pinned && SEC && IND && IND.asof < SEC.asof;   // séance des ETF plus récente que celle de TradingView
@@ -4718,7 +4775,7 @@
     if (late) $('secMeta').innerHTML = `<span class="neg" title="Les actions viennent de l'historique Polygon (plan gratuit), publié le lendemain matin de la séance">⚠ séance du ${fmtDate(SEC.asof, { day: 'numeric', month: 'short' })} pas encore publiée</span> · ` + escH($('secMeta').textContent);
     const sel = body.querySelector && body.querySelector('tr.sel');
     const lblOf = new Map(sorted.map(r => [r.x.s, r.x.lbl || r.x.s]));
-    detNavSync('sec', sorted.map(r => r.x.s), secSel, { etf: 'ETF', sec: 'Secteur', ind: 'Industrie', stk: 'Titre', act: 'Titre' }[D.kind], s => lblOf.get(s) || s);
+    detNavSync('sec', sorted.map(r => r.x.s), secSel, { etf: 'ETF', sec: 'Secteur', ind: 'Groupe', stk: 'Titre', act: 'Titre' }[D.kind], s => lblOf.get(s) || s);
     renderSecKpis();                                 // après syncSort : état actif des raccourcis (tri, filtre) à jour
     fitSecLayout();
     if (sel) scrollWithin($('secScroll'), sel, 'y');   // ligne choisie visible dans la liste, sans faire défiler la page (changement de date)
@@ -4885,6 +4942,7 @@
       store.set(selKey(), secSel || ''); secView = b.dataset.etf != null ? 'etf' : 'tv'; store.set('mm.secview', secView); secSel = store.get(selKey());
       secBuiltKey = ''; secSortLvl = null; $('view-sec').classList.remove('detail'); renderSectors(); return; }
     if (b.dataset.lvl != null && (tvNav.lvl === 'act' || tvNav.lvl === 'bo')) { tvNav = { lvl: +b.dataset.lvl === 1 ? 'ind' : 'sec', sec: 'all', ind: null }; tvSave(); secSel = null; renderSectors(); return; }
+    if (b.dataset.lvl != null && +b.dataset.lvl === 1 && tvNav.lvl === 'sec') { goLevel('ind'); renderSectors(); return; }   // Secteurs → Groupes (tous)
     if (b.dataset.lvl != null) { tvUp(+b.dataset.lvl); return; }
     if (!b.dataset.g) return;
     secGroup = b.dataset.g; store.set('mm.secgrp', secGroup); renderSectors();
@@ -4993,7 +5051,7 @@
     }
     const open = $('secOpen'), canOpen = D.kind === 'sec' || D.kind === 'ind';
     open.hidden = !canOpen;
-    if (canOpen) open.textContent = D.kind === 'sec' ? `Industries (${IND.industries.filter(i => i.sec === x.s).length}) ›` : `Actions (${x.cnt}) ›`;
+    if (canOpen) open.textContent = D.kind === 'sec' ? `Groupes (${IND.industries.filter(i => i.sec === x.s).length}) ›` : `Actions (${x.cnt}) ›`;
     $('secScoreNow').innerHTML = D.kind === 'bo' ? (row.score != null ? `${fmtDate(D.dates[secBuiltEnd], { day: 'numeric', month: 'short' })} : <b>${nf(row.score, 3)}</b> · écart <span class="${cls(row.dev)}">${pct(row.dev)}</span>`
         : `indisponible (historique ${row.count}/${TI.long} séances)`)   // 9M : le rang est l'ordre de la liste (pas un rang TI65)
       : row.rank != null
@@ -5450,7 +5508,7 @@
       const pd = IND.dates[e], pk = phaseKeyAt(pd) || (PHASES.length && pd > PHASES[PHASES.length - 1].d ? PHASES[PHASES.length - 1].k : null);
       const PR = pk ? (MP.board.phase_rule || []).find(x => x.phases.includes(pk)) || null : null, low = PR ? PR.low : true;
       const ZL = { lo: `${MP.zones.reveil} ${MP.board.low_label}`, rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
-      const G = [M.by.get('i:' + r.indName), ...M.th.filter(o => o.x.g.m && o.x.g.m.has(r.s))].filter(o => o && ZL[o.cl]);
+      const G = [M.by.get('i:' + r.indName), ...M.th.filter(o => !o.dup && o.x.g.m && o.x.g.m.has(r.s))].filter(o => o && ZL[o.cl]);
       h += it(TPT.conv, G.length ? G.map(o => { const z = low && o.cl === 'rev' && !o.th && o.px < MP.board.low_rank ? 'lo' : o.cl;
         return `<button type="button" class="zp z-${z}" data-zshow="${escA(o.x.g.key)}" title="${escA(TPT.conv_tip)}"><i></i>${escH(o.x.g.k)} · ${escH(ZL[z])} · ${escH(tpl(TPT.conv_n, { n: o.m ? o.m.n : 0 }))}</button>`; }).join('')
         : `<span>${escH(TPT.conv_none)}</span>`);

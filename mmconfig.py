@@ -219,11 +219,11 @@ def check():
             errors.append(f"sectors.{e.get('symbol', '?')} : groupe « {e.get('group')} » absent de display.sectors.groups")
     kp = load("display")["sectors"]["kpis"]
     rr = kp.get("rotation_ratio", [])
-    if not kp["tiles"] or set(kp["tiles"]) - {"ind", "sec", "rot", "rr", "stk", "th", "bo9", "t9"} or len(set(kp["tiles"])) != len(kp["tiles"]) \
+    if not kp["tiles"] or set(kp["tiles"]) - {"ind", "sec", "rot", "rr", "stk", "th", "bo9", "t9", "tq"} or len(set(kp["tiles"])) != len(kp["tiles"]) \
             or not (isinstance(kp["rotation_window"], int) and kp["rotation_window"] > 0) or not 1 < kp["record_sessions"] < load("industries")["output"]["sessions"] or not kp.get("record_label") or not kp.get("record_text") \
             or not (isinstance(kp.get("rotation_ratio_sessions"), int) and kp["rotation_ratio_sessions"] > 0) \
             or not (len(rr) == 2 and 0 < rr[0] <= rr[1]) or not 0 < kp.get("breadth_mid", -1) < 100 or not kp.get("benchmark"):
-        errors.append("display.sectors.kpis : tiles parmi ind, sec, rot, rr, stk, th, bo9, t9 (sans doublon), rotation_window, record_sessions (< industries.output.sessions), record_label, record_text, "
+        errors.append("display.sectors.kpis : tiles parmi ind, sec, rot, rr, stk, th, bo9, t9, tq (sans doublon), rotation_window, record_sessions (< industries.output.sessions), record_label, record_text, "
                       "rotation_ratio_sessions entier > 0, rotation_ratio = [bas, haut] croissant, breadth_mid entre 0 et 100 et benchmark attendus")
     ad = load("display")["adr"]
     if not (isinstance(ad.get("sessions"), int) and ad["sessions"] > 1 and ad.get("step", 0) > 0):
@@ -253,7 +253,7 @@ def check():
             and "{d}" in bd.get("cell_tip", "") and "{n}" in bd.get("cell_tip", "") and "{s}" in bd.get("cell_ep", "") and "{d}" in bd.get("cell_none", "") and bd.get("cell_touch") and "{g}" in bd.get("day_title", "") and bd.get("day_loading") and bd.get("day_own")
             and "{r}" in bd.get("rank_tip", "") and bd.get("rank_up_tip") and "{n}" in bd.get("moves_label", "") and "{n}" in bd.get("moves_in", "")
             and "{n}" in bd.get("moves_out", "") and bd.get("moves_none") and bd.get("gone_note") and "{n}" in bd.get("gone_label", "")
-            and bd.get("theme_tag") and bd.get("theme_tip") and bd.get("howto") and ints("rows_max", "row_tickers") and bd.get("in9") and ints("moves_names") and isinstance(bd.get("groups_word"), list) and len(bd["groups_word"]) == 2
+            and bd.get("theme_tag") and bd.get("theme_tip") and bd.get("theme_in") and bd.get("theme_in_tip") and bd.get("howto") and ints("rows_max", "row_tickers") and bd.get("in9") and ints("moves_names") and isinstance(bd.get("groups_word"), list) and len(bd["groups_word"]) == 2
             and "{n}" in bd.get("more_rows", "") and bd.get("less_rows") and "{z}" in bd.get("copy_zone", "") and bd.get("view_grid") and bd.get("view_map") and bd.get("view_tip")
             and isinstance(bd.get("help"), list) and bd["help"] and all(isinstance(x, str) and " : " in x for x in bd["help"])
             and all(bd.get(k) for k in ("gone_title", "first_label", "filter_label", "filter_all", "tip_cells", "tip_rank", "tips_phase_title"))
@@ -261,7 +261,7 @@ def check():
             and all(v.get("title") and isinstance(v.get("text"), list) and v["text"] for v in bd.get("tips", {}).values())):
         errors.append("display.sectors.map.board : grille de convergence attendue (grid_sessions 1-63, grid_legend ({n}), cell_tip ({d}, {n}), cell_ep ({s}), "
                       "cell_none ({d}), cell_touch, day_title ({g}), day_loading, day_own, rank_tip ({r}), rank_up_sessions, rank_up_pts > 0, rank_up_tip, moves_sessions, moves_label / moves_in / moves_out ({n}), "
-                      "moves_none, gone_sessions, gone_max, gone_note, gone_label ({n}), theme_tag, theme_tip, howto, rows_max, row_tickers, in9, "
+                      "moves_none, gone_sessions, gone_max, gone_note, gone_label ({n}), theme_tag, theme_tip, theme_in, theme_in_tip, howto, rows_max, row_tickers, in9, "
                       "more_rows ({n}), less_rows, copy_zone ({z}), view_grid, view_map, view_tip, help (paragraphes « Titre : texte »), gone_title, first_label, filter_label, filter_all, tip_cells, "
                       "tip_rank, tips_phase_title, tips (lo, rev, both, neuf, gone, moves, cells, rank, detail : title, text))")
     zk, pk = {"rev", "both", "neuf"}, [x.get("key") for x in load("display").get("phases", {}).get("phase", [])]
@@ -307,7 +307,7 @@ def check():
     if not (all(mt.get(k) for k in mk_need) and isinstance(mt.get("repeat"), list) and len(mt["repeat"]) == 2):
         errors.append("sources.tv_breadth.breakouts.marks_text : libellés des repères attendus (" + ", ".join(mk_need) + ", repeat [singulier, pluriel])")
     tt = load("display")["sectors"]["kpis"].get("tiles_text", {})
-    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw")) and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
+    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
         errors.append("display.sectors.kpis.tiles_text : libellés des cases 9M attendus (bo9, bo9_none, bo9_ext [singulier, pluriel], bo9_kw, bo9_own, t9, t9_none, t9_loading, t9_sub, t9_kw)")
     et = load("etf_themes")
     if not (isinstance(et.get("etfs"), dict) and len(et["etfs"]) >= 5 and all(isinstance(v, str) and v for v in et["etfs"].values())
@@ -328,9 +328,11 @@ def check():
             and all(isinstance(v, str) and v for v in list(rg["views"].values()) + list(rg["tags"].values()))
             and isinstance(rg.get("measure_sessions"), list) and rg["measure_sessions"] and all(isinstance(w, int) and w > 0 for w in rg["measure_sessions"])
             and isinstance(rg.get("measure_streak"), int) and rg["measure_streak"] > 0 and isinstance(rg.get("streak_max"), int) and rg["streak_max"] > 0
-            and rg.get("default_view") in ("conf", "pist", "chg", "all") and rg.get("default_view_in") in ("conf", "pist", "chg", "all")) \
+            and rg.get("default_view") in ("conf", "pist", "chg", "all") and rg.get("default_view_in") in ("conf", "pist", "chg", "all")
+            and rg.get("default_level") in ("ind", "sec") and isinstance(rg.get("dense_from"), int) and rg["dense_from"] > 0
+            and isinstance(rg.get("dense_quantile"), (int, float)) and 0.5 <= rg["dense_quantile"] <= 1 and isinstance(rg.get("dense_labels"), int) and rg["dense_labels"] >= 0) \
             or set(rg["labels"]) != {"lead", "weak", "lag", "impr"}:
-        errors.append("display.sectors.rrg : trail, momentum, table_rows entiers > 0, delta_windows = [courte, longue] entiers croissants, major_factor > 0, zone_margin ≥ 0, confirm_ti65 et pistes_max_rs > 0, confirm_breadth entre 0 et 1, views conf / pist / chg / all et tags strong / edge / fade / watch non vides, measure_sessions liste d'entiers > 0, measure_streak et streak_max entiers > 0, default_view et default_view_in parmi conf / pist / chg / all, labels lead / weak / lag / impr attendus")
+        errors.append("display.sectors.rrg : trail, momentum, table_rows entiers > 0, delta_windows = [courte, longue] entiers croissants, major_factor > 0, zone_margin ≥ 0, confirm_ti65 et pistes_max_rs > 0, confirm_breadth entre 0 et 1, views conf / pist / chg / all et tags strong / edge / fade / watch non vides, measure_sessions liste d'entiers > 0, measure_streak et streak_max entiers > 0, default_view et default_view_in parmi conf / pist / chg / all, labels lead / weak / lag / impr attendus, default_level (ind ou sec), dense_from > 0, dense_quantile entre 0,5 et 1, dense_labels ≥ 0")
     ti, ind = load("display")["ti65"], load("industries")
     if not (isinstance(ti["short"], int) and isinstance(ti["long"], int) and 0 < ti["short"] < ti["long"]) or not ti.get("name"):
         errors.append("display.ti65 : name non vide et 0 < short < long (entiers) attendus")

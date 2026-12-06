@@ -29,6 +29,7 @@ function boot(ls,opts={}){
   for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"]))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   // cases d'avant l'audit du 31/10/2026 (code toujours là, réactivable par la config) : ce test les vérifie ; défaut actuel : opts.tiles=false
   if(opts.tiles!==false)vm.runInContext('MM_CONFIG.sectors.kpis.tiles=["sec","ind","rot","rr","stk","th"];',sb);
+  if(!opts.rrgDefault)vm.runInContext('MM_CONFIG.sectors.rrg.default_level="sec";',sb);   // contrôles écrits pour la carte des secteurs ; défaut « ind » depuis le 06/12/2026 : opts.rrgDefault
   if(opts.after)vm.runInContext(opts.after,sb);
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
@@ -209,6 +210,28 @@ ok('pionniers, ⚑ et ◆ absents du bloc (information au survol)',!/Pionniers/.
   const zc=(B,ds)=>B.L.secZone.click({target:{closest:()=>({dataset:ds,classList:{toggle(){},remove(){}},querySelector:()=>({}),timer:0})}});
   const det=B=>{zc(B,{mapsel:'i:'+cand.g.k}); const h=B.$('secZone')._h, i=h.indexOf('<tr class="zd">'), j=h.indexOf('</td></tr>',i); return i<0?'':h.slice(i,j<0?undefined:j);};
   const bootN=(d,x)=>{const B=boot({'mm.secview':'tv'},{after:files+`INDUSTRIES.nine=${JSON.stringify({start:0,days:d})};`+(x||'')}); tab(B); return B;};
+  // 06/12/2026 : thème suivi contenu dans un groupe affiché → pas de ligne à part, étiquette dans la ligne du groupe ; thème qui
+  // déborde du groupe (un membre d'un autre groupe) → garde sa ligne. Aucun ticker perdu : les 9M du thème sont dans la ligne du groupe.
+  { const I0=IND.industries.find(x=>x.k===cand.g.k), T0=TV9.sb.TICKERS, ci=T0.cols.indexOf('ind'), ck=T0.cols.indexOf('kept'), cs=T0.cols.indexOf('s');
+    const other=T0.rows.find(r=>r[ck]&&T0.inds[r[ci]][0]!==cand.g.k)[cs];
+    const th=(k,m)=>({k,etf:null,m,n:m.length,c:I0.c,b:I0.b,l:I0.l,h:I0.g});
+    const D=bootN(days,`INDUSTRIES.themes=INDUSTRIES.themes.concat(${JSON.stringify([th('TestDedans',pick),th('TestDebord',pick.concat([other]))])});`);
+    const hz=D.$('secZone')._h, rowG=(hz.match(rowRe)||[''])[0], lab=BD.theme_in.replace('{k}','TestDedans').replace('{n}',pick.length).replace('{m}',pick.length);
+    ok('thème contenu dans un groupe en zone : pas de ligne à part, étiquette « '+lab+' » dans la ligne du groupe',!hz.includes('data-mapsel="t:TestDedans"')&&rowG.includes(lab)&&rowG.includes('Thème suivi TestDedans'),strip(rowG).slice(0,160));
+    ok('aucun ticker perdu : les 9M du thème sont dans la ligne du groupe',pick.every(x=>rowG.includes(`data-pop="${x}"`)));
+    ok('thème qui déborde du groupe (un membre ailleurs) : garde sa propre ligne',hz.includes('data-mapsel="t:TestDebord"')); }
+  // 06/12/2026 : case « Thèmes qui durent » = zone Thème qui dure de la Convergence (nombre, trois premiers noms) ; toucher = filtre.
+  // Cas fabriqué : un groupe chaud à la séance, ses actions retenues en 9M → zone Thème qui dure
+  { const T0=TV9.sb.TICKERS, ci=T0.cols.indexOf('ind'), ck=T0.cols.indexOf('kept'), cs=T0.cols.indexOf('s');
+    const hot=G.filter(g=>g.kind==='ind'&&hotAt(e).has(g.key)).map(g=>({g,t:T0.rows.filter(r=>r[ck]&&T0.inds[r[ci]][0]===g.k).map(r=>r[cs])}))
+      .filter(x=>x.t.length>=AC.nine_min&&100*x.t.length/x.g.n>=AC.nine_share).sort((a,b)=>a.g.n-b.g.n)[0];
+    ok('groupe chaud avec assez d\'actions retenues pour le test',!!hot,hot&&hot.g.k);
+    const hi=IND.industries.findIndex(x=>x.k===hot.g.k), dq=days.map(x=>x.slice()); dq[e]=dq[e].concat(hot.t.map(x=>[x,hi]));
+    const Q=bootN(dq,'MM_CONFIG.sectors.kpis.tiles=["ind","rot","tq"];'), kh=(Q.$('secKpis')._h.split('data-sk="tq"')[1]||'').split('<div class="kpi')[0], zh=Q.$('secZone')._h;
+    const n=(zh.match(/data-zfilter="both"[^>]*>[\s\S]*?<b>(\d+)<\/b>/)||[,'0'])[1], val=(kh.match(/<div class="val">(\d+)</)||[])[1];
+    ok('case Thèmes qui durent : même nombre que la zone du bloc, le groupe chaud en 9M nommé avec son nombre de 9M',n!=='0'&&val===n&&kh.includes(`<b>${hot.g.k.replace(/&/g,'&amp;')}</b> <span class="tqc">${hot.t.length}</span>`),val+' / '+n+' · '+hot.g.k);
+    Q.L.secKpis.click({target:{closest:()=>({dataset:{sk:'tq'}})}});
+    ok('toucher la case : Convergence filtrée sur Thème qui dure',/data-zfilter="both" aria-pressed="true"/.test(Q.$('secZone')._h)); }
   ok('grille : composant à part (titre, Copier, poignée du bloc), une ligne pour l\'industrie sous l\'en-tête de sa zone (couleur, bulle ⓘ, « '+BD.first_label+' »)',TV9.$('secZone').hidden===false&&hb.includes(`<b>${BD.label}</b>`)
      &&/data-zcopy="all"/.test(hb)&&/data-drag="map"/.test(hb)&&!!row&&/^<tr class="zr rev z-(rev|lo)"/.test(row)
      &&new RegExp(`<tr class="zh z-(rev|lo)"><td colspan="\\d+"><span class="zhl"><i></i><b>${MP.zones.reveil}[^<]*</b><span class="zhn">\\d+</span><span class="zh1">${BD.first_label}</span><span class="tipbtn mini"[^>]*data-tip="conv_(rev|lo)"`).test(hb)

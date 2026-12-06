@@ -55,7 +55,7 @@ ok('fil du Classement : niveau Breakouts 9M avec son nombre',/data-bo="1"[^>]*>B
 boClick(A,{bogo:'1'});
 ok('bouton : niveau mémorisé, tableau classé par volume en dollars (ETF compris)',JSON.parse(ls['mm.tvnav']).lvl==='bo'&&rows(A).join()===[SA,'ETFX',SB].join(),rows(A).join());
 const head=strip(A.$('secHead')._h);
-ok('colonnes : Vol $, % jour, Volume, Industrie',['Vol $','% jour','Volume','Industrie'].every(x=>head.includes(x)),head);
+ok('colonnes : Vol $, % jour, Volume, Groupe',['Vol $','% jour','Volume','Groupe'].every(x=>head.includes(x)),head);
 ok('ligne : montant, hausse, volume et ×veille, industrie',(()=>{const h=strip(A.$('secRows')._h);return h.includes('3,0 Md $')&&h.includes('+5,0 %')&&h.includes('20,0 M')&&h.includes('×1,5 veille')&&h.includes(indA);})());
 ok('niveau actif dans le fil, résumé de la liste',/data-bo="1" class="on"/.test(A.$('secFilt')._h)&&String(A.$('secMeta').textContent).includes('Breakouts 9M du')&&String(A.$('secMeta').textContent).includes('3 titres'));
 ok('fiche du premier titre : séance du scan, bougie du lendemain',String(A.$('secTitle').textContent).startsWith(SA)&&/Breakouts 9M du .*\+5,0 %.*3,0 Md \$.*20,0 M actions.*le lendemain matin/.test(strip(A.$('secInfo')._h)),strip(A.$('secInfo')._h));

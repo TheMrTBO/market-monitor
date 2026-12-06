@@ -43,6 +43,7 @@ let bad=0; const ok=(label,cond,extra)=>{ if(!cond)bad++; console.log((cond?'ok 
 const heads=A=>[...A.$('secHead')._h.matchAll(/<th[^>]*data-c="([^"]+)"[^>]*>(.*?)<\/th>/g)].map(m=>m[1]);
 const rows=A=>[...A.$('secRows')._h.matchAll(/<tr data-s="([^"]+)"[^>]*>(.*?)<\/tr>/g)].map(m=>({s:m[1].replace(/&amp;/g,'&'),h:m[2],cells:[...m[2].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(x=>strip(x[1]))}));
 const crumbs=A=>[...A.$('secFilt')._h.matchAll(/<button data-lvl="(\d)"[^>]*>(.*?)<\/button>/g)].map(m=>strip(m[2]));
+const curLvl=A=>((A.$('secFilt')._h.match(/<button data-lvl="(\d)"[^>]*aria-current="page"/)||[])[1]);   // niveau courant du fil (06/12/2026 : « Groupes » toujours affiché)
 const chips=A=>[...A.$('secChips')._h.matchAll(/<button data-(sec|above)="([^"]*)"([^>]*)>(.*?)<\/button>/g)].map(m=>({k:m[2].replace(/&amp;/g,'&'),on:/class="on"/.test(m[3]),t:strip(m[4])}));
 const tab=A=>A.L.tabs.click({target:{closest:()=>({dataset:{tab:'sec'}})}});
 const view=(A,v)=>A.L.secView.click({target:{closest:()=>({dataset:{v},disabled:false})}});
@@ -96,7 +97,7 @@ const sB=kp(B).find(x=>x.k==='stk');
 ok('actions TI65 > 1 avec la série : valeur et effectif',val(sB)===(40+(N-1)%7)+' %'&&/1 234 actions/.test(sB.t),sB.t);
 // raccourcis
 sk(A,'ind');
-ok('Industries > 1 : niveau industries (tous secteurs), filtre TI65 > 1, case active',crumbs(A).length===2&&ls['mm.tvabove']==='1'&&kp(A).find(x=>x.k==='ind').on);
+ok('Industries > 1 : niveau industries (tous secteurs), filtre TI65 > 1, case active',curLvl(A)==='1'&&ls['mm.tvabove']==='1'&&kp(A).find(x=>x.k==='ind').on);
 const nAb=IND.industries.filter(x=>x.n>=min&&sc(x.c,N-1)>1).length;
 ok('Industries > 1 : la liste montre les industries au-dessus de 1',rows(A).length===nAb,rows(A).length+' / '+nAb);
 sk(A,'ind');
@@ -122,7 +123,7 @@ ok('Ratio rotation : industries entrées ces '+RN+' séances et toujours au-dess
 sk(A,'rr');
 ok('Ratio rotation touchée à nouveau : toutes les industries',rows(A).length===IND.industries.length);
 sk(A,'sec');
-ok('Secteurs > 1 : niveau secteurs, filtre TI65 > 1',crumbs(A).length===1&&ls['mm.tvabove']==='1'&&kp(A).find(x=>x.k==='sec').on);
+ok('Secteurs > 1 : niveau secteurs, filtre TI65 > 1',curLvl(A)==='0'&&ls['mm.tvabove']==='1'&&kp(A).find(x=>x.k==='sec').on);
 sk(A,'sec'); sk(B,'stk');
 ok('Actions > 1 : niveau affiché classé par % > 1',lsB['mm.tvsort.sec']==='{"k":"brd","dir":-1}'&&kp(B).find(x=>x.k==='stk').on);
 sk(B,'stk');
@@ -144,9 +145,12 @@ const note1=strip(A.$('secKpiNote')._t);
 A.L.secCanvas.mouseleave({});
 ok('survol : « Survol : <séance> », puis retour à la séance du classement',/^Séance du /.test(note0)&&/^Survol : /.test(note1)&&strip(A.$('secKpiNote')._t)===note0,note1);
 if(bad) console.log('Error : '+bad+' contrôle(s) en échec');// --- cases par défaut depuis l'audit du 31/10/2026 : Industries, Rotation, 9M à regarder (sans liste 9M : absente), Thèmes 9M
-{ const D=boot({},{tiles:false}); tab(D); view(D,'tv');
+{ const D0=boot({},{tiles:false}); tab(D0); view(D0,'tv');
+  const ks0=[...D0.$('secKpis')._h.matchAll(/data-sk="(\w+)"/g)].map(m=>m[1]).join(',');
+  ok('cases par défaut (06/12/2026) : Industries, Rotation, Thèmes qui durent',ks0==='ind,rot,tq',ks0); }
+{ const D=boot({},{tiles:false,after:'MM_CONFIG.sectors.kpis.tiles=["ind","rot","bo9","t9"];'}); tab(D); view(D,'tv');
   const ks=[...D.$('secKpis')._h.matchAll(/data-sk="([^"]+)"/g)].map(m=>m[1]);
-  ok('cases par défaut : '+D.sb.MM_CONFIG.sectors.kpis.tiles.join(', ')+' (9M à regarder masquée sans liste 9M)',ks.join(',')==='ind,rot,t9'&&!/data-sk="(sec|rr|stk|th)"/.test(D.$('secKpis')._h),ks.join(','));
+  ok('cases 9M réactivées : '+D.sb.MM_CONFIG.sectors.kpis.tiles.join(', ')+' (9M à regarder masquée sans liste 9M)',ks.join(',')==='ind,rot,t9'&&!/data-sk="(sec|rr|stk|th)"/.test(D.$('secKpis')._h),ks.join(','));
   ok('Groupes en convergence sans liste 9M : « pas de liste 9M »',/Groupes en convergence[\s\S]*pas de liste 9M/.test(strip(D.$('secKpis')._h)));
   ok('Thèmes 9M sans liste : ni repère « plus haut 3 mois » ni jauge',!/data-sk="t9"[\s\S]*?kban/.test(D.$('secKpis')._h.split('data-sk="t9"').slice(1).join('').split('<div class="kpi')[0]||'')); }
 

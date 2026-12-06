@@ -41,6 +41,7 @@ let bad=0; const ok=(label,cond,extra)=>{ if(!cond)bad++; console.log((cond?'ok 
 const heads=A=>[...A.$('secHead')._h.matchAll(/<th[^>]*data-c="([^"]+)"[^>]*>(.*?)<\/th>/g)].map(m=>m[1]);
 const rows=A=>[...A.$('secRows')._h.matchAll(/<tr data-s="([^"]+)"[^>]*>(.*?)<\/tr>/g)].map(m=>({s:m[1].replace(/&amp;/g,'&'),h:m[2],cells:[...m[2].matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(x=>strip(x[1]))}));
 const crumbs=A=>[...A.$('secFilt')._h.matchAll(/<button data-lvl="(\d)"[^>]*>(.*?)<\/button>/g)].map(m=>strip(m[2]));
+const curLvl=A=>((A.$('secFilt')._h.match(/<button data-lvl="(\d)"[^>]*aria-current="page"/)||[])[1]);   // niveau courant du fil (06/12/2026 : « Groupes » toujours affiché)
 const chips=A=>[...A.$('secChips')._h.matchAll(/<button data-(sec|above)="([^"]*)"([^>]*)>(.*?)<\/button>/g)].map(m=>({k:m[2].replace(/&amp;/g,'&'),on:/class="on"/.test(m[3]),t:strip(m[4])}));
 const tab=A=>A.L.tabs.click({target:{closest:()=>({dataset:{tab:'sec'}})}});
 const view=(A,v)=>A.L.secView.click({target:{closest:()=>({dataset:{v},disabled:false})}});
@@ -80,7 +81,7 @@ const nSp=Array.from({length:CFG.ti65.spark},(_,j)=>sc(s0.c,IND.dates.length-CFG
 ok('miniature : un point par séance avec un TI65 (sur '+CFG.ti65.spark+'), couleur selon le dernier',!!sp&&sp[1].split(' ').length===nSp&&sp[2]===(sc(s0.c,IND.dates.length-1)>=1?'u':'d'),sp&&sp[2]);
 const lateExp=IND.asof<A.sb.SECTORS.asof;
 ok('alerte si la séance TradingView est en retard sur les ETF',lateExp===/pas encore publiée/.test(A.$('secMeta')._h||''),lateExp?strip(A.$('secMeta')._h):'à jour');
-ok('fil d\'Ariane : Secteurs seul, avec bulle',crumbs(A).length===1&&/data-tip="lvl:sec"/.test(A.$('secFilt')._h),crumbs(A).join(' > '));
+ok('fil d\'Ariane : Secteurs (courant) › Groupes, avec bulle',curLvl(A)==='0'&&crumbs(A).join(' › ')==='Secteurs '+IND.sectors.length+' › Groupes '+IND.industries.length&&/data-tip="lvl:sec"/.test(A.$('secFilt')._h),crumbs(A).join(' > '));
 ok('pastille TI65 > 1 seule (pas de pastilles de secteur à ce niveau)',chips(A).length===1&&chips(A)[0].k==='1');
 ok('graphique : courbe (cache local sans OHLC), pas de bougies',bodies(A)===0&&(A.Sx.secCanvas||{})['#d6d6d6']>0,bodies(A)+' corps');
 
@@ -117,6 +118,11 @@ ok('mémorisé après rechargement',(()=>{const B=boot(Object.assign({},ls));tab
 sortBy(A,'rank');
 ok('TI65 : retour au classement',rows(A).slice(0,exp1.length).map(r=>r.s).join('|')===exp1.join('|'));
 
+// 06/12/2026 : bouton « Groupes » du fil depuis Secteurs : tous les groupes classés, tous secteurs, puis retour
+up(A,1);
+ok('« Groupes » depuis Secteurs : tous les groupes, rang global, aucun secteur filtré',curLvl(A)==='1'&&rows(A).length===IND.industries.length&&chips(A).find(c=>c.on&&c.k==='all'),rows(A).length+' / '+IND.industries.length);
+up(A,0);
+ok('« Secteurs » ramène au niveau secteurs',curLvl(A)==='0'&&rows(A).length===IND.sectors.length);
 // 3) ouvrir un secteur : toutes les industries, filtre posé sur le secteur, rangs globaux
 const S=IND.sectors.find(s=>IND.industries.some(i=>i.sec===s.k&&i.n<CFG.industries.few_members&&i.n>=CFG.industries.min_members)).k;
 open(A,S);
@@ -124,7 +130,7 @@ const inds=IND.industries.filter(i=>i.sec===S), r2=rows(A), expAll=order(IND.ind
 ok('ouvrir un secteur : industries filtrées sur ce secteur',r2.length===inds.length&&r2.every(r=>inds.some(i=>i.k===r.s)),S+' : '+r2.length);
 ok('rang global (parmi toutes les industries)',r2.filter(r=>r.cells[0]!=='—').every(r=>+r.cells[0]===expAll.indexOf(r.s)+1),r2.slice(0,3).map(r=>r.s+' #'+r.cells[0]).join(', '));
 ok('colonnes du niveau industries',heads(A).join(',')==='rank,sym,brd,spark,dev,delta',heads(A).join(','));
-ok('fil d\'Ariane : Secteurs › Industries',crumbs(A).join(' › ')==='Secteurs '+IND.sectors.length+' › Industries '+IND.industries.length,crumbs(A).join(' › '));
+ok('fil d\'Ariane : Secteurs › Groupes (courant)',curLvl(A)==='1'&&crumbs(A).join(' › ')==='Secteurs '+IND.sectors.length+' › Groupes '+IND.industries.length,crumbs(A).join(' › '));
 const ch=chips(A);
 ok('pastilles : TI65 > 1 en tête, puis Tous + un secteur chacun, secteur ouvert actif',ch.length===IND.sectors.length+2&&ch.find(c=>c.on).k===S&&ch[0].k==='1'&&ch[1].k==='all',ch.filter(c=>c.on).map(c=>c.t).join(','));
 ok('bulle sur chaque pastille de secteur',(A.$('secChips')._h.match(/data-tip="tvsec:/g)||[]).length===IND.sectors.length+1);
