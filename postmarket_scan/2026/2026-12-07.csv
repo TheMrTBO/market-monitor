@@ -1,0 +1,2 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-07,2026-12-07T21:22:46+00:00,false,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,5.87,-18.36,270415,0.04,29274193,2086909,
