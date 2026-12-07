@@ -2,3 +2,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-07,2026-12-07T21:22:46+00:00,false,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,5.87,-18.36,270415,0.04,29274193,2086909,
 2026-12-07,2026-12-07T21:37:40+00:00,false,NASDAQ:BLZE,BLZE,"Backblaze, Inc. Class A",Electronic Technology,Computer Peripherals,8.79,-7.76,8.2985,-5.59,183698,0.07,555527990,59800914,
 2026-12-07,2026-12-07T21:37:40+00:00,false,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,6.0,-16.55,502683,0.08,29274193,2086909,
+2026-12-07,2026-12-07T21:52:51+00:00,false,NASDAQ:BLZE,BLZE,"Backblaze, Inc. Class A",Electronic Technology,Computer Peripherals,8.79,-7.76,8.3,-5.57,184115,0.07,555527990,59800914,
+2026-12-07,2026-12-07T21:52:51+00:00,false,NASDAQ:COGT,COGT,"Cogent Biosciences, Inc.",Health Technology,Biotechnology,38.47,-3.8,30.03,-21.94,547233,0.24,6693566611,156251831,
+2026-12-07,2026-12-07T21:52:51+00:00,false,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,5.67,-21.14,557584,0.09,29274193,2086909,
+2026-12-07,2026-12-07T21:52:51+00:00,false,NYSE:TOL,TOL,"Toll Brothers, Inc.",Consumer Durables,Homebuilding,144.64,-0.63,137.74,-4.77,343284,0.34,13328142315,91362736,amc
