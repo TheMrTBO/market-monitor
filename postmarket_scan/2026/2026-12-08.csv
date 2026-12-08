@@ -194,3 +194,24 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,204.57,8.2,250.64,22.52,1441361,0.75,10882493474,51978850,
 2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.55,33.82,965930,,,,
 2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:ARRY,ARRY,Array Technologies Inc,Producer Manufacturing,Electrical Products,4.34,1.4,4.16,-4.15,347420,0.04,669529070,151793445,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,119.7,14.39,544424,0.35,5317878019,38100786,amc
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:CRE,CRE,Cre8 Enterprise Limited Class A,Commercial Services,Commercial Printing/Forms,3.32,40.08,3.1609,-4.79,285138,0.24,6686430,1102736,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:DYN,DYN,Dyne Therapeutics Inc,Health Technology,Biotechnology,17.53,-4.88,18.3,4.39,220877,0.08,3284893513,153858781,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:LABT,LABT,Lakewood-Amedex Biotherapeutics Inc.,Health Technology,Biotechnology,3.11,-9.06,3.41,9.65,476905,0.7,1592320,,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,89.4,-6.99,2555178,0.57,11133201086,100713973,amc
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,10.0,-15.82,238784,0.35,560111927,45985549,amc
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:MITK,MITK,"Mitek Systems, Inc.",Technology Services,Information Technology Services,19.77,7.62,18.829,-4.76,154233,0.24,892069404,42681819,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.08,11.58,861933,0.29,7493270139,126059306,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,16.13,13.11,738730,0.32,1557902260,104049481,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,13.8,-0.5,14.38,4.2,143873,0.09,1027597252,71271271,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,3.1,-29.38,2.86,-7.74,123611,0.07,68590353,14414736,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:SAIL,SAIL,"SailPoint, Inc.",Technology Services,Packaged Software,26.19,11.12,24.64,-5.92,1235843,0.25,14952175162,75338065,bmo
+2026-12-08,2026-12-08T23:52:52+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,445.1,6.02,484001,0.24,80450977642,182021421,amc
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.4,-11.11,193852,0.16,411485793,81908573,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:DFH,DFH,"Dream Finders Homes, Inc. Class A",Consumer Durables,Homebuilding,9.45,-6.53,9.06,-4.13,117964,0.1,855556824,26541431,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,204.57,8.2,252.5,23.43,1545229,0.8,10882493474,51978850,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.527,33.15,970748,,,,
+2026-12-08,2026-12-08T23:52:52+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
