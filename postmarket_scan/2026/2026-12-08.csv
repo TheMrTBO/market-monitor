@@ -42,3 +42,19 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-08T21:52:47+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
 2026-12-08,2026-12-08T21:52:47+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.65,36.76,787572,,,,
 2026-12-08,2026-12-08T21:52:47+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,119.3481,14.06,398980,0.26,5317878019,38100786,amc
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:DYN,DYN,Dyne Therapeutics Inc,Health Technology,Biotechnology,17.53,-4.88,18.3,4.39,220877,0.08,3284893513,153858781,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:LABT,LABT,Lakewood-Amedex Biotherapeutics Inc.,Health Technology,Biotechnology,3.11,-9.06,3.24,4.18,437843,0.65,1592320,,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,90.6,-5.74,1991762,0.45,11133201086,100713973,amc
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,9.58,-19.36,201451,0.3,560111927,45985549,amc
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.1,11.65,756108,0.25,7493270139,126059306,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,16.97,19.0,689968,0.3,1557902260,104049481,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,13.8,-0.5,14.38,4.2,143873,0.09,1027597252,71271271,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:SAIL,SAIL,"SailPoint, Inc.",Technology Services,Packaged Software,26.19,11.12,24.7001,-5.69,1103550,0.23,14952175162,75338065,bmo
+2026-12-08,2026-12-08T22:07:40+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,445.4423,6.11,453877,0.23,80450977642,182021421,amc
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.43,-10.51,181308,0.15,411485793,81908573,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.41,-1.13,24.1432,-4.99,1004239,0.12,12819370970,421403631,bmo
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.5901,35.0,840615,,,,
+2026-12-08,2026-12-08T22:07:40+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
