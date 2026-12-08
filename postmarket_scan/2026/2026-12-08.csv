@@ -169,3 +169,28 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-08T23:22:45+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,204.57,8.2,251.5,22.94,1114244,0.58,10882493474,51978850,
 2026-12-08,2026-12-08T23:22:45+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.6769,37.56,953374,,,,
 2026-12-08,2026-12-08T23:22:45+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:AAON,AAON,"AAON, Inc.",Producer Manufacturing,Industrial Machinery,86.49,6.11,90.0,4.06,177392,0.14,7132184583,68913334,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:ARRY,ARRY,Array Technologies Inc,Producer Manufacturing,Electrical Products,4.34,1.4,4.16,-4.15,347420,0.04,669529070,151793445,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,119.92,14.6,531824,0.34,5317878019,38100786,amc
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:CRE,CRE,Cre8 Enterprise Limited Class A,Commercial Services,Commercial Printing/Forms,3.32,40.08,3.18,-4.22,279429,0.24,6686430,1102736,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:DYN,DYN,Dyne Therapeutics Inc,Health Technology,Biotechnology,17.53,-4.88,18.3,4.39,220877,0.08,3284893513,153858781,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:KTOS,KTOS,"Kratos Defense & Security Solutions, Inc.",Electronic Technology,Aerospace & Defense,30.47,2.73,31.74,4.17,1047645,0.25,5736693935,186007181,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:LABT,LABT,Lakewood-Amedex Biotherapeutics Inc.,Health Technology,Biotechnology,3.11,-9.06,3.29,5.79,475900,0.7,1592320,,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,89.32,-7.07,2523294,0.57,11133201086,100713973,amc
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,10.33,-13.05,236684,0.35,560111927,45985549,amc
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:MITK,MITK,"Mitek Systems, Inc.",Technology Services,Information Technology Services,19.77,7.62,18.829,-4.76,154233,0.24,892069404,42681819,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.1269,11.75,859194,0.29,7493270139,126059306,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,16.2,13.6,729307,0.32,1557902260,104049481,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,13.8,-0.5,14.38,4.2,143873,0.09,1027597252,71271271,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,3.1,-29.38,2.88,-7.1,111868,0.07,68590353,14414736,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:SAIL,SAIL,"SailPoint, Inc.",Technology Services,Packaged Software,26.19,11.12,24.651,-5.88,1222088,0.25,14952175162,75338065,bmo
+2026-12-08,2026-12-08T23:38:22+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,444.99,6.0,482453,0.24,80450977642,182021421,amc
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.4,-11.11,193852,0.16,411485793,81908573,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:DFH,DFH,"Dream Finders Homes, Inc. Class A",Consumer Durables,Homebuilding,9.45,-6.53,9.06,-4.13,117964,0.1,855556824,26541431,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.41,-1.13,24.3785,-4.06,1310671,0.15,12819370970,421403631,bmo
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:KRMN,KRMN,Karman Holdings Inc.,Electronic Technology,Aerospace & Defense,30.55,2.52,31.8251,4.17,248671,0.08,4048904635,117881039,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,204.57,8.2,250.64,22.52,1441361,0.75,10882493474,51978850,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.55,33.82,965930,,,,
+2026-12-08,2026-12-08T23:38:22+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
