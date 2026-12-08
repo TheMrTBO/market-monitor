@@ -138,3 +138,15 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-07,2026-12-08T00:22:48+00:00,false,NYSE:MGA,MGA,Magna International Inc.,Producer Manufacturing,Auto Parts: OEM,63.28,-1.75,58.0,-8.34,123197,0.1,16350509173,243877119,
 2026-12-07,2026-12-08T00:22:48+00:00,false,NYSE:TOL,TOL,"Toll Brothers, Inc.",Consumer Durables,Homebuilding,144.64,-0.63,130.4322,-9.82,493325,0.49,13328142315,91362736,amc
 2026-12-07,2026-12-08T00:22:48+00:00,false,NYSE:USNA,USNA,"USANA Health Sciences, Inc.",Health Technology,Pharmaceuticals: Other,15.15,10.58,18.33,20.99,269700,1.28,280104594,10927416,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:ALMS,ALMS,Alumis Inc.,Health Technology,Pharmaceuticals: Major,4.21,-1.86,4.3907,4.29,189844,0.08,546546272,95673381,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:COGT,COGT,"Cogent Biosciences, Inc.",Health Technology,Biotechnology,38.47,-3.8,26.5,-31.12,1581300,0.7,6693566611,156251831,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:ELRY,ELRY,"Elroy Air, Inc.",Finance,Financial Conglomerates,6.95,78.21,5.58,-19.71,135063,0.95,217755097,,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:EMBC,EMBC,Embecta Corporation,Health Technology,Medical Specialties,7.78,0.97,7.45,-4.24,130033,0.1,440811677,51988072,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,4.39,-8.35,4.0,-8.88,175988,0.1,97132793,14414736,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,5.83,-18.92,679506,0.11,29274193,2086909,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd.",Producer Manufacturing,Electrical Products,4.16,-7.14,5.59,34.37,543075,1.07,20253682,1867019,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NYSE:AGCO,AGCO,AGCO Corporation,Producer Manufacturing,Trucks/Construction/Farm Machinery,102.12,-4.54,96.02,-5.97,162053,0.17,7041259611,,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NYSE:BKV,BKV,BKV Corporation,Energy Minerals,Integrated Oil,11.44,-35.77,12.09,5.68,702412,0.38,1235425089,31658633,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NYSE:MGA,MGA,Magna International Inc.,Producer Manufacturing,Auto Parts: OEM,63.28,-1.75,58.0,-8.34,123197,0.1,16350509173,243877119,
+2026-12-07,2026-12-08T00:37:52+00:00,false,NYSE:TOL,TOL,"Toll Brothers, Inc.",Consumer Durables,Homebuilding,144.64,-0.63,130.8166,-9.56,500225,0.5,13328142315,91362736,amc
+2026-12-07,2026-12-08T00:37:52+00:00,false,NYSE:USNA,USNA,"USANA Health Sciences, Inc.",Health Technology,Pharmaceuticals: Other,15.15,10.58,18.3448,21.09,270200,1.28,280104594,10927416,
