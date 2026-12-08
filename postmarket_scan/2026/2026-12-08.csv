@@ -112,3 +112,21 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-08T22:37:43+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
 2026-12-08,2026-12-08T22:37:43+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.65,36.76,925986,,,,
 2026-12-08,2026-12-08T22:37:43+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,120.61,15.26,502125,0.32,5317878019,38100786,amc
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:CRE,CRE,Cre8 Enterprise Limited Class A,Commercial Services,Commercial Printing/Forms,3.32,40.08,3.16,-4.82,250049,0.21,6686430,1102736,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:DYN,DYN,Dyne Therapeutics Inc,Health Technology,Biotechnology,17.53,-4.88,18.3,4.39,220877,0.08,3284893513,153858781,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:KTOS,KTOS,"Kratos Defense & Security Solutions, Inc.",Electronic Technology,Aerospace & Defense,30.47,2.73,31.7311,4.14,1036865,0.24,5736693935,186007181,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,90.3742,-5.98,2279812,0.51,11133201086,100713973,amc
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,9.6,-19.19,220216,0.33,560111927,45985549,amc
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:MITK,MITK,"Mitek Systems, Inc.",Technology Services,Information Technology Services,19.77,7.62,18.829,-4.76,154233,0.24,892069404,42681819,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.4053,12.71,852521,0.28,7493270139,126059306,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,16.59,16.34,716909,0.32,1557902260,104049481,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,13.8,-0.5,14.38,4.2,143873,0.09,1027597252,71271271,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:SAIL,SAIL,"SailPoint, Inc.",Technology Services,Packaged Software,26.19,11.12,24.9703,-4.66,1163361,0.24,14952175162,75338065,bmo
+2026-12-08,2026-12-08T22:52:39+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,443.0,5.52,476070,0.24,80450977642,182021421,amc
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.4,-11.11,187016,0.16,411485793,81908573,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:KRMN,KRMN,Karman Holdings Inc.,Electronic Technology,Aerospace & Defense,30.55,2.52,31.8251,4.17,248671,0.08,4048904635,117881039,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.62,35.88,938278,,,,
+2026-12-08,2026-12-08T22:52:39+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
