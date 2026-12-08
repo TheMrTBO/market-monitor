@@ -267,3 +267,18 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-07,2026-12-08T05:19:24+00:00,true,NYSE:MGA,MGA,Magna International Inc.,Producer Manufacturing,Auto Parts: OEM,63.28,-1.75,58.0,-8.34,123197,0.1,16350506932,243877119,
 2026-12-07,2026-12-08T05:19:24+00:00,true,NYSE:TOL,TOL,"Toll Brothers, Inc.",Consumer Durables,Homebuilding,144.64,-0.63,130.48,-9.79,505011,0.5,13328142578,91362736,amc
 2026-12-07,2026-12-08T05:19:24+00:00,true,NYSE:USNA,USNA,"USANA Health Sciences, Inc.",Health Technology,Pharmaceuticals: Other,15.15,10.58,18.9,24.75,282203,1.33,280104594,10927416,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:ALMS,ALMS,Alumis Inc.,Health Technology,Pharmaceuticals: Major,4.21,-1.86,4.3907,4.29,189844,0.08,546546264,95673381,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:AVPT,AVPT,"AvePoint, Inc. Class A",Technology Services,Packaged Software,18.08,-3.47,19.17,6.03,207730,0.08,3798186474,139831872,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:COGT,COGT,"Cogent Biosciences, Inc.",Health Technology,Biotechnology,38.47,-3.8,26.47,-31.19,1611599,0.72,6693566611,156251831,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:ELRY,ELRY,"Elroy Air, Inc.",Finance,Financial Conglomerates,6.95,78.21,5.4,-22.3,154122,1.08,217755097,,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:EMBC,EMBC,Embecta Corporation,Health Technology,Medical Specialties,7.78,0.97,7.45,-4.24,130033,0.1,440811707,51988072,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:JLHL,JLHL,Julong Holding Limited Class A,Commercial Services,Miscellaneous Commercial Services,9.42,122.85,10.2,8.28,789079,0.9,103344374,1618102,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:PWP,PWP,Perella Weinberg Partners Class A,Finance,Investment Managers,11.51,-4.32,12.0,4.26,127836,0.08,1139750916,74090603,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,4.39,-8.35,3.9549,-9.91,197015,0.12,97132790,14414736,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:VEEA,VEEA,Veea Inc.,Technology Services,Packaged Software,7.19,28.16,6.0,-16.55,708406,0.12,29274193,2086909,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd.",Producer Manufacturing,Electrical Products,4.16,-7.14,5.61,34.86,587635,1.16,6446271,1867019,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NYSE:AGCO,AGCO,AGCO Corporation,Producer Manufacturing,Trucks/Construction/Farm Machinery,102.12,-4.54,96.02,-5.97,162053,0.17,7041259611,,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NYSE:BKV,BKV,BKV Corporation,Energy Minerals,Integrated Oil,11.44,-35.77,12.0,4.9,722116,0.39,1235425089,31658633,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NYSE:MGA,MGA,Magna International Inc.,Producer Manufacturing,Auto Parts: OEM,63.28,-1.75,58.0,-8.34,123197,0.1,16350506932,243877119,
+2026-12-07,2026-12-08T06:19:52+00:00,true,NYSE:TOL,TOL,"Toll Brothers, Inc.",Consumer Durables,Homebuilding,144.64,-0.63,130.48,-9.79,505011,0.5,13328142578,91362736,amc
+2026-12-07,2026-12-08T06:19:52+00:00,true,NYSE:USNA,USNA,"USANA Health Sciences, Inc.",Health Technology,Pharmaceuticals: Other,15.15,10.58,18.9,24.75,282203,1.33,280104594,10927416,
