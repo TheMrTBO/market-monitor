@@ -11,3 +11,19 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-08T21:22:41+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.29,-13.33,119383,0.1,411485793,81908573,
 2026-12-08,2026-12-08T21:22:41+00:00,false,NYSE:RJF,RJF,"Raymond James Financial, Inc.",Finance,Investment Managers,160.03,0.34,135.44,-15.37,191206,0.16,30586243280,171005853,
 2026-12-08,2026-12-08T21:22:41+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:AEVA,AEVA,"Aeva Technologies, Inc.",Electronic Technology,Semiconductors,9.49,-5.01,10.1,6.43,245612,0.14,663315594,50296748,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,114.7,9.61,317886,0.21,5317878019,38100786,amc
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:DYN,DYN,Dyne Therapeutics Inc,Health Technology,Biotechnology,17.53,-4.88,18.3,4.39,220877,0.08,3284893513,153858781,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:LABT,LABT,Lakewood-Amedex Biotherapeutics Inc.,Health Technology,Biotechnology,3.11,-9.06,3.37,8.36,396293,0.59,1592320,,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,91.0067,-5.32,1662834,0.37,11133201086,100713973,amc
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,9.509,-19.96,123157,0.18,560111927,45985549,amc
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.9983,14.78,637243,0.21,7493270139,126059306,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,16.9,18.51,591333,0.26,1557902260,104049481,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,13.8,-0.5,14.38,4.2,143873,0.09,1027597252,71271271,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:QLYS,QLYS,"Qualys, Inc.",Technology Services,Packaged Software,251.35,8.22,267.0,6.23,123935,0.16,8774480595,34536916,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:SMCI,SMCI,"Super Micro Computer, Inc.",Electronic Technology,Computer Processing Hardware,22.34,-3.21,23.2881,4.24,4448635,0.1,14727139083,575832147,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,445.21,6.05,412717,0.21,80450977642,182021421,amc
+2026-12-08,2026-12-08T21:37:38+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.35,-12.12,161882,0.14,411485793,81908573,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,5.07,49.12,624131,,,,
+2026-12-08,2026-12-08T21:37:38+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
