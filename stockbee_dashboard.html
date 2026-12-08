@@ -808,7 +808,7 @@
   .phdots i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--muted); margin-right: 3px; }
   .phdots i.on { background: var(--text); border-color: var(--text); }
   .phset { font-size: 18px; font-weight: 650; line-height: 1.2; }
-  .phspark { margin-top: 6px; } .phspark svg { display: block; width: 100%; height: 40px; overflow: visible; }   /* mini-courbe du mq (29/10/2026) */
+  .phspark { margin-top: 6px; } .phspark svg { display: block; width: 100%; height: 40px; overflow: visible; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }   /* mini-courbe du mq (29/10/2026) */
   .phsptog { background: none; border: 0; padding: 2px 0; color: var(--muted); font: inherit; font-size: 11.5px; cursor: pointer; }
   .phsptog::before { content: "▾ "; } .phspark.off .phsptog::before { content: "▸ "; } .phspark.off svg, .phspark.off .cap { display: none; }
   .phspark .cap { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; } .phspark .cap b { color: var(--text); font-weight: 600; }
@@ -1815,9 +1815,10 @@
   let bars = new Map();    // date -> {o,h,l,c,v,chg}
   let hover = -1;
   let pinned = null;       // séance épinglée par un clic / toucher sur un graphique de l'onglet Marché (null = dernière séance)
-  // séance affichée par tous les chiffres : survol, sinon séance épinglée, sinon la dernière
-  const selIdx = () => hover >= 0 ? hover : pinned && tab !== 'sec' && tab !== 'pm' && tab !== 'tk' ? T.indexOf(pinned) : -1;
-  const selDate = () => hover >= 0 && T[hover] ? T[hover] : pinned;
+  let mqHov = null;        // séance survolée sur la courbe du mq du bandeau (08/12/2026) : peut être hors de la fenêtre des graphiques (T)
+  // séance affichée par tous les chiffres : survol (graphiques ou courbe du mq), sinon séance épinglée, sinon la dernière
+  const selIdx = () => mqHov ? T.indexOf(mqHov) : hover >= 0 ? hover : pinned && tab !== 'sec' && tab !== 'pm' && tab !== 'tk' ? T.indexOf(pinned) : -1;
+  const selDate = () => mqHov || (hover >= 0 && T[hover] ? T[hover] : pinned);
   const MIN_SPAN = 15;     // zoom maximal : ~15 barres affichées
 
   // préférences mémorisées par le navigateur (le stockage peut être indisponible : on ignore alors l'erreur)
@@ -2460,7 +2461,7 @@
 
   // la ligne du tableau correspondant à la séance survolée (ou à la dernière séance) est surlignée
   function highlightRow() {
-    const si = selIdx(), d = T[si >= 0 ? si : lastIdx()]; if (!d) return;
+    const si = selIdx(), d = mqHov && SB.has(mqHov) ? mqHov : T[si >= 0 ? si : lastIdx()]; if (!d) return;
     // résumé d'une ligne affiché quand une carte d'histogramme est repliée
     for (const [id, u, dn] of [['sum4', 'up4', 'down4'], ['sum25m', 'up25m', 'down25m'], ['sum25q', 'up25q', 'down25q']]) {
       const a = sb(d, u), b = sb(d, dn);
@@ -2532,6 +2533,9 @@
         `<div>H ${nf(pb.h, pxd(pb.h))} · B ${nf(pb.l, pxd(pb.l))}</div>` + `<div>MM ${trendShort(pb.tf)}</div>` + (nineTag(pb) ? `<div>${nineTag(pb)}</div>` : '') +
         (sb(pb.d, 'up4') != null ? `<div>±4 % : +${nf(sb(pb.d, 'up4'))} / −${nf(sb(pb.d, 'down4'))}</div>` : '')
       : kind === 'secscore' || kind === 'tkscore' ? secScoreTip(T[i]) : kind === 'secbrd' ? secBrdTip(T[i]) : tipHtml(kind === 'sec' || kind === 'pm' || kind === 'tk' || kind === 'pop' ? 'price' : kind, T[i]);
+    placeTip(e, finger);
+  }
+  function placeTip(e, finger) {               // affiche l'infobulle près du pointeur (au doigt : en haut de l'élément, côté opposé)
     tip.style.display = 'block';
     const tw = tip.offsetWidth, th = tip.offsetHeight, W = document.documentElement.scrollWidth;
     if (finger) {                                // au doigt : en haut du graphique, du côté opposé au doigt (jamais sous le pouce)
@@ -6489,7 +6493,7 @@
   // dernière bougie affichable : pendant la séance en cours, seulement celle du jour (sinon rien : jamais le cours de la veille)
   const lastBar = () => { const lb = [...bars.values()].pop(); return lb && INTRA_D && !pinned && lb.d < INTRA_D ? null : lb; };
   function updateLegend() {
-    const si = selIdx(), d = si >= 0 ? T[si] : null, b = (d && bars.get(d)) || lastBar();
+    const si = selIdx(), d = mqHov || (si >= 0 ? T[si] : null), b = (d && bars.get(d)) || lastBar();
     if (!b) { $('ohlc').innerHTML = INTRA_D && !d ? `<span class="d">${fmtDate(INTRA_D, { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' })}</span><span class="wait">${escH(ITX.no_px)}</span>` : ''; $('maBar').innerHTML = ''; return; }
     $('ohlc').innerHTML = `<span class="d">${fmtDate(b.d, { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit' })}</span>` +
       `<span class="oh">O <b>${nf(b.o, pxd(b.o))}</b></span><span class="oh">H <b>${nf(b.h, pxd(b.h))}</b></span><span class="oh">B <b>${nf(b.l, pxd(b.l))}</b></span>` +
@@ -6755,25 +6759,74 @@
     ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg; el.hidden = false; } });   // Secteurs, SA
   }
   // mini-courbe du momentum trimestre sur les mq_spark dernières séances (trait = 1), pour voir son évolution (29/10/2026) ;
-  // masquable d'un clic sur son titre, mémorisé (mm.mqspark)
-  function mqSpark(i) {
-    const a = Math.max(0, i - PHC.mq_spark + 1), pts = PHASES.slice(a, i + 1).filter(x => x.mq != null);
-    if (pts.length < 2) return '';
+  // masquable d'un clic sur son titre, mémorisé (mm.mqspark).
+  // 08/12/2026 (demande de l'utilisateur) : même survol que les graphiques de l'onglet. La fenêtre finit à la séance figée
+  // (« Stats du »), sinon à la dernière : le survol ne la déplace jamais. Trait pointillé = séance survolée (courbe ou graphiques) ;
+  // survoler la courbe fait passer l'onglet à cette séance, un clic la fige (au doigt : appui prolongé = réticule).
+  let MQSP = null;                                      // séances et valeurs de la courbe affichée (survol)
+  function mqSpark() {
+    let e = phaseIdx(pinned || DATES().slice(-1)[0]); if (e < 0) e = PHASES.length - 1;
+    const a = Math.max(0, e - PHC.mq_spark + 1), pts = PHASES.slice(a, e + 1).filter(x => x.mq != null);
+    if (pts.length < 2) { MQSP = null; return ''; }
     const v = pts.map(x => x.mq), lo = Math.min(1, ...v) - .05, hi = Math.max(1, ...v) + .05, W = 300, H = 40, p = 3;
     const x = j => p + j * (W - 2 * p) / (v.length - 1), y = t => H - p - (t - lo) / (hi - lo) * (H - 2 * p), y1 = y(1), n = v.length - 1;
     const path = v.map((t, j) => `${j ? 'L' : 'M'}${x(j).toFixed(1)},${y(t).toFixed(1)}`).join('');
     const off = store.get('mm.mqspark') === '0';
-    return `<div class="phspark${off ? ' off' : ''}" title="Momentum trimestre (mq) sur les ${v.length} dernières séances ; trait = 1, au-dessus : vers l'expansion">` +
-      `<button type="button" class="phsptog" aria-expanded="${!off}">Courbe du mq · ${PHC.mq_spark_label}</button>` +
+    MQSP = { d: pts.map(q => q.d), v, W, p };
+    // séance survolée : sur la courbe, sinon sur les graphiques ; la séance de la phase affichée (≤ séance, comme le bandeau)
+    const hd = mqHov || (hover >= 0 ? T[hover] : null), hk = hd ? phaseIdx(hd) : -1, hj = hk < 0 ? -1 : MQSP.d.indexOf(PHASES[hk].d);
+    const cross = hj < 0 ? '' : `<line x1="${x(hj).toFixed(1)}" x2="${x(hj).toFixed(1)}" y1="0" y2="${H}" vector-effect="non-scaling-stroke" style="stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.85"/>`;
+    return `<div class="phspark${off ? ' off' : ''}">` +
+      `<button type="button" class="phsptog" aria-expanded="${!off}" title="Momentum trimestre (mq) sur les ${v.length} dernières séances ; trait = 1, au-dessus : vers l'expansion">Courbe du mq · ${PHC.mq_spark_label}</button>` +
       `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">` +
       `<rect x="0" y="0" width="${W}" height="${Math.max(0, y1).toFixed(1)}" style="fill:var(--upbg)"/>` +
       `<rect x="0" y="${y1.toFixed(1)}" width="${W}" height="${Math.max(0, H - y1).toFixed(1)}" style="fill:var(--downbg)"/>` +
       `<line x1="0" x2="${W}" y1="${y1.toFixed(1)}" y2="${y1.toFixed(1)}" vector-effect="non-scaling-stroke" style="stroke:var(--text);stroke-width:1;stroke-dasharray:4 3;opacity:.7"/>` +
-      `<path d="${path}" vector-effect="non-scaling-stroke" style="fill:none;stroke:var(--text);stroke-width:1.8"/></svg>` +
+      `<path d="${path}" vector-effect="non-scaling-stroke" style="fill:none;stroke:var(--text);stroke-width:1.8"/>${cross}</svg>` +
       `<div class="cap"><span>${nf(v[0], 2)} le ${fmtDate(pts[0].d, { day: 'numeric', month: 'short' })} → <b>${nf(v[n], 2)}</b></span><span>${v.length} séances · trait = 1</span></div></div>`;
   }
-  function renderPhase(target, past) {
-    const el = $('phaseBar'); if (!el) return;
+  function mqIdxX(clientX) {                           // index de la courbe à cette abscisse (courbe affichée, même redessinée)
+    const sv = phBar.querySelector('.phspark:not(.off) svg'); if (!sv || !MQSP) return null;
+    const r = sv.getBoundingClientRect(), n = MQSP.d.length - 1; if (!r.width) return null;
+    const xv = (clientX - r.left) / r.width * MQSP.W;
+    return Math.max(0, Math.min(n, Math.round((xv - MQSP.p) / (MQSP.W - 2 * MQSP.p) * n)));
+  }
+  const mqSparkAt = e => e.target && e.target.closest && e.target.closest('.phspark svg') ? mqIdxX(e.clientX) : null;   // pointeur sur la courbe
+  function setMqHov(j, e) {                            // j = index dans la courbe, ou -1 : fin du survol
+    const d = j >= 0 && MQSP ? MQSP.d[j] : null;
+    if (d === mqHov && (!d || !e)) return;
+    mqHov = d; hover = -1;
+    drawAll(); highlightRow(); updateLegend(); scheduleKpis();
+    if (!d) { tip.style.display = 'none'; return; }
+    tip.innerHTML = `<b>${fmtDate(d)}</b><div>mq : ${nf(MQSP.v[j], 2)} (seuil 1)</div>`;
+    placeTip(e, e.pointerType === 'touch');
+  }
+  let mqLp = 0, mqCross = false, mqCrossEnd = 0, mqDown = false;
+  const mqLpClear = () => { if (mqLp && typeof clearTimeout === 'function') clearTimeout(mqLp); mqLp = 0; };
+  const phBar = $('phaseBar');
+  phBar.addEventListener('pointerdown', e => {
+    mqLpClear(); mqDown = mqSparkAt(e) != null;
+    if (e.pointerType !== 'touch' || mqSparkAt(e) == null) return;
+    const ev0 = { clientX: e.clientX, clientY: e.clientY, pageX: e.pageX, pageY: e.pageY, pointerType: 'touch', target: e.target };
+    mqLp = setTimeout(() => {                          // appui prolongé : réticule qui suit le doigt, la page ne défile plus
+      mqLp = 0; mqCross = true; try { if (window.navigator && navigator.vibrate) navigator.vibrate(8); } catch (x) { /* ignoré */ }
+      setMqHov(mqSparkAt(ev0), ev0);
+    }, 350);
+  });
+  phBar.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' && !mqCross) { mqLpClear(); return; }   // le doigt bouge avant l'appui prolongé : défilement
+    if (mqCross) { const j = mqIdxX(e.clientX); if (j != null) setMqHov(j, e); return; }   // réticule au doigt : suit le doigt
+    const j = mqSparkAt(e);
+    if (j != null) setMqHov(j, e); else if (mqHov) setMqHov(-1);
+  });
+  const mqEnd = () => { mqLpClear(); if (mqCross) { mqCross = false; mqCrossEnd = Date.now(); setMqHov(-1); } };
+  phBar.addEventListener('pointerup', mqEnd);
+  phBar.addEventListener('pointercancel', mqEnd);
+  phBar.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && mqHov) setMqHov(-1); });
+  phBar.addEventListener('touchmove', e => { if (mqCross) e.preventDefault(); }, { passive: false });
+  phBar.addEventListener('contextmenu', e => { if (mqSparkAt(e) != null) e.preventDefault(); });
+  function renderPhase(target, past, el = $('phaseBar')) {   // el : un clone invisible pour mesurer les hauteurs (phMeasure)
+    if (!el) return;
     const i = phaseIdx(target);
     if (i < 0 && target === INTRA_D) {             // séance en cours sans phase calculable : champ vide, jamais la phase de la veille
       el.hidden = false; el.classList.remove('past'); el.setAttribute('style', '--phc:var(--faint)'); PH_TIP = null;
@@ -6808,26 +6861,69 @@
       `<div class="phsub phmore phsrc">${o.src === 'intra' ? escH(ITX.phase) : o.src === 'prov' ? 'Calcul maison provisoire (clôtures TradingView du jour)' : o.src === 'own' ? 'Calcul maison' : 'Stockbee'}${phCtlShort(o) ? ' · ' + phCtlShort(o) : ''}</div></div>` +
       `<div class="phmq phmore"><div class="phlbl">Bascule vers ${side} : momentum trimestre (mq)${tipBtn('phfond')}</div>` +
       `<div class="phgauge" title="Momentum trimestre (mq) = actions en hausse de 25 % sur un trimestre ÷ le même chiffre ${PHC.mq_lag} séances plus tôt ; jauge de 0 à 2, trait = 1"><span class="fill" style="width:${o.mq == null ? 0 : Math.max(0, Math.min(1, o.mq / 2)) * 100}%"></span><span class="mid"></span></div>` +
-      `<div class="phsub"><b>${o.mq == null ? '—' : nf(o.mq, 2)}</b> (seuil 1) · <span class="phdots">${dots}</span> ${cnt}/${PHC.confirm} clôtures ${sdx}</div>${mqSpark(i)}</div>` +
+      `<div class="phsub"><b>${o.mq == null ? '—' : nf(o.mq, 2)}</b> (seuil 1) · <span class="phdots">${dots}</span> ${cnt}/${PHC.confirm} clôtures ${sdx}</div>${mqSpark()}</div>` +
       `<div class="phset-c"><div class="phlbl">${PHC.setups_label}${tipBtn('phsetups')}</div><div class="phset">${ph.setups}</div>` +
       (ph.detail ? `<div class="phsub phmore">${ph.detail}</div>` : '') + (sig ? `<div class="phsub phmore">${sig}${tipBtn('phsig')}</div>` : '') + '</div>';
     PH_TIP = ['Phase de marché', phWhy(o) + '<p><b>Les règles des neuf phases</b></p>' + phRules()];
   }
-  $('phaseBar').addEventListener('click', e => {        // mobile : un toucher déplie ou replie le bandeau (sans effet visible sur bureau)
+  phBar.addEventListener('click', e => {        // mobile : un toucher déplie ou replie le bandeau (sans effet visible sur bureau)
     if (e.target && e.target.closest && e.target.closest('.tipbtn')) return;
+    if (Date.now() - mqCrossEnd < 600) return;       // fin d'un appui prolongé sur la courbe : pas de pliage
+    const down = mqDown; mqDown = false;
+    const jc = down && !isMobile() ? mqIdxX(e.clientX) : null;
+    if (jc != null) {                                  // clic sur la courbe du mq : fige la séance (second clic : la libère)
+      const d = MQSP.d[jc];
+      mqHov = null; tip.style.display = 'none';
+      if (d === pinned) setPinned(null); else showDate(d);
+      return;
+    }
     if (e.target && e.target.closest && e.target.closest('.phsptog')) {            // courbe du mq masquée / affichée, mémorisé
       const sp = $('phaseBar').querySelector('.phspark'), off = !sp.classList.contains('off');
       sp.classList.toggle('off', off); e.target.closest('.phsptog').setAttribute('aria-expanded', String(!off)); store.set('mm.mqspark', off ? '0' : '1');
-      return;
+      phMeasureSoon(); return;
     }
     const el = $('phaseBar'), open = !el.classList.contains('open');
-    el.classList.toggle('open', open); store.set('mm.phase', open ? '1' : '0');
+    el.classList.toggle('open', open); store.set('mm.phase', open ? '1' : '0'); phMeasureSoon();
   });
 
+  // hauteurs du bandeau figées pendant le survol (08/12/2026) : le texte de la phase et des setups change de nombre de lignes
+  // d'une séance à l'autre, ce qui faisait trembler le bandeau, la courbe du mq et tout ce qui est en dessous. On rend le bandeau
+  // dans un clone invisible de même largeur pour chaque séance survolable (fenêtre de la courbe du mq et des graphiques) et on
+  // réserve, colonne par colonne, la plus grande hauteur (min-height). Refait quand la largeur, le pliage ou la fenêtre change.
+  let phMinKey = '', phMinT = 0;
+  let phMinCss = null;                                  // feuille de style des hauteurs, créée à la première mesure
+  function phMeasureSoon() { if (typeof setTimeout !== 'function') return; if (phMinT && typeof clearTimeout === 'function') clearTimeout(phMinT); phMinT = setTimeout(phMeasure, 150); }
+  function phMeasure() {                               // confort visuel seulement : un échec ne doit jamais casser la page
+    const hold = {}, tip0 = PH_TIP, sp0 = MQSP;
+    try { phMeasureRun(hold); } catch (x) { /* mesure impossible (DOM incomplet) : bandeau sans hauteurs réservées */ }
+    if (hold.wrap && hold.wrap.remove) hold.wrap.remove();   // le clone ne reste jamais dans la page
+    PH_TIP = tip0; MQSP = sp0;
+  }
+  function phMeasureRun(hold) {
+    if (phBar.hidden || !PHASES.length || hover >= 0 || mqHov || typeof getComputedStyle !== 'function' || !phBar.offsetWidth) return;
+    const latest = DATES().slice(-1)[0], ds = [...new Set((MQSP ? MQSP.d : []).concat(T))].filter(d => d && d <= latest).sort();
+    const key = [phBar.offsetWidth, phBar.classList.contains('open'), (phBar.querySelector('.phspark') || {}).className, ds[0], ds[ds.length - 1], ds.length].join('|');
+    if (key === phMinKey) return;
+    const wrap = document.createElement('div'), cl = document.createElement('section');
+    wrap.setAttribute('aria-hidden', 'true');
+    const cs = getComputedStyle(phBar), ww = phBar.offsetWidth + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight);   // le clone garde les marges du bandeau
+    wrap.style.cssText = `position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${ww}px`;
+    cl.className = phBar.className; wrap.appendChild(cl); hold.wrap = wrap; document.body.appendChild(wrap);
+    const h = [];
+    for (const d of ds.concat(latest)) {
+      renderPhase(d, d < latest, cl); cl.className = phBar.className;   // pliage et autres classes du bandeau affiché
+      [...cl.children].forEach((c, k) => { h[k] = Math.max(h[k] || 0, c.offsetHeight); });
+    }
+    phMinKey = key;
+    if (!phMinCss) { phMinCss = document.createElement('style'); (document.head || document.body).appendChild(phMinCss); }
+    phMinCss.textContent = h.map((v, k) => `#phaseBar > :nth-child(${k + 1}) { min-height: ${v}px; }`).join('\n');
+  }
+  window.addEventListener('resize', phMeasureSoon);
   function renderKpis() {
     const box = $('kpis'); if (!box) return;
     const latest = DATES().slice(-1)[0], sel = selDate(), at = sel && sel < latest ? sel : null;   // null = dernière séance
     renderPhase(at || latest, !!at);
+    if (hover < 0 && !mqHov) phMeasureSoon();
     renderIntra();                                       // relevés en séance : masqués dès qu'une séance passée est choisie
     const D = DATES().filter(d => !at || d <= at), d4 = lastWith('up4', at), dq = lastWith('up25q', at), dt = lastWith('t2108', at);
     if (!d4 || !dq) { box.innerHTML = ''; return; }
