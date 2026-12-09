@@ -100,3 +100,19 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-09,2026-12-09T23:07:35+00:00,false,NYSE:OIS,OIS,"Oil States International, Inc.",Industrial Services,Oilfield Services/Equipment,7.89,2.47,8.3,5.2,123003,0.16,471886361,54907934,
 2026-12-09,2026-12-09T23:07:35+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,17.19,-20.93,368153,0.69,325627674,13820717,amc
 2026-12-09,2026-12-09T23:07:35+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:ADBE,ADBE,Adobe Inc.,Technology Services,Packaged Software,208.1,-5.66,196.1727,-5.73,4544046,1.0,80992523212,388492045,amc
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:ADTN,ADTN,"ADTRAN Holdings, Inc.",Electronic Technology,Computer Peripherals,6.08,7.99,6.4,5.26,470246,0.23,495494636,74786169,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:AVGO,AVGO,Broadcom Inc.,Electronic Technology,Semiconductors,316.37,1.39,330.6,4.5,8175467,0.32,1510233327381,4683274731,amc
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,14.31,-14.52,199297,0.35,805070948,43752050,amc
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:EQPT,EQPT,"EquipmentShare.com, Inc. Class A",Technology Services,Internet Software/Services,17.93,6.66,17.11,-4.57,188186,0.06,4557291177,107926115,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:LAES,LAES,SEALSQ Corp.,Electronic Technology,Semiconductors,3.06,4.44,3.9392,28.73,11643230,0.9,710103023,217002102,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:LIFE,LIFE,Ethos Technologies Inc. Class A,Technology Services,Packaged Software,36.24,-2.82,37.8,4.3,245942,0.15,2356150782,16803853,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:LXEO,LXEO,"Lexeo Therapeutics, Inc.",Health Technology,Biotechnology,3.47,-1.42,3.7,6.63,155939,0.09,287276456,69682667,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:MXL,MXL,"MaxLinear, Inc.",Electronic Technology,Semiconductors,44.9,7.49,46.944,4.55,262320,0.09,4085900386,85514793,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:NVCR,NVCR,NovoCure Ltd.,Health Technology,Medical Specialties,12.06,-2.51,12.6,4.48,193209,0.13,1410006491,105092986,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:SHAZ,SHAZ,"SharonAI Holdings, Inc. Class A",Technology Services,Data Processing Services,23.95,9.01,25.47,6.35,196243,0.09,921555941,33443684,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd. Class A",Producer Manufacturing,Electrical Products,3.36,-19.23,3.73,11.01,798478,1.52,5787119,,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NYSE:MEI,MEI,"Methode Electronics, Inc.",Electronic Technology,Electronic Components,10.17,0.99,7.41,-27.14,198135,0.29,362510187,33619068,bmo
+2026-12-09,2026-12-09T23:22:41+00:00,false,NYSE:OIS,OIS,"Oil States International, Inc.",Industrial Services,Oilfield Services/Equipment,7.89,2.47,8.3,5.2,123003,0.16,471886361,54907934,
+2026-12-09,2026-12-09T23:22:41+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,17.44,-19.78,372786,0.7,325627674,13820717,amc
+2026-12-09,2026-12-09T23:22:41+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
