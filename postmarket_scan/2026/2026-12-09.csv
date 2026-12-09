@@ -36,3 +36,12 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-09,2026-12-09T22:07:44+00:00,false,NYSE:MEI,MEI,"Methode Electronics, Inc.",Electronic Technology,Electronic Components,10.17,0.99,7.05,-30.68,173472,0.26,362510187,33619068,bmo
 2026-12-09,2026-12-09T22:07:44+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.5168,-14.83,236010,0.44,325627674,13820717,amc
 2026-12-09,2026-12-09T22:07:44+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:ADBE,ADBE,Adobe Inc.,Technology Services,Packaged Software,208.1,-5.66,196.9812,-5.34,4215790,0.93,80992523212,388492045,amc
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,13.89,-17.03,190585,0.34,805070948,43752050,amc
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:EQPT,EQPT,"EquipmentShare.com, Inc. Class A",Technology Services,Internet Software/Services,17.93,6.66,17.11,-4.57,188186,0.06,4557291177,107926115,
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:LAES,LAES,SEALSQ Corp.,Electronic Technology,Semiconductors,3.06,4.44,3.39,10.78,2583842,0.2,710103023,217002102,
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:OCUL,OCUL,Ocular Therapeutix Inc,Health Technology,Pharmaceuticals: Major,5.44,-1.27,5.75,5.7,527963,0.17,1196924312,201136885,
+2026-12-09,2026-12-09T22:19:30+00:00,false,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd. Class A",Producer Manufacturing,Electrical Products,3.36,-19.23,3.54,5.36,727444,1.39,5787119,,
+2026-12-09,2026-12-09T22:19:30+00:00,false,NYSE:MEI,MEI,"Methode Electronics, Inc.",Electronic Technology,Electronic Components,10.17,0.99,7.2,-29.2,184055,0.27,362510187,33619068,bmo
+2026-12-09,2026-12-09T22:19:30+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,17.85,-17.89,280824,0.53,325627674,13820717,amc
+2026-12-09,2026-12-09T22:19:30+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
