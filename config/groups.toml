@@ -14,6 +14,10 @@
 # 06/12/2026 (demande de l'utilisateur) : 8 actions reclassées selon leur activité, corrélations 2021-2026 en contrôle :
 # CCS → Residential Construction, MKSI et AEIS → Équipement semi-conducteurs, SLSR → Cuivre / zinc, CMC et RYZ → Acier / alliages,
 # GEV → Équipement électrique / data center, DBI → Habillement / grands magasins. TER reste en Robotique (choix de l'utilisateur).
+# 09/12/2026 (demande de l'utilisateur) : NAVN → Logiciel finance / banque (voyage d'affaires + notes de frais ; pas loisir,
+# « IA » = marketing produit ; un seul groupe par action ; corrélation 2026 : 0,34 contre 0,19 avec Travel Services) ;
+# TNL → Resorts & Casinos (multipropriété comme HGV et VAC, confirmé chaque année 2021-2026) ; PRSU → Leisure (attractions,
+# lodges de parcs nationaux). CAAP (aéroports, Argentine) reste en Travel Services faute de groupe d'accueil.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -237,10 +241,10 @@ words = 'dry bulk|drybulk'
 "Internet Content & Information" = ["BMBL", "CARG", "CARS", "DJT", "EVER", "FVRR", "GOOG", "GOOGL", "GRND", "GRPN", "LIF", "MAX", "META", "MTCH", "NRDS", "NXDR", "PINS", "PPLI", "RDDT", "RUM", "SNAP", "SPOT", "STUB", "TBLA", "UPWK", "WBTN", "YELP", "Z", "ZG", "ZIP"]
 "Internet Retail" = ["AMZN", "CHWY", "CPNG", "EBAY", "ETSY", "GCT", "GLBE", "LQDT", "MELI", "PTRN", "QVCG", "RVLV", "SFIX", "W"]
 "Jeux vidéo" = ["PLTK", "RBLX", "TTWO", "U"]
-"Leisure" = ["AS", "CALY", "FNKO", "FUN", "GOLF", "HAS", "JAKK", "LTH", "MAT", "OSW", "PLNT", "PRKS", "PTON", "YETI"]
+"Leisure" = ["AS", "CALY", "FNKO", "FUN", "GOLF", "HAS", "JAKK", "LTH", "MAT", "OSW", "PLNT", "PRKS", "PRSU", "PTON", "YETI"]
 "Lithium / terres rares / métaux critiques" = ["ALB", "ALM", "ALOY", "CRML", "EMAT", "LAC", "LAR", "LZM", "MP", "NB", "PPTA", "SGML", "SLI", "TMC", "UAMY", "USAR"]
 "Lodging" = ["CHH", "CVEO", "H", "HLT", "MAR", "WH"]
-"Logiciel finance / banque" = ["ALKT", "BILL", "BL", "DFIN", "FICO", "NCNO", "QTWO", "SSNC", "VERX", "WK"]
+"Logiciel finance / banque" = ["ALKT", "BILL", "BL", "DFIN", "FICO", "NAVN", "NCNO", "QTWO", "SSNC", "VERX", "WK"]
 "Logiciel IA / données" = ["AI", "BBAI", "CRNC", "DDOG", "DT", "ESTC", "INOD", "MDB", "PATH", "PLTR", "RZLV", "SNOW", "SOUN", "TDC"]
 "Logiciel RH / paie" = ["ADP", "PAYC", "PAYX", "PCTY", "WDAY"]
 "Logiciels de conception (EDA / CAO)" = ["ADSK", "BSY", "CDNS", "PDFS", "PTC", "SNPS"]
@@ -298,7 +302,7 @@ words = 'dry bulk|drybulk'
 "REIT - Specialty" = ["EPR", "FPI", "GLPI", "LAMR", "LAND", "OUT", "RYN", "WY"]
 "Rental & Leasing Services" = ["AER", "CAR", "CTOS", "EQPT", "GATX", "HRI", "HTZ", "MGRC", "PRG", "R", "SUNB", "UHAL", "UHAL.B", "URI", "VSTS", "WLFC", "WSC"]
 "Residential Construction" = ["BXBL", "CCS", "CVCO", "DFH", "DHI", "GRBK", "HOV", "IBP", "KBH", "LEN", "LEN.B", "LGIH", "MHO", "MTH", "PHM", "SKY", "TOL"]
-"Resorts & Casinos" = ["BALY", "BYD", "CZR", "HGV", "LVS", "MCRI", "MGM", "MTN", "PENN", "RRR", "VAC", "WYNN"]
+"Resorts & Casinos" = ["BALY", "BYD", "CZR", "HGV", "LVS", "MCRI", "MGM", "MTN", "PENN", "RRR", "TNL", "VAC", "WYNN"]
 "Restaurants" = ["ARCO", "BH", "BJRI", "BLMN", "BRCB", "BROS", "CAKE", "CAVA", "CBRL", "CMG", "CNNE", "DIN", "DPZ", "DRI", "EAT", "FWRG", "JMKE", "KRUS", "LOCO", "MCD", "PTLO", "PZZA", "QSR", "SBUX", "SG", "SHAK", "TXRH", "WEN", "WING", "YUM", "YUMC"]
 "Robotique / automatisation" = ["ATS", "CCXI", "CGNX", "EMR", "ROK", "RRX", "SYM", "TER"]
 "Santé animale" = ["ELAN", "IDXX", "NEOG", "PAHC", "ZTS"]
@@ -311,7 +315,7 @@ words = 'dry bulk|drybulk'
 "Serveurs / matériel IA" = ["CLS", "DELL", "HPE", "PENG", "SMCI", "SUPX"]
 "Services défense / gouvernement" = ["AMTM", "BAH", "CACI", "KBR", "LDOS", "PSN", "SAIC", "VVX"]
 "Shell Companies" = ["AAC", "ACAA", "AEAQ", "AEXA", "APXT", "BCCQ", "BEAG", "BRTM", "CCII", "CEPF", "CLBR", "CRAN", "CRAQ", "DMII", "DSAC", "EVAC", "EVOX", "FCRS", "HACQ", "IACO", "IPFX", "IPXG", "KBON", "KFII", "KOYN", "MESH", "MLAA", "NWAX", "RNGT", "RTAC", "SORN", "TACO", "TLNC", "TVA", "VLOS", "WENN", "XIII"]
-"Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "KVYO", "LAW", "LSPD", "MANH", "MNDY", "NATL", "NAVN", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "QH", "RDVT", "RMNI", "RNG", "ROP", "SHOP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]
+"Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "KVYO", "LAW", "LSPD", "MANH", "MNDY", "NATL", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "QH", "RDVT", "RMNI", "RNG", "ROP", "SHOP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]
 "Software - Infrastructure" = ["APPN", "ATEN", "AVPT", "BAND", "BLZE", "BOX", "CALX", "CCSI", "CINT", "DBX", "DOCN", "DOX", "FFIV", "FIVN", "GDDY", "GTLB", "IIIV", "IOT", "MBGL", "MSFT", "NN", "NTCT", "NTNX", "ORCL", "PRGS", "RZAI", "TWLO", "VRSN", "WIX", "YEXT"]
 "Solaire" = ["ARRY", "CSIQ", "ENPH", "FSLR", "MWH", "NXT", "RUN", "SEDG", "SHLS", "TE"]
 "Sous-traitance électronique (EMS)" = ["BHE", "FLEX", "JBL", "KE", "PLXS", "SANM", "TTMI"]
@@ -326,7 +330,7 @@ words = 'dry bulk|drybulk'
 "Tools & Accessories" = ["HLMN", "KMT", "LECO", "RBC", "SNA", "SWK", "TKR", "TTC"]
 "Tours télécom / fibre" = ["AMT", "CCI", "IHS", "SBAC", "UNIT"]
 "Transport de gaz (GNL / GPL)" = ["BWLP", "FLNG", "GASS", "GLNG", "LPG", "NVGS"]
-"Travel Services" = ["ABNB", "BKNG", "CAAP", "EXPE", "MMYT", "PRSU", "SABR", "TNL", "TRIP"]
+"Travel Services" = ["ABNB", "BKNG", "CAAP", "EXPE", "MMYT", "SABR", "TRIP"]
 "Trucking" = ["ARCB", "CVLG", "HTLD", "KNX", "MRTN", "ODFL", "RXO", "SAIA", "SNDR", "TFII", "WERN", "XPO"]
 "Uranium (mineurs)" = ["CCJ", "DNN", "ISOU", "NXE", "UEC", "UROY", "UUUU"]
 "Utilities - Diversified" = ["AES", "AQN", "AVA", "BIP", "SRE", "UTL"]
