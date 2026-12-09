@@ -5,3 +5,16 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-09,2026-12-09T21:22:51+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,13.7,-18.16,152119,0.27,805070948,43752050,amc
 2026-12-09,2026-12-09T21:22:51+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.74,-13.8,150033,0.28,325627674,13820717,amc
 2026-12-09,2026-12-09T21:22:51+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:ADBE,ADBE,Adobe Inc.,Technology Services,Packaged Software,208.1,-5.66,193.87,-6.84,2756570,0.61,80992523212,388492045,amc
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:ASYS,ASYS,"Amtech Systems, Inc.",Producer Manufacturing,Industrial Machinery,11.34,0.0,10.88,-4.06,138895,0.45,198541884,12843381,amc
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:BSY,BSY,"Bentley Systems, Incorporated Class B",Technology Services,Information Technology Services,41.66,-1.95,44.36,6.48,290975,0.11,12585190118,154448599,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:CRSR,CRSR,"Corsair Gaming, Inc.",Technology Services,Packaged Software,11.65,-2.51,11.0868,-4.83,171591,0.12,1272785233,47743561,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,14.28,-14.7,170109,0.3,805070948,43752050,amc
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:EQPT,EQPT,"EquipmentShare.com, Inc. Class A",Technology Services,Internet Software/Services,17.93,6.66,17.11,-4.57,188186,0.06,4557291177,107926115,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:GOVX,GOVX,"GeoVax Labs, Inc.",Health Technology,Biotechnology,3.63,9.67,3.92,7.99,293176,0.64,1980103,,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:IMMX,IMMX,"Immix Biopharma, Inc.",Health Technology,Pharmaceuticals: Major,7.34,3.09,7.7448,5.51,164547,0.12,615183403,68969938,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:LIFE,LIFE,Ethos Technologies Inc. Class A,Technology Services,Packaged Software,36.24,-2.82,39.0,7.62,243442,0.15,2356150782,16803853,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd. Class A",Producer Manufacturing,Electrical Products,3.36,-19.23,4.66,38.69,177455,0.34,5787119,,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.27,1.42,9.67,4.31,497619,0.24,1552868063,161658173,
+2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.61,-14.4,222427,0.42,325627674,13820717,amc
+2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
