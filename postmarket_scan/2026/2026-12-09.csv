@@ -1,0 +1,7 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-09,2026-12-09T21:22:51+00:00,false,NASDAQ:ADBE,ADBE,Adobe Inc.,Technology Services,Packaged Software,208.1,-5.66,192.67,-7.41,1567616,0.35,80992523212,388492045,amc
+2026-12-09,2026-12-09T21:22:51+00:00,false,NASDAQ:ASYS,ASYS,"Amtech Systems, Inc.",Producer Manufacturing,Industrial Machinery,11.34,0.0,10.45,-7.85,102679,0.33,198541884,12843381,amc
+2026-12-09,2026-12-09T21:22:51+00:00,false,NASDAQ:CRSR,CRSR,"Corsair Gaming, Inc.",Technology Services,Packaged Software,11.65,-2.51,11.0868,-4.83,171591,0.12,1272785233,47743561,
+2026-12-09,2026-12-09T21:22:51+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,13.7,-18.16,152119,0.27,805070948,43752050,amc
+2026-12-09,2026-12-09T21:22:51+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.74,-13.8,150033,0.28,325627674,13820717,amc
+2026-12-09,2026-12-09T21:22:51+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
