@@ -18,3 +18,14 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.27,1.42,9.67,4.31,497619,0.24,1552868063,161658173,
 2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.61,-14.4,222427,0.42,325627674,13820717,amc
 2026-12-09,2026-12-09T21:37:37+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:ADBE,ADBE,Adobe Inc.,Technology Services,Packaged Software,208.1,-5.66,198.1,-4.81,3443122,0.76,80992523212,388492045,amc
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:BSY,BSY,"Bentley Systems, Incorporated Class B",Technology Services,Information Technology Services,41.66,-1.95,44.36,6.48,290975,0.11,12585190118,154448599,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:CRSR,CRSR,"Corsair Gaming, Inc.",Technology Services,Packaged Software,11.65,-2.51,11.0868,-4.83,171591,0.12,1272785233,47743561,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:DAKT,DAKT,"Daktronics, Inc.",Producer Manufacturing,Miscellaneous Manufacturing,16.74,-2.16,14.0,-16.37,181773,0.32,805070948,43752050,amc
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:EQPT,EQPT,"EquipmentShare.com, Inc. Class A",Technology Services,Internet Software/Services,17.93,6.66,17.11,-4.57,188186,0.06,4557291177,107926115,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:IMMX,IMMX,"Immix Biopharma, Inc.",Health Technology,Pharmaceuticals: Major,7.34,3.09,7.7448,5.51,164547,0.12,615183403,68969938,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:LIFE,LIFE,Ethos Technologies Inc. Class A,Technology Services,Packaged Software,36.24,-2.82,39.0,7.62,243442,0.15,2356150782,16803853,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NASDAQ:YMAT,YMAT,"J-Star Holding Co., Ltd. Class A",Producer Manufacturing,Electrical Products,3.36,-19.23,3.57,6.25,629667,1.21,5787119,,
+2026-12-09,2026-12-09T21:52:58+00:00,false,NYSE:MEI,MEI,"Methode Electronics, Inc.",Electronic Technology,Electronic Components,10.17,0.99,6.92,-31.96,134232,0.2,362510187,33619068,bmo
+2026-12-09,2026-12-09T21:52:58+00:00,false,NYSE:OXM,OXM,"Oxford Industries, Inc.",Consumer Non-Durables,Apparel/Footwear,21.74,-2.16,18.5418,-14.71,235013,0.44,325627674,13820717,amc
+2026-12-09,2026-12-09T21:52:58+00:00,false,NYSE:TYL,TYL,"Tyler Technologies, Inc.",Technology Services,Data Processing Services,422.38,-0.21,402.27,-4.76,109150,0.14,16793628635,39549172,
