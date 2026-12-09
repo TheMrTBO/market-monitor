@@ -265,3 +265,28 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-08,2026-12-09T00:22:40+00:00,false,NYSE:NET,NET,Cloudflare Inc Class A,Technology Services,Information Technology Services,376.0,3.78,358.94,-4.54,549799,0.15,133824702671,319569927,
 2026-12-08,2026-12-09T00:22:40+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.28,25.88,996198,,,,
 2026-12-08,2026-12-09T00:22:40+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:AAON,AAON,"AAON, Inc.",Producer Manufacturing,Industrial Machinery,86.49,6.11,90.3,4.41,180628,0.14,7132184583,68913334,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:ARRY,ARRY,Array Technologies Inc,Producer Manufacturing,Electrical Products,4.34,1.4,4.16,-4.15,347420,0.04,669529070,151793445,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:AVAV,AVAV,"AeroVironment, Inc.",Electronic Technology,Aerospace & Defense,104.64,5.07,120.9,15.54,562589,0.36,5317878019,38100786,amc
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:CRE,CRE,Cre8 Enterprise Limited Class A,Commercial Services,Commercial Printing/Forms,3.32,40.08,3.12,-6.02,303616,0.26,6686430,1102736,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:LABT,LABT,Lakewood-Amedex Biotherapeutics Inc.,Health Technology,Biotechnology,3.11,-9.06,3.3855,8.86,479765,0.71,1592320,,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:LULU,LULU,lululemon athletica inc.,Consumer Non-Durables,Apparel/Footwear,96.12,-0.79,89.4665,-6.92,2596632,0.58,11133201086,100713973,amc
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:LXEO,LXEO,"Lexeo Therapeutics, Inc.",Health Technology,Biotechnology,3.52,-6.88,3.2495,-7.68,107915,0.06,291415886,69682667,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:MAMA,MAMA,"Mama's Creations, Inc.",Consumer Non-Durables,Food: Meat/Fish/Dairy,11.88,3.3,10.07,-15.24,239424,0.35,560111927,45985549,amc
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:NAVN,NAVN,"Navan, Inc. Class A",Technology Services,Packaged Software,28.75,-1.57,32.2295,12.1,869104,0.29,7493270139,126059306,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:NRIX,NRIX,"Nurix Therapeutics, Inc.",Health Technology,Biotechnology,14.26,-4.62,15.97,11.99,747386,0.33,1557902260,104049481,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:QXL,QXL,Quantum X Labs Inc.,Electronic Technology,Computer Peripherals,3.1,-29.38,2.84,-8.39,134103,0.08,68590353,14414736,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:ROP,ROP,"Roper Technologies, Inc.",Technology Services,Packaged Software,486.53,-0.64,465.54,-4.31,172525,0.21,48184194822,98656397,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:SAIL,SAIL,"SailPoint, Inc.",Technology Services,Packaged Software,26.19,11.12,24.5995,-6.07,1244368,0.26,14952175162,75338065,bmo
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:SMX,SMX,SMX (Security Matters) Public Limited Company,Technology Services,Packaged Software,3.3,20.44,3.75,13.64,118149,0.11,2962466,,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NASDAQ:SNPS,SNPS,"Synopsys, Inc.",Technology Services,Packaged Software,419.81,4.98,447.0,6.48,488092,0.25,80450977642,182021421,amc
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:AJG,AJG,Arthur J. Gallagher & Co.,Finance,Insurance Brokers/Services,289.47,-0.53,222.18,-23.25,400725,0.27,74220103431,251461223,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:ASPN,ASPN,Aspen Aerogels Inc,Process Industries,Industrial Specialties,4.95,-3.13,4.32,-12.73,201840,0.17,411485793,81908573,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:DFH,DFH,"Dream Finders Homes, Inc. Class A",Consumer Durables,Homebuilding,9.45,-6.53,9.06,-4.13,117964,0.1,855556824,26541431,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.41,-1.13,24.1045,-5.14,1382204,0.16,12819370970,421403631,bmo
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:HAWK,HAWK,"HawkEye 360, Inc.",Technology Services,Data Processing Services,18.99,5.5,18.08,-4.79,102998,0.07,1886036085,71866417,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:HLF,HLF,Herbalife Ltd.,Consumer Non-Durables,Food: Major Diversified,18.8,0.37,17.8112,-5.26,230851,0.14,1972040806,101912862,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:MOD,MOD,"Modexus Solutions, Inc.",Producer Manufacturing,Industrial Machinery,204.57,8.2,253.0,23.67,1788308,0.92,10882493474,51978850,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:NET,NET,Cloudflare Inc Class A,Technology Services,Information Technology Services,376.0,3.78,357.45,-4.93,569482,0.15,133824702671,319569927,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:NTH,NTH,"Nth Cycle Holdings, Inc.",Finance,Financial Conglomerates,3.4,-49.48,4.28,25.88,1000390,,,,
+2026-12-08,2026-12-09T00:37:47+00:00,false,NYSE:STT,STT,State Street Corporation,Finance,Investment Banks/Brokers,162.95,1.37,154.74,-5.04,370021,0.21,44335117065,270889835,
