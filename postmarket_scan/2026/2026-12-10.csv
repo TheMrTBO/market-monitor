@@ -54,3 +54,12 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-10,2026-12-10T22:22:46+00:00,false,NYSE:PL,PL,Planet Labs PBC Class A,Technology Services,Packaged Software,12.36,4.57,10.53,-14.81,7487085,0.83,4497160953,285901103,amc
 2026-12-10,2026-12-10T22:22:46+00:00,false,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,75.0486,-9.89,655486,0.78,1576942792,15498357,amc
 2026-12-10,2026-12-10T22:22:46+00:00,false,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
+2026-12-10,2026-12-10T22:37:48+00:00,false,NASDAQ:MITK,MITK,"Mitek Systems, Inc.",Technology Services,Information Technology Services,16.6,-11.75,17.56,5.78,222459,0.34,749031411,42681819,amc
+2026-12-10,2026-12-10T22:37:48+00:00,false,NASDAQ:VSTM,VSTM,"Verastem, Inc.",Health Technology,Biotechnology,8.44,6.43,7.86,-6.87,360109,0.11,1063564897,114092594,
+2026-12-10,2026-12-10T22:37:48+00:00,false,NASDAQ:YSXT,YSXT,"YSX Tech Co., Ltd Class A",Finance,Property/Casualty Insurance,3.34,530.31,4.46,33.53,9846528,19.5,16894537,13412674,
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:CHWY,CHWY,"Chewy, Inc. Class A",Retail Trade,Internet Retail,25.78,-2.27,24.3,-5.74,2531007,0.3,10361684159,221826485,
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.23,-0.39,22.5681,-10.55,2379987,0.29,12738252607,421403631,
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:NX,NX,Quanex Building Products Corporation,Producer Manufacturing,Building Products,16.87,-8.41,18.4,9.07,160201,0.39,773088102,42113223,amc
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:PL,PL,Planet Labs PBC Class A,Technology Services,Packaged Software,12.36,4.57,10.55,-14.64,7789179,0.86,4497160953,285901103,amc
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,74.82,-10.17,706783,0.84,1576942792,15498357,amc
+2026-12-10,2026-12-10T22:37:48+00:00,false,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
