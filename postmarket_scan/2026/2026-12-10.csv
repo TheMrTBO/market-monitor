@@ -89,3 +89,16 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-10,2026-12-10T23:07:41+00:00,false,NYSE:PL,PL,Planet Labs PBC Class A,Technology Services,Packaged Software,12.36,4.57,10.36,-16.18,7977936,0.88,4497160953,285901103,amc
 2026-12-10,2026-12-10T23:07:41+00:00,false,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,74.0,-11.15,748064,0.88,1576942792,15498357,amc
 2026-12-10,2026-12-10T23:07:41+00:00,false,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NASDAQ:CCCC,CCCC,"C4 Therapeutics, Inc.",Health Technology,Biotechnology,3.405,-1.3,3.5899,5.43,139189,0.05,447136057,120750052,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NASDAQ:MITK,MITK,"Mitek Systems, Inc.",Technology Services,Information Technology Services,16.6,-11.75,17.55,5.72,230062,0.35,749031411,42681819,amc
+2026-12-10,2026-12-10T23:22:40+00:00,false,NASDAQ:MTCH,MTCH,"Match Group, Inc.",Technology Services,Internet Software/Services,42.19,-0.64,40.01,-5.17,632878,0.18,9599467909,225681009,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NASDAQ:VSTM,VSTM,"Verastem, Inc.",Health Technology,Biotechnology,8.44,6.43,7.86,-6.87,360109,0.11,1063564897,114092594,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NASDAQ:YSXT,YSXT,"YSX Tech Co., Ltd Class A",Finance,Property/Casualty Insurance,3.34,530.31,3.79,13.47,10899367,20.94,16894537,13412674,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:BEN,BEN,"Franklin Templeton, Inc.",Finance,Investment Managers,32.34,-4.4,33.9,4.82,952926,0.26,16530800927,269459479,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:CHWY,CHWY,"Chewy, Inc. Class A",Retail Trade,Internet Retail,25.78,-2.27,24.3995,-5.35,2666909,0.31,10361684159,221826485,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:DELL,DELL,"Dell Technologies, Inc. Class C",Electronic Technology,Computer Processing Hardware,329.99,-6.79,315.85,-4.28,731164,0.09,206559067825,292644858,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.23,-0.39,21.88,-13.28,3066277,0.38,12738252607,421403631,
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:NX,NX,Quanex Building Products Corporation,Producer Manufacturing,Building Products,16.87,-8.41,18.4,9.07,160201,0.39,773088102,42113223,amc
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:PL,PL,Planet Labs PBC Class A,Technology Services,Packaged Software,12.36,4.57,10.29,-16.75,8044187,0.89,4497160953,285901103,amc
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,73.84,-11.35,766758,0.91,1576942792,15498357,amc
+2026-12-10,2026-12-10T23:22:40+00:00,false,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
