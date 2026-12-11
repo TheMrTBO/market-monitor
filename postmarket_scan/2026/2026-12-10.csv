@@ -305,3 +305,17 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-10,2026-12-11T06:19:34+00:00,true,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,73.1816,-12.14,825805,0.98,1576942792,15498357,amc
 2026-12-10,2026-12-11T06:19:34+00:00,true,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
 2026-12-10,2026-12-11T06:19:34+00:00,true,NYSE:YOU,YOU,"Clear Secure, Inc. Class A",Technology Services,Packaged Software,54.98,-0.74,52.7013,-4.14,203159,0.11,7218757928,92468608,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NASDAQ:SRAD,SRAD,Sportradar Group AG Class A,Technology Services,Packaged Software,12.79,-0.85,12.0224,-6.0,128330,0.06,3987376508,184143562,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NASDAQ:YSXT,YSXT,"YSX Tech Co., Ltd Class A",Finance,Property/Casualty Insurance,3.34,530.31,4.09,22.46,12609976,23.14,16894537,13412674,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:BEN,BEN,"Franklin Templeton, Inc.",Finance,Investment Managers,32.34,-4.4,33.9,4.82,952926,0.26,16530800927,269459479,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:CAL,CAL,"Caleres, Inc.",Retail Trade,Apparel/Footwear Retail,8.48,-4.61,8.82,4.01,137413,0.25,292669899,32707427,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:CHWY,CHWY,"Chewy, Inc. Class A",Retail Trade,Internet Retail,25.78,-2.27,24.6,-4.58,2744959,0.32,10361684159,221826485,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:DELL,DELL,"Dell Technologies, Inc. Class C",Electronic Technology,Computer Processing Hardware,329.99,-6.79,313.0,-5.15,828897,0.1,206559067825,292644858,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:GME,GME,GameStop Corp. Class A,Retail Trade,Electronics/Appliance Stores,25.23,-0.39,21.916,-13.14,3791890,0.46,12738252607,421403631,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:JLL,JLL,Jones Lang LaSalle Incorporated,Finance,Real Estate Development,357.83,-5.55,376.05,5.09,115002,0.27,16345431326,45200032,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:NX,NX,Quanex Building Products Corporation,Producer Manufacturing,Building Products,16.87,-8.41,18.4,9.07,160201,0.39,773088102,42113223,amc
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:P,P,"Everpure, Inc. Class A",Electronic Technology,Computer Peripherals,109.08,-3.71,104.55,-4.15,540500,0.12,36348429609,317498352,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:PL,PL,Planet Labs PBC Class A,Technology Services,Packaged Software,12.36,4.57,10.29,-16.75,8418435,0.93,4497160953,285901103,amc
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:RH,RH,RH,Retail Trade,Specialty Stores,83.29,-7.34,73.1816,-12.14,825805,0.98,1576942792,15498357,amc
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:VYX,VYX,NCR Voyix Corporation,Technology Services,Packaged Software,8.76,-5.19,7.77,-11.3,214725,0.08,1190136248,134343802,
+2026-12-10,2026-12-11T07:19:45+00:00,true,NYSE:YOU,YOU,"Clear Secure, Inc. Class A",Technology Services,Packaged Software,54.98,-0.74,52.7013,-4.14,203159,0.11,7218757928,92468608,
