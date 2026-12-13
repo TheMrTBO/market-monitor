@@ -18,6 +18,10 @@
 # « IA » = marketing produit ; un seul groupe par action ; corrélation 2026 : 0,34 contre 0,19 avec Travel Services) ;
 # TNL → Resorts & Casinos (multipropriété comme HGV et VAC, confirmé chaque année 2021-2026) ; PRSU → Leisure (attractions,
 # lodges de parcs nationaux). CAAP (aéroports, Argentine) reste en Travel Services faute de groupe d'accueil.
+# 13/12/2026 (demande de l'utilisateur) : groupe « Sécurité post-quantique » créé (puces, chiffrement et aléa quantique contre
+# le déchiffrement quantique) : LAES (sortie de Semis mobile / RF), ARQQ, BTQ, QNC. Choix par activité ; en Bourse, LAES suit
+# surtout le panier quantique (corrélation hors S&P 0,55-0,64 avec IONQ/RGTI/QBTS, 0,07 avec PANW, 09/2025-10/2026).
+# Le thème « Quantique » de themes.toml reste inchangé.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -32,6 +36,10 @@ refresh_days = 365         # description relue au-delà
 
 # Règles du groupe provisoire (ordre = priorité) : group = groupe de [groups], words = expressions cherchées dans la description
 # (sans casse, regex Python).
+
+[[auto.rule]]
+group = "Sécurité post-quantique"   # avant « Quantique » : la première règle qui correspond l'emporte
+words = 'post-quantum|quantum-safe|quantum-resistant|quantum random'
 
 [[auto.rule]]
 group = "Quantique"
@@ -308,10 +316,11 @@ words = 'dry bulk|drybulk'
 "Santé animale" = ["ELAN", "IDXX", "NEOG", "PAHC", "ZTS"]
 "Santé numérique" = ["BTSG", "CARL", "CERT", "CTEV", "DOCS", "EVH", "GDRX", "HIMS", "HNGE", "HQY", "HSTM", "HTFL", "NRC", "OMCL", "OMDA", "PHR", "PRVA", "SDGR", "SOPH", "TDOC", "VEEV", "WAY"]
 "Scientific & Technical Instruments" = ["ESE", "FTV", "ITRI", "ITRN", "KEYS", "MLAB", "NOVT", "ST", "TDY", "TRMB", "VNT", "VPG"]
+"Sécurité post-quantique" = ["ARQQ", "BTQ", "LAES", "QNC"]
 "Security & Protection Services" = ["ADT", "ALLE", "ARLO", "AXON", "BCO", "BRC", "CXW", "EVLV", "GEO", "MG", "MSA", "NSSC"]
 "Semis analogiques / puissance" = ["ADI", "ALGM", "AOSL", "DIOD", "INDI", "MCHP", "MPWR", "NVEC", "NVTS", "NXPI", "ON", "POWI", "TXN", "WOLF"]
 "Semis IA / calcul" = ["AMD", "AVGO", "CBRS", "INTC", "MRVL", "NVDA", "RMBS"]
-"Semis mobile / RF / connectivité" = ["AMBQ", "CRUS", "LAES", "LSCC", "MXL", "PI", "QCOM", "SITM", "SLAB", "SWKS", "SYNA"]
+"Semis mobile / RF / connectivité" = ["AMBQ", "CRUS", "LSCC", "MXL", "PI", "QCOM", "SITM", "SLAB", "SWKS", "SYNA"]
 "Serveurs / matériel IA" = ["CLS", "DELL", "HPE", "PENG", "SMCI", "SUPX"]
 "Services défense / gouvernement" = ["AMTM", "BAH", "CACI", "KBR", "LDOS", "PSN", "SAIC", "VVX"]
 "Shell Companies" = ["AAC", "ACAA", "AEAQ", "AEXA", "APXT", "BCCQ", "BEAG", "BRTM", "CCII", "CEPF", "CLBR", "CRAN", "CRAQ", "DMII", "DSAC", "EVAC", "EVOX", "FCRS", "HACQ", "IACO", "IPFX", "IPXG", "KBON", "KFII", "KOYN", "MESH", "MLAA", "NWAX", "RNGT", "RTAC", "SORN", "TACO", "TLNC", "TVA", "VLOS", "WENN", "XIII"]
