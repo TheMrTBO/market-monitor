@@ -88,3 +88,18 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-14,2026-12-14T22:52:51+00:00,false,NYSE:RES,RES,"RPC, Inc.",Industrial Services,Oilfield Services/Equipment,4.94,-2.37,5.1857,4.97,213854,0.09,1094573282,109157987,
 2026-12-14,2026-12-14T22:52:51+00:00,false,NYSE:RYN,RYN,Rayonier Inc.,Finance,Real Estate Investment Trusts,19.5,-1.66,20.5393,5.33,702814,0.21,5785685899,288084064,
 2026-12-14,2026-12-14T22:52:51+00:00,false,NYSE:SMHI,SMHI,SEACOR Marine Holdings Inc.,Transportation,Marine Shipping,8.11,-1.1,9.18,13.19,203232,1.17,220195584,20306932,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:COCO,COCO,"Vita Coco Company, Inc.",Consumer Non-Durables,Food: Specialty/Candy,57.66,3.46,60.0,4.06,205137,0.16,3290302133,48104035,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:CVLT,CVLT,"Commvault Systems, Inc.",Technology Services,Packaged Software,163.81,-3.24,171.09,4.44,147726,0.24,6701891372,40390105,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:KMTS,KMTS,Kestra Medical Technologies Ltd.,Health Technology,Medical Specialties,28.61,5.18,24.5,-14.37,205402,0.5,1704063052,24302820,amc
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:KOD,KOD,"Kodiak Sciences, Inc.",Health Technology,Biotechnology,119.04,0.33,127.0,6.69,102500,0.07,7784686678,59807480,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:NTNX,NTNX,"Nutanix, Inc. Class A",Technology Services,Data Processing Services,44.52,-0.58,46.31,4.02,346642,0.12,12135736526,262182112,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:OCUL,OCUL,Ocular Therapeutix Inc,Health Technology,Pharmaceuticals: Major,5.23,-2.43,5.44,4.02,448814,0.14,1150719486,201136885,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:PLAY,PLAY,"Dave & Buster's Entertainment, Inc.",Consumer Services,Movies/Entertainment,5.1,-6.59,5.847,14.65,1067565,0.52,177636282,33060892,amc
+2026-12-14,2026-12-14T23:07:43+00:00,false,NASDAQ:RLAY,RLAY,"Relay Therapeutics, Inc.",Health Technology,Biotechnology,19.58,1.45,21.0,7.25,925125,0.32,4326386387,173080941,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:DFH,DFH,"Dream Finders Homes, Inc. Class A",Consumer Durables,Homebuilding,7.8,-11.76,8.19,5.0,137910,0.12,706173904,26541431,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:GENI,GENI,Genius Sports Limited,Technology Services,Packaged Software,5.47,-2.84,5.15,-5.85,864693,0.13,1520207501,244256713,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:GPC,GPC,Genuine Parts Company,Distribution Services,Wholesale Distributors,118.18,-3.06,111.26,-5.86,322039,0.31,16292848963,136168019,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:KGS,KGS,"Kodiak Gas Services, Inc.",Industrial Services,Oilfield Services/Equipment,41.93,-2.58,43.9921,4.92,221340,0.12,4250757644,100398771,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:RES,RES,"RPC, Inc.",Industrial Services,Oilfield Services/Equipment,4.94,-2.37,5.1857,4.97,213854,0.09,1094573282,109157987,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:RYN,RYN,Rayonier Inc.,Finance,Real Estate Investment Trusts,19.5,-1.66,20.5393,5.33,702814,0.21,5785685899,288084064,
+2026-12-14,2026-12-14T23:07:43+00:00,false,NYSE:SMHI,SMHI,SEACOR Marine Holdings Inc.,Transportation,Marine Shipping,8.11,-1.1,9.2175,13.66,203975,1.17,220195584,20306932,
