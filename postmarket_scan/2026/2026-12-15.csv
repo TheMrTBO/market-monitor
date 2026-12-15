@@ -20,3 +20,10 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-15,2026-12-15T22:07:38+00:00,false,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
 2026-12-15,2026-12-15T22:07:38+00:00,false,NYSE:UTI,UTI,"Universal Technical Institute, Inc.",Commercial Services,Miscellaneous Commercial Services,23.72,-4.59,25.0,5.4,269235,0.16,1306943583,53482531,
 2026-12-15,2026-12-15T22:07:38+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,61.0,12.34,170072,0.55,2674802432,30957948,amc
+2026-12-15,2026-12-15T22:20:02+00:00,false,NASDAQ:AUPH,AUPH,Aurinia Pharmaceuticals Inc.,Health Technology,Biotechnology,14.9,2.55,14.3,-4.03,182671,0.19,1996579956,118973558,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NASDAQ:LPTH,LPTH,"LightPath Technologies, Inc. Class A",Electronic Technology,Electronic Components,5.76,-1.87,6.05,5.03,222012,0.08,403706988,67192033,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NASDAQ:NHP,NHP,"National Healthcare Properties, Inc.",Finance,Real Estate Investment Trusts,16.345,1.4,15.66,-4.19,219921,0.2,1192568221,,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NYSE:BETA,BETA,"BETA Technologies, Inc. Class A",Electronic Technology,Aerospace & Defense,15.2,-5.12,16.3044,7.27,262470,0.1,3571439114,119526890,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NYSE:UTI,UTI,"Universal Technical Institute, Inc.",Commercial Services,Miscellaneous Commercial Services,23.72,-4.59,25.0,5.4,269235,0.16,1306943583,53482531,
+2026-12-15,2026-12-15T22:20:02+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.38,11.2,173540,0.56,2674802432,30957948,amc
