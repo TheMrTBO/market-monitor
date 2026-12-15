@@ -386,3 +386,20 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-14,2026-12-15T07:19:28+00:00,true,NYSE:RES,RES,"RPC, Inc.",Industrial Services,Oilfield Services/Equipment,4.94,-2.37,5.1857,4.97,213854,0.09,1094573282,109157987,
 2026-12-14,2026-12-15T07:19:28+00:00,true,NYSE:ROK,ROK,"Rockwell Automation, Inc.",Producer Manufacturing,Electrical Products,382.8,-0.87,400.0,4.49,147567,0.17,42015620111,109530920,
 2026-12-14,2026-12-15T07:19:28+00:00,true,NYSE:SMHI,SMHI,SEACOR Marine Holdings Inc.,Transportation,Marine Shipping,8.11,-1.1,9.02,11.22,412675,2.34,220195584,20306932,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:AGIO,AGIO,"Agios Pharmaceuticals, Inc.",Health Technology,Pharmaceuticals: Major,31.16,-8.03,29.059,-6.74,135577,0.13,1863668892,58360092,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:BBNX,BBNX,"Beta Bionics, Inc.",Health Technology,Medical Specialties,21.76,5.02,20.0,-8.09,279072,0.23,1183027348,46794059,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:COCO,COCO,"Vita Coco Company, Inc.",Consumer Non-Durables,Food: Specialty/Candy,57.66,3.46,60.0,4.06,205137,0.16,3290302133,48104035,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:CVLT,CVLT,"Commvault Systems, Inc.",Technology Services,Packaged Software,163.81,-3.24,171.09,4.44,147726,0.24,6701891372,40390105,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:ELVA,ELVA,Electrovaya Inc.,Producer Manufacturing,Electrical Products,3.11,-5.18,2.87,-7.72,128917,0.27,155496563,34461641,amc
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:KMTS,KMTS,Kestra Medical Technologies Ltd.,Health Technology,Medical Specialties,28.61,5.18,24.48,-14.44,210785,0.51,1704063052,24302820,amc
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:NTNX,NTNX,"Nutanix, Inc. Class A",Technology Services,Data Processing Services,44.52,-0.58,46.31,4.02,346642,0.12,12135736526,262182112,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:PLAY,PLAY,"Dave & Buster's Entertainment, Inc.",Consumer Services,Movies/Entertainment,5.1,-6.59,5.7799,13.33,1159404,0.57,177636282,33060892,amc
+2026-12-14,2026-12-15T08:19:44+00:00,true,NASDAQ:RLAY,RLAY,"Relay Therapeutics, Inc.",Health Technology,Biotechnology,19.58,1.45,21.01,7.3,934083,0.32,4326386387,173080941,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:DFH,DFH,"Dream Finders Homes, Inc. Class A",Consumer Durables,Homebuilding,7.8,-11.76,8.24,5.64,138010,0.12,706173904,26541431,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:GENI,GENI,Genius Sports Limited,Technology Services,Packaged Software,5.47,-2.84,5.15,-5.85,864693,0.13,1520207501,244256713,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:GPC,GPC,Genuine Parts Company,Distribution Services,Wholesale Distributors,118.18,-3.06,111.805,-5.39,323966,0.31,16292848963,136168019,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:KGS,KGS,"Kodiak Gas Services, Inc.",Industrial Services,Oilfield Services/Equipment,41.93,-2.58,43.9921,4.92,221340,0.12,4250757644,100398771,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:NET,NET,Cloudflare Inc Class A,Technology Services,Information Technology Services,311.54,0.68,325.11,4.36,1248508,0.31,110882310265,319569927,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:RES,RES,"RPC, Inc.",Industrial Services,Oilfield Services/Equipment,4.94,-2.37,5.1857,4.97,213854,0.09,1094573282,109157987,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:ROK,ROK,"Rockwell Automation, Inc.",Producer Manufacturing,Electrical Products,382.8,-0.87,400.0,4.49,147567,0.17,42015620111,109530920,
+2026-12-14,2026-12-15T08:19:44+00:00,true,NYSE:SMHI,SMHI,SEACOR Marine Holdings Inc.,Transportation,Marine Shipping,8.11,-1.1,9.02,11.22,412675,2.34,220195584,20306932,
