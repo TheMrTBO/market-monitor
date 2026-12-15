@@ -1,3 +1,8 @@
 session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
 2026-12-15,2026-12-15T21:22:37+00:00,false,NASDAQ:PPCB,PPCB,Propanc Biopharma Inc,Health Technology,Biotechnology,3.66,95.8,3.46,-5.46,264762,0.26,1931195,,
 2026-12-15,2026-12-15T21:22:37+00:00,false,NYSE:BKD,BKD,Brookdale Senior Living Inc.,Health Services,Hospital/Nursing Management,9.73,-4.33,10.29,5.76,778780,0.13,2328545086,223091332,
+2026-12-15,2026-12-15T21:37:45+00:00,false,NASDAQ:NHP,NHP,"National Healthcare Properties, Inc.",Finance,Real Estate Investment Trusts,16.345,1.4,15.6,-4.56,185895,0.17,1192568221,,
+2026-12-15,2026-12-15T21:37:45+00:00,false,NASDAQ:NNBR,NNBR,"NN, Inc.",Producer Manufacturing,Metal Fabrication,3.21,-6.96,3.3735,5.09,177726,0.07,300919014,80930305,
+2026-12-15,2026-12-15T21:37:45+00:00,false,NASDAQ:PPCB,PPCB,Propanc Biopharma Inc,Health Technology,Biotechnology,3.66,95.8,3.5,-4.37,372672,0.36,1931195,,
+2026-12-15,2026-12-15T21:37:45+00:00,false,NYSE:BKD,BKD,Brookdale Senior Living Inc.,Health Services,Hospital/Nursing Management,9.73,-4.33,10.29,5.76,778780,0.13,2328545086,223091332,
+2026-12-15,2026-12-15T21:37:45+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,61.21,12.73,138318,0.45,2674802432,30957948,amc
