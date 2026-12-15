@@ -6,3 +6,10 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-15,2026-12-15T21:37:45+00:00,false,NASDAQ:PPCB,PPCB,Propanc Biopharma Inc,Health Technology,Biotechnology,3.66,95.8,3.5,-4.37,372672,0.36,1931195,,
 2026-12-15,2026-12-15T21:37:45+00:00,false,NYSE:BKD,BKD,Brookdale Senior Living Inc.,Health Services,Hospital/Nursing Management,9.73,-4.33,10.29,5.76,778780,0.13,2328545086,223091332,
 2026-12-15,2026-12-15T21:37:45+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,61.21,12.73,138318,0.45,2674802432,30957948,amc
+2026-12-15,2026-12-15T21:52:45+00:00,false,NASDAQ:ABCL,ABCL,"AbCellera Biologics, Inc.",Health Technology,Biotechnology,10.55,-2.5,11.0105,4.36,191551,0.04,3445818958,255605694,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NASDAQ:ADAM,ADAM,"Adamas Trust, Inc.",Finance,Real Estate Investment Trusts,4.67,-4.3,4.99,6.85,382956,0.3,421723149,84320300,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NASDAQ:NHP,NHP,"National Healthcare Properties, Inc.",Finance,Real Estate Investment Trusts,16.345,1.4,15.5,-5.17,212193,0.2,1192568221,,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NASDAQ:NNBR,NNBR,"NN, Inc.",Producer Manufacturing,Metal Fabrication,3.21,-6.96,3.35,4.36,193190,0.08,300919014,80930305,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NASDAQ:YAAS,YAAS,Youxin Technology Limited Class A,Technology Services,Packaged Software,3.9,64.56,4.2059,7.84,192658,0.21,39286773,,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
+2026-12-15,2026-12-15T21:52:45+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.8835,12.12,156390,0.5,2674802432,30957948,amc
