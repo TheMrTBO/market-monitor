@@ -79,3 +79,13 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-15,2026-12-15T23:25:59+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.77,0.31,9.3001,-4.81,574679,0.27,1636625679,161658173,
 2026-12-15,2026-12-15T23:25:59+00:00,false,NYSE:PSA,PSA,Public Storage,Finance,Real Estate Investment Trusts,317.92,-2.08,335.85,5.64,236457,0.27,59401273499,168790789,
 2026-12-15,2026-12-15T23:25:59+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.34,11.12,176521,0.57,2674802432,30957948,amc
+2026-12-15,2026-12-15T23:37:39+00:00,false,NASDAQ:AMRX,AMRX,"Amneal Pharmaceuticals, Inc. Class A",Health Technology,Pharmaceuticals: Major,20.5,-1.96,22.0,7.32,619176,0.22,7142460701,156699095,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NASDAQ:AUPH,AUPH,Aurinia Pharmaceuticals Inc.,Health Technology,Biotechnology,14.9,2.55,14.3,-4.03,182671,0.19,1996579956,118973558,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NASDAQ:GRAL,GRAL,GRAIL Inc,Health Technology,Medical Specialties,87.0,-11.19,90.65,4.2,120619,0.13,3911709054,42436195,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NASDAQ:LPTH,LPTH,"LightPath Technologies, Inc. Class A",Electronic Technology,Electronic Components,5.76,-1.87,5.9996,4.16,255546,0.09,403706988,67192033,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:BETA,BETA,"BETA Technologies, Inc. Class A",Electronic Technology,Aerospace & Defense,15.2,-5.12,16.3044,7.27,262470,0.1,3571439114,119526890,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:BORR,BORR,Borr Drilling Limited,Industrial Services,Contract Drilling,4.38,2.58,4.2,-4.11,384659,0.05,1353910952,255256426,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.77,0.31,9.3001,-4.81,574679,0.27,1636625679,161658173,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:PSA,PSA,Public Storage,Finance,Real Estate Investment Trusts,317.92,-2.08,335.85,5.64,236457,0.27,59401273499,168790789,
+2026-12-15,2026-12-15T23:37:39+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.33,11.1,178551,0.57,2674802432,30957948,amc
