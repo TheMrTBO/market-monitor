@@ -100,3 +100,15 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-15,2026-12-15T23:52:45+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.77,0.31,9.3001,-4.81,574679,0.27,1636625679,161658173,
 2026-12-15,2026-12-15T23:52:45+00:00,false,NYSE:PSA,PSA,Public Storage,Finance,Real Estate Investment Trusts,317.92,-2.08,335.85,5.64,236457,0.27,59401273499,168790789,
 2026-12-15,2026-12-15T23:52:45+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.3523,11.15,180051,0.58,2674802432,30957948,amc
+2026-12-15,2026-12-16T00:07:44+00:00,false,NASDAQ:AMRX,AMRX,"Amneal Pharmaceuticals, Inc. Class A",Health Technology,Pharmaceuticals: Major,20.5,-1.96,22.0,7.32,619176,0.22,7142460701,156699095,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NASDAQ:AUPH,AUPH,Aurinia Pharmaceuticals Inc.,Health Technology,Biotechnology,14.9,2.55,14.3,-4.03,182671,0.19,1996579956,118973558,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NASDAQ:GRAL,GRAL,GRAIL Inc,Health Technology,Medical Specialties,87.0,-11.19,90.5141,4.04,127699,0.13,3911709054,42436195,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NASDAQ:NHP,NHP,"National Healthcare Properties, Inc.",Finance,Real Estate Investment Trusts,16.345,1.4,15.52,-5.05,236505,0.22,1192568221,,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:BETA,BETA,"BETA Technologies, Inc. Class A",Electronic Technology,Aerospace & Defense,15.2,-5.12,16.3044,7.27,262470,0.1,3571439114,119526890,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:BORR,BORR,Borr Drilling Limited,Industrial Services,Contract Drilling,4.38,2.58,4.2,-4.11,384659,0.05,1353910952,255256426,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:CABO,CABO,"Cable One, Inc.",Consumer Services,Cable/Satellite TV,3.08,-24.32,2.9,-5.84,140084,0.11,17495756,4715986,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.77,0.31,9.3001,-4.81,574679,0.27,1636625679,161658173,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:HEI,HEI,HEICO Corporation,Electronic Technology,Aerospace & Defense,357.5,-2.05,343.0,-4.06,194924,0.41,41585794790,42633422,amc
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:PSA,PSA,Public Storage,Finance,Real Estate Investment Trusts,317.92,-2.08,335.85,5.64,236457,0.27,59401273499,168790789,
+2026-12-15,2026-12-16T00:07:44+00:00,false,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.45,11.33,181324,0.58,2674802432,30957948,amc
