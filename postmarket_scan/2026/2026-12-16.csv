@@ -62,3 +62,15 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-16,2026-12-16T22:37:41+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.25,-8.12,2506777,0.59,16567317690,204058565,amc
 2026-12-16,2026-12-16T22:37:41+00:00,false,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,37.81,4.13,136705,0.1,3633064871,87140428,
 2026-12-16,2026-12-16T22:37:41+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,6.51,-2.4,6.17,-5.22,575842,5.12,678578851,,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:FBYD,FBYD,"Falcon's Beyond Global, Inc. Class A",Industrial Services,Engineering & Construction,5.88,43.07,5.48,-6.8,254775,1.5,569679389,37148577,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:INIO,INIO,INNIO N.V.,Producer Manufacturing,Electrical Products,13.89,4.51,14.57,4.9,390941,0.07,10417499969,405060000,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:MCHB,MCHB,Mechanics Bancorp. Class A,Finance,Regional Banks,12.69,0.48,11.962,-5.74,518788,0.96,2937795564,28139090,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,13.61,-17.76,1215432,1.98,1138636599,67677744,amc
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:SSNC,SSNC,"SS&C Technologies Holdings, Inc.",Technology Services,Packaged Software,74.72,1.22,79.0,5.73,640665,0.35,17545446458,201148316,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NASDAQ:STLD,STLD,"Steel Dynamics, Inc.",Non-Energy Minerals,Steel,209.19,1.75,199.94,-4.42,401655,0.39,29750476260,132557763,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NYSE:FUN,FUN,Six Flags Entertainment Corporation,Consumer Services,Movies/Entertainment,8.52,-0.93,9.03,5.99,923078,0.25,871679722,99263822,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.2088,-8.18,2590835,0.61,16567317690,204058565,amc
+2026-12-16,2026-12-16T22:52:43+00:00,false,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,38.1908,5.18,138505,0.1,3633064871,87140428,
+2026-12-16,2026-12-16T22:52:43+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
