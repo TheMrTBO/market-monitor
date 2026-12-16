@@ -214,3 +214,16 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-15,2026-12-16T01:39:10+00:00,true,NYSE:TDC,TDC,Teradata Corporation,Technology Services,Packaged Software,30.67,-1.48,29.0017,-5.44,279907,0.15,2803237971,88802960,
 2026-12-15,2026-12-16T01:39:10+00:00,true,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.601,11.6,185929,0.6,2674802432,30957948,amc
 2026-12-15,2026-12-16T01:39:10+00:00,true,NYSE:XXI,XXI,"Twenty One Capital, Inc. Class A",Finance,Regional Banks,4.38,12.02,4.15,-5.25,146400,0.08,2853581227,346416098,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NASDAQ:AMRX,AMRX,"Amneal Pharmaceuticals, Inc. Class A",Health Technology,Pharmaceuticals: Major,20.5,-1.96,22.0,7.32,619176,0.22,7142460701,156699095,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NASDAQ:ASST,ASST,"Strive, Inc. Class A",Finance,Financial Conglomerates,8.24,-1.2,7.88,-4.37,720708,0.08,1062050546,118235570,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NASDAQ:AUPH,AUPH,Aurinia Pharmaceuticals Inc.,Health Technology,Biotechnology,14.9,2.55,14.3,-4.03,182671,0.19,1996579956,118973558,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NASDAQ:NHP,NHP,"National Healthcare Properties, Inc.",Finance,Real Estate Investment Trusts,16.345,1.4,15.69,-4.01,237005,0.22,1192568221,,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NASDAQ:PPCB,PPCB,Propanc Biopharma Inc,Health Technology,Biotechnology,3.66,95.8,3.31,-9.56,1011937,0.97,1931195,,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:BKD,BKD,Brookdale Senior Living Inc.,Health Services,Hospital/Nursing Management,9.73,-4.33,9.0437,-7.05,780280,0.13,2328545086,223091332,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:CABO,CABO,"Cable One, Inc.",Consumer Services,Cable/Satellite TV,3.08,-24.32,2.62,-14.94,206110,0.16,17495756,4715986,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:CARS,CARS,Cars.com Inc.,Technology Services,Internet Software/Services,12.5,-4.73,11.3,-9.6,129873,0.18,650949329,45391749,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:DEI,DEI,"Douglas Emmett, Inc",Finance,Real Estate Investment Trusts,9.77,0.31,9.3001,-4.81,574679,0.27,1636625679,161658173,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:PSA,PSA,Public Storage,Finance,Real Estate Investment Trusts,317.92,-2.08,335.85,5.64,236457,0.27,59401273499,168790789,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:TDC,TDC,Teradata Corporation,Technology Services,Packaged Software,30.67,-1.48,29.0017,-5.44,279907,0.15,2803237971,88802960,
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:WOR,WOR,"Worthington Enterprises, Inc.",Producer Manufacturing,Industrial Machinery,54.3,-1.67,60.601,11.6,185929,0.6,2674802432,30957948,amc
+2026-12-15,2026-12-16T01:52:42+00:00,true,NYSE:XXI,XXI,"Twenty One Capital, Inc. Class A",Finance,Regional Banks,4.38,12.02,4.15,-5.25,146400,0.08,2853581227,346416098,
