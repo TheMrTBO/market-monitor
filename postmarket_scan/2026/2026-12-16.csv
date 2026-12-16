@@ -20,3 +20,13 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-16,2026-12-16T21:52:38+00:00,false,NYSE:HOS,HOS,"Hornbeck Offshore Services, Inc.",Industrial Services,Oilfield Services/Equipment,5.29,-1.67,5.66,6.99,1249173,0.38,1174226820,168610725,
 2026-12-16,2026-12-16T21:52:38+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.53,-7.72,1913919,0.45,16567317690,204058565,amc
 2026-12-16,2026-12-16T21:52:38+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,6.51,-2.4,6.17,-5.22,575842,5.12,678578851,,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:FBYD,FBYD,"Falcon's Beyond Global, Inc. Class A",Industrial Services,Engineering & Construction,5.88,43.07,5.61,-4.59,253636,1.49,569679389,37148577,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:INIO,INIO,INNIO N.V.,Producer Manufacturing,Electrical Products,13.89,4.51,14.57,4.9,390941,0.07,10417499969,405060000,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:MBX,MBX,"MBX Biosciences, Inc.",Health Technology,Biotechnology,83.49,0.78,87.6092,4.93,122020,0.18,4145801402,31444829,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,14.05,-15.11,1102851,1.8,1138636599,67677744,amc
+2026-12-16,2026-12-16T22:08:08+00:00,false,NASDAQ:RZLT,RZLT,"Rezolute, Inc.",Health Technology,Pharmaceuticals: Major,4.04,0.25,4.2603,5.45,1842826,1.07,479830379,102186857,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NYSE:HOS,HOS,"Hornbeck Offshore Services, Inc.",Industrial Services,Oilfield Services/Equipment,5.29,-1.67,5.66,6.99,1249173,0.38,1174226820,168610725,
+2026-12-16,2026-12-16T22:08:08+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,63.1,-9.77,2310802,0.55,16567317690,204058565,amc
+2026-12-16,2026-12-16T22:08:08+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
