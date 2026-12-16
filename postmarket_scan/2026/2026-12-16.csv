@@ -39,3 +39,14 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-16,2026-12-16T22:20:14+00:00,false,NYSE:HOS,HOS,"Hornbeck Offshore Services, Inc.",Industrial Services,Oilfield Services/Equipment,5.29,-1.67,5.66,6.99,1249173,0.38,1174226820,168610725,
 2026-12-16,2026-12-16T22:20:14+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,63.71,-8.89,2407603,0.57,16567317690,204058565,amc
 2026-12-16,2026-12-16T22:20:14+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:AGLT,AGLT,"Agility Robotics, Inc.",Producer Manufacturing,Industrial Machinery,10.28,-4.1,10.7,4.09,117264,0.04,2488683969,,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,6.51,-2.4,6.17,-5.22,575842,5.12,678578851,,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:FBYD,FBYD,"Falcon's Beyond Global, Inc. Class A",Industrial Services,Engineering & Construction,5.88,43.07,5.59,-4.93,253791,1.49,569679389,37148577,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:INIO,INIO,INNIO N.V.,Producer Manufacturing,Electrical Products,13.89,4.51,14.57,4.9,390941,0.07,10417499969,405060000,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:MBX,MBX,"MBX Biosciences, Inc.",Health Technology,Biotechnology,83.49,0.78,87.6092,4.93,122020,0.18,4145801402,31444829,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,13.64,-17.58,1129878,1.84,1138636599,67677744,amc
+2026-12-16,2026-12-16T22:22:39+00:00,false,NASDAQ:STLD,STLD,"Steel Dynamics, Inc.",Non-Energy Minerals,Steel,209.19,1.75,199.94,-4.42,401655,0.39,29750476260,132557763,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NYSE:HOS,HOS,"Hornbeck Offshore Services, Inc.",Industrial Services,Oilfield Services/Equipment,5.29,-1.67,5.66,6.99,1249173,0.38,1174226820,168610725,
+2026-12-16,2026-12-16T22:22:39+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,63.75,-8.84,2418191,0.57,16567317690,204058565,amc
+2026-12-16,2026-12-16T22:22:39+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
