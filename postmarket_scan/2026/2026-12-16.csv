@@ -1,0 +1,6 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-16,2026-12-16T21:22:41+00:00,false,NASDAQ:FBYD,FBYD,"Falcon's Beyond Global, Inc. Class A",Industrial Services,Engineering & Construction,5.88,43.07,5.57,-5.27,250506,1.47,569679389,37148577,
+2026-12-16,2026-12-16T21:22:41+00:00,false,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-16T21:22:41+00:00,false,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,14.4171,-12.89,775051,1.27,1138636599,67677744,amc
+2026-12-16,2026-12-16T21:22:41+00:00,false,NASDAQ:RZLT,RZLT,"Rezolute, Inc.",Health Technology,Pharmaceuticals: Major,4.04,0.25,4.9998,23.76,683521,0.4,479830379,102186857,
+2026-12-16,2026-12-16T21:22:41+00:00,false,NYSE:MUX,MUX,McEwen Inc.,Non-Energy Minerals,Precious Metals,9.43,-3.58,10.0371,6.44,216133,0.17,580898329,51471045,
