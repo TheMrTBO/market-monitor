@@ -104,3 +104,18 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-16,2026-12-16T23:22:47+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.3,-8.05,2678810,0.63,16567317690,204058565,amc
 2026-12-16,2026-12-16T23:22:47+00:00,false,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,38.1908,5.18,138505,0.1,3633064871,87140428,
 2026-12-16,2026-12-16T23:22:47+00:00,false,NYSE:ZETA,ZETA,Zeta Global Holdings Corp. Class A,Technology Services,Packaged Software,34.32,2.39,35.7594,4.19,648417,0.11,9024290520,235245960,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:AQST,AQST,"Aquestive Therapeutics, Inc.",Health Technology,Pharmaceuticals: Major,4.07,-10.35,4.25,4.42,149090,0.06,511548958,110027903,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,6.51,-2.4,6.17,-5.22,575842,5.12,678578851,,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:FBYD,FBYD,"Falcon's Beyond Global, Inc. Class A",Industrial Services,Engineering & Construction,5.88,43.07,5.48,-6.8,255516,1.5,569679389,37148577,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:HCAI,HCAI,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A",Producer Manufacturing,Industrial Machinery,3.64,47.37,3.43,-5.77,330841,0.51,1986219,,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:MCHB,MCHB,Mechanics Bancorp. Class A,Finance,Regional Banks,12.69,0.48,11.962,-5.74,518788,0.96,2937795564,28139090,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,13.6,-17.82,1281213,2.08,1138636599,67677744,amc
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:PTEN,PTEN,"Patterson-UTI Energy, Inc.",Energy Minerals,Oil & Gas Production,9.58,6.68,9.1509,-4.48,1681033,0.22,3634832141,370387310,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:SSNC,SSNC,"SS&C Technologies Holdings, Inc.",Technology Services,Packaged Software,74.72,1.22,79.0,5.73,640665,0.35,17545446458,201148316,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NASDAQ:STLD,STLD,"Steel Dynamics, Inc.",Non-Energy Minerals,Steel,209.19,1.75,199.94,-4.42,401655,0.39,29750476260,132557763,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NYSE:FUN,FUN,Six Flags Entertainment Corporation,Consumer Services,Movies/Entertainment,8.52,-0.93,9.03,5.99,923078,0.25,871679722,99263822,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.65,-7.55,2719921,0.64,16567317690,204058565,amc
+2026-12-16,2026-12-16T23:37:37+00:00,false,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,38.1908,5.18,138505,0.1,3633064871,87140428,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NYSE:OSK,OSK,Oshkosh Corp,Consumer Durables,Motor Vehicles,130.16,0.96,121.5079,-6.65,171910,0.28,7936117408,60482821,
+2026-12-16,2026-12-16T23:37:37+00:00,false,NYSE:SKIL,SKIL,Skillsoft Corp Class A,Technology Services,Packaged Software,3.65,105.06,3.8805,6.32,1762715,3.55,16341565,4745413,
