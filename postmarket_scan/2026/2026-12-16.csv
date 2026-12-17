@@ -264,3 +264,15 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-16,2026-12-17T02:26:47+00:00,true,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.8031,-7.33,2829466,0.67,16567317690,204058565,amc
 2026-12-16,2026-12-17T02:26:47+00:00,true,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,37.91,4.41,142314,0.1,3633064871,87140428,
 2026-12-16,2026-12-17T02:26:47+00:00,true,NYSE:OSK,OSK,Oshkosh Corp,Consumer Durables,Motor Vehicles,130.16,0.96,121.5079,-6.65,171910,0.28,7936117408,60482821,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:AVZO,AVZO,"Avenzo Therapeutics, Inc.",Health Technology,Biotechnology,6.51,-2.4,6.17,-5.22,575842,5.12,678578851,,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:HCAI,HCAI,"Huachen AI Parking Management Technology Holding Co., Ltd. Class A",Producer Manufacturing,Industrial Machinery,3.64,47.37,3.24,-10.99,382641,0.59,1986219,,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:IAM,IAM,"Iambic Therapeutics, Inc.",Health Technology,Biotechnology,18.83,1.67,19.59,4.04,106675,,921424980,34851639,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:MCHB,MCHB,Mechanics Bancorp. Class A,Finance,Regional Banks,12.69,0.48,11.962,-5.74,518788,0.96,2937795564,28139090,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:MLKN,MLKN,"MillerKnoll, Inc.",Producer Manufacturing,Office Equipment/Supplies,16.55,-0.54,13.6,-17.82,1309653,2.13,1138636599,67677744,amc
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:QUIT,QUIT,"Achieve Life Sciences, Inc.",Health Technology,Pharmaceuticals: Major,4.98,-1.78,5.25,5.42,220271,0.16,547971600,74651907,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:SHOE,SHOE,"Shoe Station Group, Inc.",Retail Trade,Apparel/Footwear Retail,11.29,9.82,11.8,4.52,136605,0.13,298542246,17545023,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NASDAQ:STLD,STLD,"Steel Dynamics, Inc.",Non-Energy Minerals,Steel,209.19,1.75,199.94,-4.42,401655,0.39,29750476260,132557763,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NYSE:ARES,ARES,Ares Management Corporation Class A,Finance,Investment Managers,122.41,-0.4,117.1,-4.34,382573,0.18,27436736716,208377960,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NYSE:LEN,LEN,Lennar Corporation Class A,Consumer Durables,Homebuilding,69.93,-2.14,64.8031,-7.33,2829466,0.67,16567317690,204058565,amc
+2026-12-16,2026-12-17T03:20:50+00:00,true,NYSE:MIAX,MIAX,"Miami International Holdings, Inc.",Finance,Investment Banks/Brokers,36.31,-0.9,37.91,4.41,142314,0.1,3633064871,87140428,
+2026-12-16,2026-12-17T03:20:50+00:00,true,NYSE:OSK,OSK,Oshkosh Corp,Consumer Durables,Motor Vehicles,130.16,0.96,121.5079,-6.65,171910,0.28,7936117408,60482821,
