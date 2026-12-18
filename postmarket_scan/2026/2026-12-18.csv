@@ -1,0 +1,6 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-18,2026-12-18T21:22:40+00:00,false,AMEX:ZDGE,ZDGE,"Zedge, Inc. Class B",Technology Services,Packaged Software,3.01,46.83,2.5999,-13.62,993540,5.49,46724269,10309940,
+2026-12-18,2026-12-18T21:22:40+00:00,false,NASDAQ:HQ,HQ,Horizon Quantum Holdings Ltd. Class A,Technology Services,Packaged Software,10.1,1.71,9.2,-8.91,902774,3.36,551018870,12028465,
+2026-12-18,2026-12-18T21:22:40+00:00,false,NASDAQ:JUNS,JUNS,"Jupiter Neurosciences, Inc.",Health Technology,Pharmaceuticals: Major,3.2,219.68,3.06,-4.38,172163,0.07,1319840,908923,
+2026-12-18,2026-12-18T21:22:40+00:00,false,NASDAQ:TSSI,TSSI,"TSS, Inc.",Technology Services,Information Technology Services,5.73,16.7,5.49,-4.19,191964,0.21,161701859,25691472,
+2026-12-18,2026-12-18T21:22:40+00:00,false,NASDAQ:YDES,YDES,YD Bio Limited,Health Technology,Medical Specialties,8.3,6.41,7.85,-5.42,208813,0.88,587995603,14084965,
