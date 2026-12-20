@@ -4,26 +4,29 @@
 # Principe : le dashboard propose, l'utilisateur valide. Liste de départ = les paniers des tests 2024-2026, choisis après coup :
 # À VALIDER par l'utilisateur (ajouter, retirer, renommer). Seules les actions retenues de la vue TradingView (filtres de
 # config/industries.toml [universe]) comptent ; un thème de moins de [index] min_members actions retenues est affiché sans rang.
+# 20/12/2026 (règle de l'utilisateur) : les introductions en Bourse 2026 dont le métier correspond au thème et qui passent
+# les filtres de config/industries.toml sont ajoutées ; celles hors filtres (IQMX ADR, BTQ, GFUZ, SWMR : cap. < 300 M$) non.
+# Retraits, reclassements et nouveaux thèmes restent à l'arbitrage de l'utilisateur.
 # name = libellé affiché · tickers = symboles (majuscules) · etf = ETF de confirmation (config/sectors.toml), facultatif
 
 [[theme]]
 name = "Espace"
-tickers = ["ASTS", "RKLB", "LUNR", "RDW", "PL", "BKSY", "SIDU", "FLY", "VOYG", "KRMN"]   # SIDU, FLY, VOYG, KRMN : validés le 02/11/2026
+tickers = ["ASTS", "RKLB", "LUNR", "RDW", "PL", "BKSY", "SIDU", "FLY", "VOYG", "KRMN", "MDA", "HAWK", "YSS"]   # SIDU, FLY, VOYG, KRMN : validés le 02/11/2026 ; MDA, HAWK, YSS : ajoutés le 20/12/2026
 etf = "UFO"
 
 [[theme]]
 name = "Drones / défense"
-tickers = ["KTOS", "AVAV", "RCAT", "UMAC", "ONDS"]
+tickers = ["KTOS", "AVAV", "RCAT", "UMAC", "ONDS", "AVEX", "XTND", "PUSA"]   # AVEX, XTND, PUSA : ajoutés le 20/12/2026
 etf = "XAR"
 
 [[theme]]
 name = "Quantique"
-tickers = ["QUBT", "IONQ", "RGTI", "QBTS", "ARQQ", "LAES"]   # ARQQ, LAES (post-quantique) : validés le 02/11/2026
+tickers = ["QUBT", "IONQ", "RGTI", "QBTS", "ARQQ", "LAES", "QNT", "INFQ", "XNDU", "PSQL", "HQ"]   # ARQQ, LAES (post-quantique) : validés le 02/11/2026 ; QNT, INFQ, XNDU, PSQL, HQ : ajoutés le 20/12/2026
 etf = "QTUM"
 
 [[theme]]
 name = "Nucléaire SMR"
-tickers = ["OKLO", "SMR", "NNE", "LEU", "BWXT"]
+tickers = ["OKLO", "SMR", "NNE", "LEU", "BWXT", "XE", "STDN"]   # XE, STDN : ajoutés le 20/12/2026
 etf = "URA"
 
 [[theme]]
@@ -33,7 +36,7 @@ etf = "URA"
 
 [[theme]]
 name = "Neocloud / mineurs IA"
-tickers = ["IREN", "CIFR", "WULF", "CRWV", "APLD", "CORZ", "NBIS"]
+tickers = ["IREN", "CIFR", "WULF", "CRWV", "APLD", "CORZ", "NBIS", "CHRN", "SHAZ", "KEEL", "BRUN"]   # CHRN, SHAZ, KEEL, BRUN : ajoutés le 20/12/2026
 etf = "BKCH"
 
 [[theme]]
@@ -43,7 +46,7 @@ etf = "BKCH"
 
 [[theme]]
 name = "Data center énergie"
-tickers = ["VRT", "ETN", "POWL", "GEV", "CEG", "VST", "TLN", "BE"]
+tickers = ["VRT", "ETN", "POWL", "GEV", "CEG", "VST", "TLN", "BE", "FPS", "INIO", "EROC"]   # FPS, INIO, EROC : ajoutés le 20/12/2026
 
 [[theme]]
 name = "Optique / réseau IA"
@@ -71,7 +74,7 @@ etf = "BKCH"
 
 [[theme]]
 name = "Crypto courtiers / fintech"
-tickers = ["COIN", "HOOD", "CRCL", "GLXY", "SOFI"]
+tickers = ["COIN", "HOOD", "CRCL", "GLXY", "SOFI", "BTGO", "SECZ"]   # BTGO, SECZ : ajoutés le 20/12/2026
 etf = "FINX"
 
 [[theme]]
@@ -81,7 +84,7 @@ etf = "GDX"
 
 [[theme]]
 name = "Solaire"
-tickers = ["FSLR", "NXT", "ARRY", "SEDG", "ENPH", "RUN"]
+tickers = ["FSLR", "NXT", "ARRY", "SEDG", "ENPH", "RUN", "MWH"]   # MWH : ajouté le 20/12/2026
 etf = "TAN"
 
 [[theme]]
