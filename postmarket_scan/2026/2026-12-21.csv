@@ -1,3 +1,10 @@
 session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
 2026-12-21,2026-12-21T21:22:43+00:00,false,NASDAQ:PEPG,PEPG,PepGen Inc.,Health Technology,Biotechnology,4.38,-0.68,4.7,7.31,103688,0.04,303364412,61771645,
 2026-12-21,2026-12-21T21:22:43+00:00,false,NASDAQ:TRDA,TRDA,Entrada Therapeutics Inc,Health Technology,Biotechnology,4.26,-2.96,3.95,-7.28,101972,0.26,166780431,24121890,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:ALOY,ALOY,REalloys Inc.,Non-Energy Minerals,Other Metals/Minerals,3.43,-3.65,3.64,6.12,112413,0.06,238956679,50884836,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:CGEM,CGEM,"Cullinan Therapeutics, Inc.",Health Technology,Pharmaceuticals: Major,8.86,-0.23,9.35,5.53,140642,0.14,575199438,49180633,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:PEPG,PEPG,PepGen Inc.,Health Technology,Biotechnology,4.38,-0.68,5.24,19.63,305434,0.11,303364412,61771645,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:RFIL,RFIL,"RF Industries, Ltd.",Electronic Technology,Electronic Components,8.95,1.82,8.2352,-7.99,145348,0.67,97087461,9106380,amc
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:STTK,STTK,"Shattuck Labs, Inc.",Health Technology,Biotechnology,4.11,-3.29,3.88,-5.6,106051,0.09,418572889,87070672,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NASDAQ:TRDA,TRDA,Entrada Therapeutics Inc,Health Technology,Biotechnology,4.26,-2.96,3.96,-7.04,145691,0.37,166780431,24121890,
+2026-12-21,2026-12-21T21:37:38+00:00,false,NYSE:BTGO,BTGO,"BitGo Holdings, Inc. Class A",Technology Services,Data Processing Services,3.48,-2.25,3.64,4.6,139824,0.08,419057727,66942680,
