@@ -54,8 +54,13 @@ tickers = ["LITE", "CIEN", "COHR", "AAOI", "FN", "CRDO", "ALAB"]
 etf = "SMH"
 
 [[theme]]
+name = "Semis IA / calcul"    # validé le 21/12/2026 : puces de calcul IA, pour que CBRS ne reste pas sans thème (INTC, RMBS laissés de côté ; ARM, TSM = ADR)
+tickers = ["NVDA", "AMD", "AVGO", "MRVL", "CBRS"]
+etf = "SMH"
+
+[[theme]]
 name = "Mémoire / stockage"
-tickers = ["MU", "WDC", "STX", "SNDK"]
+tickers = ["MU", "WDC", "STX", "SNDK", "P"]   # P (Everpure, ex-Pure Storage) : validé le 21/12/2026
 etf = "DRAM"
 
 [[theme]]
