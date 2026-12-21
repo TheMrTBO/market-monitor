@@ -45,7 +45,7 @@ views = [["etf", "ETF"], ["tv", "TradingView"]]
 # ind : industries au TI65 > 1 · sec : secteurs au TI65 > 1 · rot : rotation (industries qui passent au-dessus / en dessous
 # de 1 en `rotation_window` séances ; pas les rangs : un classement est à somme nulle, ▲ et ▼ s'y équilibrent toujours) ·
 # stk : actions retenues au TI65 > 1 (série calculée par fetch_industries.py). Ordre d'affichage = ordre de la liste.
-tiles = ["ind", "rot", "tq", "rep"]   # 21/12/2026 : rep (répartition des leaders par groupe, demande de l'utilisateur) ; 06/12/2026 : tq (Thèmes qui durent, avec leurs noms) ajoutée ; bo9 et t9 retirés (doublons de « Ce matin » et des blocs, sans avance mesurée ; réactivables) ; audit du 31/10/2026 : 6 → 4 cases (avant : "sec", "ind", "rot", "rr", "stk", "th") ;
+tiles = ["ind", "rot", "tq"]   # 22/12/2026 : rep retirée (demande de l'utilisateur : pas pertinente ; réactivable, la répartition reste en tête de Leaders actifs) ; 21/12/2026 : rep (répartition des leaders par groupe, demande de l'utilisateur) ; 06/12/2026 : tq (Thèmes qui durent, avec leurs noms) ajoutée ; bo9 et t9 retirés (doublons de « Ce matin » et des blocs, sans avance mesurée ; réactivables) ; audit du 31/10/2026 : 6 → 4 cases (avant : "sec", "ind", "rot", "rr", "stk", "th") ;
 tiles_text = { bo9 = "9M à regarder", bo9_none = "pas de repères pour cette séance", bo9_ext = ["étendu", "étendus"], bo9_kw = "bougie forte", bo9_own = "actions retenues, calcul maison", t9 = "Groupes en convergence", t9_none = "pas de liste 9M", t9_loading = "chargement…", t9_sub = "{n} {r}", t9_kw = "{k} titres et {p} % en {w} s", tq = "Thèmes qui durent", tq_none = "aucun ce jour", tq_more = "+{n} autres", tq_first = "à regarder en premier", tq_after = "{p} : {z} d'abord", tq_unit = ["groupe", "groupes"], rep = "Leaders actifs par groupe", rep_sub = "{g} groupes", rep_none = "leaders des {n} dernières séances seulement" }   # cases 9M (01/11/2026)
 # secteurs, actions TI65 > 1 : même mesure que les industries ; ratio de rotation : mêmes entrées / sorties que « rot » ; thèmes
 # chauds : « chaud » seul sans avance mesurée. bo9 : 9M à regarder (bougie forte pas étendue) ; t9 : Thèmes 9M (sectors.actifs nine_*)
@@ -450,8 +450,8 @@ trend_sessions = 5            # ligne « Sur N s » : groupes chauds, neufs et l
 # cache/analyse_secteurs/test_secteurs_leaders.py : surreprésentation par secteur sans effet stable sur 2019-2023 et 2024-2026).
 rep_top = 10                  # barres en tête de Leaders actifs : les rep_top premiers groupes, le reste en une ligne
 rep_tile_top = 3              # case « Leaders par groupe » : groupes nommés à droite (et segments de la barre empilée)
-rep_label = "Répartition des leaders actifs"
-rep_others = "{g} autres groupes · {n} leaders actifs"
+rep_label = "Répartition des leaders (tous groupes)"   # 22/12/2026 : tous les leaders, plus seulement les actifs
+rep_others = "{g} autres groupes · {n} leaders"
 # graphique d'évolution sous les barres (21/12/2026, demande de l'utilisateur) : leaders actifs par groupe, séance par séance, sur
 # toute la fenêtre des leaders (industries.leaders.list_sessions) ; une courbe pour chacun des rep_chart_groups groupes qui en ont
 # compté le plus sur la fenêtre ; survol = aperçu de la séance, toucher = séance de « Stats du » (comme la frise)
