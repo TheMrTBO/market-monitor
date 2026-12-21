@@ -105,17 +105,24 @@ const nLead=act.filter(g=>(g.l[e]||0)>0).length, nZero=act.length-nLead;
 // retour UX du 27/10/2026 : tous les neufs, puis les chauds_shown chauds qui ont le plus de leaders ; le reste derrière « + N autres »
 const nNeufs=neufs.length, chW=act.filter(g=>!neufAt(g,e)&&(g.l[e]||0)>0).length, nShown=nNeufs+Math.min(AC.chauds_shown,chW), nRest=act.length-nShown;
 // 02/11/2026 : bloc « Leaders actifs » ; chauds repliés par défaut (« chaud » seul : pas d'avance mesurée)
-ok('cartes : tous les neufs ; chauds repliés derrière « Chauds N »',(box._h.match(/data-actg="/g)||[]).length===nNeufs&&(!chW||/data-acthot="1" aria-expanded="false"/.test(box._h))&&box._h.includes(AC.hot_note.slice(0,30)),(box._h.match(/data-actg="/g)||[]).length+' / '+nNeufs);
+ok('cartes : tous les neufs ; chauds repliés derrière « Chauds N »',(box._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===nNeufs&&(!chW||/data-acthot="1" aria-expanded="false"/.test(box._h))&&box._h.includes(AC.hot_note.slice(0,30)),(box._h.match(/data-actg="[^"]*" class="acard/g)||[]).length+' / '+nNeufs);
 if(chW){actClick(A,{acthot:'1'});
-  ok('déplier les chauds : les '+AC.chauds_shown+' qui ont le plus de leaders (« + N autres » pour le reste), choix mémorisé',(A.$('secAct')._h.match(/data-actg="/g)||[]).length===nShown&&(!nRest||new RegExp('data-actzero="1"[^>]*>\\+ '+nRest+' autre').test(A.$('secAct')._h))&&ls['mm.acthot']==='1');
-  if(nRest){actClick(A,{actzero:'1'});ok('« + N autres » : tous les groupes actifs',(A.$('secAct')._h.match(/data-actg="/g)||[]).length===act.length);actClick(A,{actzero:'1'});}
+  ok('déplier les chauds : les '+AC.chauds_shown+' qui ont le plus de leaders (« + N autres » pour le reste), choix mémorisé',(A.$('secAct')._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===nShown&&(!nRest||new RegExp('data-actzero="1"[^>]*>\\+ '+nRest+' autre').test(A.$('secAct')._h))&&ls['mm.acthot']==='1');
+  if(nRest){actClick(A,{actzero:'1'});ok('« + N autres » : tous les groupes actifs',(A.$('secAct')._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===act.length);actClick(A,{actzero:'1'});}
   actClick(A,{acthot:'1'});}
 ok('ligne « Sur N s » : groupes chauds comparés à '+AC.trend_sessions+' séances avant',new RegExp('Sur '+AC.trend_sessions+' s').test(strip(box._h))&&/chauds \d+ → \d+/.test(strip(box._h)),strip(box._h).match(/Sur \d+ s.{0,80}/)?.[0]);
 // repli du bloc mémorisé ; replié, le titre garde le nombre de neufs et de chauds
 actClick(A,{actfold:'1'});
-ok('replier « Leaders actifs » : titre seul avec son résumé, choix mémorisé',!/data-actg="/.test(A.$('secAct')._h)&&new RegExp(nNeufs+' neufs? · ').test(strip(A.$('secAct')._h))&&ls['mm.fold.act@def']==='1',strip(A.$('secAct')._h).slice(0,120));
+ok('replier « Leaders actifs » : titre seul avec son résumé, choix mémorisé',!/data-actg="[^"]*" class="acard/.test(A.$('secAct')._h)&&new RegExp(nNeufs+' neufs? · ').test(strip(A.$('secAct')._h))&&ls['mm.fold.act@def']==='1',strip(A.$('secAct')._h).slice(0,120));
 actClick(A,{actfold:'1'});
-ok('déplier : cartes revenues',(A.$('secAct')._h.match(/data-actg="/g)||[]).length===nNeufs&&ls['mm.fold.act@def']==='0');
+// 21/12/2026 : répartition de tous les leaders de la séance par groupe, en barres en tête du bloc (replié ou déplié)
+{ const LD=IND.leaders, dayR=LD.days[e-LD.start]||[], cR={}; dayR.forEach(([,ii])=>{const k=IND.industries[ii].k;cR[k]=(cR[k]||0)+1;});
+  const wantR=Object.entries(cR).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)), hR=A.$('secAct')._h, un=x=>x.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+  const gotR=[...hR.matchAll(/<span class="rn">([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[un(m[1]),+m[2]]);
+  const restR=wantR.slice(AC.rep_top);
+  ok('répartition des leaders : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
+    &&(!restR.length||strip(hR).includes(restR.length+' autres groupes · '+restR.reduce((s,r)=>s+r[1],0)+' leaders')),gotR.slice(0,3).join(' | ')+' · '+dayR.length+' leaders'); }
+ok('déplier : cartes revenues',(A.$('secAct')._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===nNeufs&&ls['mm.fold.act@def']==='0');
 actClick(A,{acthot:'1'});
 const g0=act.find(g=>exp.some(([s,ii])=>g.kind==='ind'?IND.industries[ii].k===g.k:g.m.has(s)));
 actClick(A,{actg:g0.key});
