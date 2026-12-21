@@ -118,14 +118,15 @@ actClick(A,{actfold:'1'});
 // 21/12/2026 : répartition des Leaders actifs par groupe (chacun une fois : son industrie si active, sinon son premier thème actif)
 { const dayR=exp, cR={}; dayR.forEach(([sy,ii])=>{const ik='i:'+IND.industries[ii].k, th=act.find(g=>g.kind==='th'&&g.m.has(sy)), k=actKeys.has(ik)?IND.industries[ii].k:th.k; cR[k]=(cR[k]||0)+1;});
   const wantR=Object.entries(cR).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)), hR=A.$('secAct')._h, un=x=>x.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
-  const gotR=[...hR.matchAll(/<span class="rn">([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[un(m[1]),+m[2]]);
+  ok('barres : une pastille Neuf ou Chaud par groupe',(hR.match(/<span class="rn"><span class="etat (neuf|chaud)">(Neuf|Chaud)<\/span>/g)||[]).length===Math.min(AC.rep_top,wantR.length));
+  const gotR=[...hR.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[un(m[1]),+m[2]]);
   const restR=wantR.slice(AC.rep_top);
-  ok('répartition des leaders actifs : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
+  ok('répartition des leaders actifs (pastille Neuf / Chaud sur chaque barre) : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
     &&(!restR.length||strip(hR).includes(restR.length+' autres groupes · '+restR.reduce((s,r)=>s+r[1],0)+' leaders actifs'))&&strip(hR).includes(dayR.length+' leaders actifs · '+wantR.length+' groupes'),gotR.slice(0,3).join(' | ')+' · '+dayR.length+' leaders actifs'); }
 // 21/12/2026 : graphique d'évolution sous les barres : une courbe par groupe (les rep_chart_now premiers de la dernière séance d'abord, fixes depuis le 22/12/2026), légende = valeur brute
 // (la séance des tests est la dernière : ses barres et la tête de légende coïncident)
 { const hC=A.$('secAct')._h, chC=(hC.split('class="repch"')[1]||''), paths=(chC.match(/<path d="M/g)||[]).length, legC=[...chC.matchAll(/<\/i>([^<]*?) <b class="rlv">(\d*)<\/b><\/span>/g)].map(m=>[m[1].replace(/&amp;/g,'&'),m[2]===''?null:+m[2]]);
-  const barsC=[...hC.matchAll(/<span class="rn">([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[m[1].replace(/&amp;/g,'&'),+m[2]]);
+  const barsC=[...hC.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[m[1].replace(/&amp;/g,'&'),+m[2]]);
   const nowC=Math.min(AC.rep_chart_now,barsC.length);
   ok('évolution : '+AC.rep_chart_groups+' courbes au plus, les '+AC.rep_chart_now+' premiers groupes de la séance en tête de légende avec leur nombre',chC.length>0&&paths>0&&paths<=AC.rep_chart_groups&&legC.length===paths
     &&legC.slice(0,nowC).every((l,i)=>l[0]===barsC[i][0]&&l[1]===barsC[i][1])&&new RegExp(IND.leaders.days.length+' séances').test(strip(chC)),paths+' courbes · '+legC.slice(0,3).map(l=>l.join(' ')).join(' | ')); }
@@ -136,7 +137,10 @@ actClick(A,{acthot:'1'});
 const g0=act.find(g=>exp.some(([s,ii])=>g.kind==='ind'?IND.industries[ii].k===g.k:g.m.has(s)));
 actClick(A,{actg:g0.key});
 const expG=exp.filter(([s,ii])=>g0.kind==='ind'?IND.industries[ii].k===g0.k:g0.m.has(s));
-ok('toucher un groupe : seulement ses leaders, pastille du groupe pour revenir',rows(A).length===Math.min(lim,expG.length)&&rows(A).every(r=>expG.some(x=>x[0]===r.s))&&/data-actg="" class="on"/.test(A.$('secChips')._h),g0.k+' : '+rows(A).length);
+// 22/12/2026 : toucher un groupe (carte ou barre) = toutes ses actions, ses leaders marqués ★ ; pastille « toutes ses actions ✕ » pour revenir
+{ const RG=rows(A), st=RG.filter(r=>/class="ldstar"/.test(r.h)).map(r=>r.s);
+  ok('toucher un groupe : toutes ses actions, ses leaders actifs marqués ★, pastille pour revenir',RG.length>=Math.min(lim,expG.length)&&expG.slice(0,lim).every(x=>!RG.some(r=>r.s===x[0])||st.includes(x[0]))&&st.length>0
+    &&/toutes ses actions ✕/.test(A.$('secChips')._h)&&/actions de /.test(A.$('secMeta')._t||''),g0.k+' : '+RG.length+' actions · ★ '+st.length); }
 A.L.secChips.click({target:{closest:()=>({dataset:{actg:''}})}});
 // 22/12/2026 : surbrillance = tickers de la barre de recherche (seulement) ; nom de groupe dans la liste = toutes ses actions, ★ = leaders, ✕ = retour
 ok('sans recherche : aucune surbrillance',!/lknote/.test(A.$('secAct')._h));
