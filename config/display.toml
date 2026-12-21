@@ -458,6 +458,11 @@ rep_others = "{g} autres groupes · {n} leaders actifs"
 rep_chart_groups = 6          # courbes : les rep_chart_groups premiers groupes des barres à la séance choisie, plus les groupes de la recherche (22/12/2026)
 rep_chart_smooth = 5          # courbes lissées sur cette moyenne de séances (1 = brut) ; la légende garde la valeur brute de la séance
 rep_chart_label = "Évolution"
+rep_filter_top = 10                   # sélecteur d'« Évolution » (22/12/2026) : « Top N » = les N premiers groupes des barres
+rep_filter_labels = ["Chauds + neufs", "Neufs", "Chauds", "Top {n}", "Recherche"]
+rep_heat_label = "Tous les groupes"   # carte de chaleur sous « Évolution » (22/12/2026) : une ligne par groupe, une colonne par séance
+rep_heat_color = "#2a78d6"            # teinte de la carte de chaleur (plus foncé = plus de leaders actifs)
+rep_heat_cap = 8                      # à partir de ce nombre de leaders actifs, case au plus foncé (échelle log en dessous)
 rep_colors = ["#2a78d6", "#d65db1", "#1f9d55", "#c9455b", "#8a63d2", "#1aa3a3", "#9bbf3a", "#7b8cff", "#9c6b4e"]   # couleur fixe par groupe (place tirée de sa clé, 22/12/2026) ; reprises sur les barres de répartition (22/12/2026) ; pas d'orange : réservé à la surbrillance de la recherche (--hl)
 label = "Leaders actifs"       # bloc (« Groupes actifs » jusqu'au 02/11/2026 : section Réveil en double avec Convergence des 9M, retirée)
 leaders_label = "Leaders actifs"
