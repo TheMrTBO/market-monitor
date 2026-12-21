@@ -134,6 +134,11 @@ const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]
   ok('évolution, « Chauds + neufs » : une courbe par groupe chaud ou neuf de la séance ('+actKeys.size+'), classées par leaders actifs',legC.length===actKeys.size&&paths===legC.length
     &&legC.every((l,i)=>i===0||(l.n||0)<=(legC[i-1].n||0))&&barsC.every(b=>legC.some(l=>l.k===b.k&&l.n===b.n))&&new RegExp(IND.leaders.days.length+' séances').test(strip(chC))
     &&new RegExp('data-repfil="all" aria-pressed="true"[^>]*>[^<]* '+actKeys.size+'<').test(chC),paths+' courbes · '+legC.slice(0,3).map(l=>l.k+' '+l.n).join(' | '));
+  { const ph=(chC.match(/<div class="rph"[^>]*><svg viewBox="0 0 (\d+) 1"[^>]*>(.*?)<\/svg><\/div>/)||[]), cols=new Set(CFG.phases.phase.map(p=>p.color.toLowerCase())),
+      rc=[...(ph[2]||'').matchAll(/<rect x="[^"]+" y="0" width="(\d+)" height="1" fill="([^"]+)"\/>/g)], dt=strip((chC.match(/<span class="rdt">(.*?)<\/span><span>/)||[])[1]||'');
+    ok('frise des phases sous « Évolution » : mêmes séances que les courbes, couleurs des phases, phase de la séance sous le graphique',
+      !!ph[0]&&+ph[1]===IND.leaders.days.length-1&&rc.length>0&&rc.every(m=>cols.has(m[2].toLowerCase()))&&rc.reduce((s,m)=>s+ +m[1],0)<=IND.leaders.days.length
+      &&/class="pmk"/.test(ph[2])&&CFG.phases.phase.some(p=>dt.endsWith(p.name)),rc.length+' bandes · '+dt); }
   ok('couleurs : les '+AC.rep_chart_groups+' premières courbes en couleur, les autres en gris ; barre = couleur de sa courbe',legC.length>0&&barsC.every(b=>{const i=legC.findIndex(l=>l.k===b.k);return b.c?legC[i].c===b.c&&i<AC.rep_chart_groups:i>=AC.rep_chart_groups;})&&barsC.some(b=>b.c)
     &&new Set(legC.slice(0,AC.rep_chart_groups).map(l=>l.c)).size===Math.min(AC.rep_chart_groups,legC.length),barsC.slice(0,3).map(b=>b.k+' '+b.c).join(' | ')); }
 // sélecteur : neufs, chauds, top N (choix mémorisé)
