@@ -38,10 +38,13 @@ sessions = 21
 grappe_min = 3
 grappe_ratio = 2.0
 theme_share_pct = 50          # signal d'un thème (config/themes.toml) : au moins cette part de son panier est leader
-list_sessions = 63            # séances dont la liste des leaders est écrite dans industries_data.js (clé « leaders »)
+list_sessions = 252           # séances dont la liste des leaders est écrite dans industries_data.js (clé « leaders ») ;
+                              # 21/12/2026 : 63 → 252 (12 mois de Leaders actifs par groupe, demande de l'utilisateur)
 
 [output]
-sessions = 316                # séances du calcul (indices, TI65, leaders de industries_data.js) : les dernières du cache Polygon ;
+sessions = 368                # séances du calcul (indices, TI65, leaders de industries_data.js) : les dernières du cache Polygon ;
+                              # 21/12/2026 : 316 → 368 = 252 séances de leaders + 64 de recul du TI65 + 52 pour juger « neuf »
+                              # (fresh_sessions 42 + neuf_window 10) dès la plus ancienne séance de leaders
                               # 01/11/2026 : 316 = 252 séances de courbes (12 mois) + 64 de recul du TI65 (demande de l'utilisateur)
                               # plus long depuis le 28/10/2026 (490, pour le breadth maison) sans alourdir la vue TradingView
 stock_sessions = 316          # séances par action dans industries/<industrie>.js (graphique et TI65 sur 12 mois ; ~+65 % de poids)

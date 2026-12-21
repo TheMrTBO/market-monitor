@@ -122,6 +122,12 @@ actClick(A,{actfold:'1'});
   const restR=wantR.slice(AC.rep_top);
   ok('répartition des leaders actifs : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
     &&(!restR.length||strip(hR).includes(restR.length+' autres groupes · '+restR.reduce((s,r)=>s+r[1],0)+' leaders actifs'))&&strip(hR).includes(dayR.length+' leaders actifs · '+wantR.length+' groupes'),gotR.slice(0,3).join(' | ')+' · '+dayR.length+' leaders actifs'); }
+// 21/12/2026 : graphique d'évolution sous les barres : une courbe par groupe (les rep_chart_now premiers de la séance d'abord), légende = valeur brute
+{ const hC=A.$('secAct')._h, chC=(hC.split('class="repch"')[1]||''), paths=(chC.match(/<path d="M/g)||[]).length, legC=[...chC.matchAll(/<\/i>([^<]*?)(?: <b>(\d+)<\/b>)?<\/span>/g)].map(m=>[m[1].replace(/&amp;/g,'&'),m[2]==null?null:+m[2]]);
+  const barsC=[...hC.matchAll(/<span class="rn">([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[m[1].replace(/&amp;/g,'&'),+m[2]]);
+  const nowC=Math.min(AC.rep_chart_now,barsC.length);
+  ok('évolution : '+AC.rep_chart_groups+' courbes au plus, les '+AC.rep_chart_now+' premiers groupes de la séance en tête de légende avec leur nombre',chC.length>0&&paths>0&&paths<=AC.rep_chart_groups&&legC.length===paths
+    &&legC.slice(0,nowC).every((l,i)=>l[0]===barsC[i][0]&&l[1]===barsC[i][1])&&new RegExp(IND.leaders.days.length+' séances').test(strip(chC)),paths+' courbes · '+legC.slice(0,3).map(l=>l.join(' ')).join(' | ')); }
 ok('déplier : cartes revenues',(A.$('secAct')._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===nNeufs&&ls['mm.fold.act@def']==='0');
 actClick(A,{acthot:'1'});
 const g0=act.find(g=>exp.some(([s,ii])=>g.kind==='ind'?IND.industries[ii].k===g.k:g.m.has(s)));
