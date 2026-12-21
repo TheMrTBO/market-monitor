@@ -150,6 +150,14 @@ const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]
 { const k0=(A.$('secRep')._h.match(/data-repmute="([^"]+)"/)||[])[1], p0=(A.$('secRep')._h.match(/<path data-i=/g)||[]).length; repClick(A,{repmute:k0}); const h1=A.$('secRep')._h;
   ok('pastille de légende : courbe masquée (mémorisé), « Tout réafficher »',(h1.match(/<path data-i=/g)||[]).length===p0-1&&/class="rlg[^"]* mu"/.test(h1)&&/data-repunmute="1"/.test(h1)&&(ls['mm.repmute']||'').split('\n').includes(k0),k0);
   repClick(A,{repunmute:'1'}); ok('« Tout réafficher » : toutes les courbes',(A.$('secRep')._h.match(/<path data-i=/g)||[]).length===p0&&!ls['mm.repmute']); }
+// famille masquable d'un clic (rep_mute_families, 22/12/2026) : ici les deux premières courbes forment une famille de test
+{ const lg=legOf(A.$('secRep')._h).slice(0,2), rx='^('+lg.map(l=>l.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')( \\(thème\\))?$', lsM={'mm.secview':'tv','mm.repfil':ls['mm.repfil']||'all'};
+  const MF=boot(lsM,{after:files+'MM_CONFIG.sectors.actifs.rep_mute_families=[{label:"Famille test",match:'+JSON.stringify(rx)+'}];'});tab(MF);
+  const h0=MF.$('secRep')._h, p0=(h0.match(/<path data-i=/g)||[]).length, btn=(h0.match(/<button type="button" class="rfam[^"]*" data-repfam="0"[^>]*>([^<]*)</)||[])[1];
+  MF.L.secRep.click({target:{closest:()=>({dataset:{repfam:'0'}})}}); const m1=lsM['mm.repmute']||'', h1=MF.$('secRep')._h, p1=(h1.match(/<path data-i=/g)||[]).length;
+  MF.L.secRep.click({target:{closest:()=>({dataset:{repfam:'0'}})}}); const h2=MF.$('secRep')._h;
+  ok('« Masquer Famille test » : un clic masque toutes ses courbes (mémorisé), un second les réaffiche',lg.length===2&&btn==='Masquer Famille test 2'&&p1===p0-2&&m1.split('\n').length>=2
+    &&/data-repfam="0" aria-pressed="true"[^>]*>Afficher Famille test 2</.test(h1)&&(h2.match(/<path data-i=/g)||[]).length===p0&&!lsM['mm.repmute'],(btn||'aucun bouton')+' · '+p0+' → '+p1+' courbes'); }
 // carte de chaleur : repliée par défaut ; dépliée : une ligne par groupe qui a eu au moins un leader actif sur la fenêtre
 { const h0=A.$('secRep')._h; repClick(A,{heatfold:'1'}); const h1=A.$('secRep')._h, nR=(h1.match(/class="hrow/g)||[]).length;
   ok('carte « Tous les groupes » repliée par défaut, dépliée : une ligne par groupe, la séance marquée',/data-heatfold="1" aria-expanded="false"/.test(h0)&&!/class="hrow/.test(h0)&&nR>=barsOf(h1).length&&/class="hmk"/.test(h1)&&ls['mm.fold.heat']==='0',nR+' lignes');

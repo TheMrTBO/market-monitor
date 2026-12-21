@@ -423,6 +423,7 @@ def check():
                 for k in ("fresh_sessions", "neuf_window", "old_sessions", "list_limit", "high_sessions", "chauds_shown", "trend_sessions",
                           "nine_window", "nine_min", "rep_top", "rep_tile_top", "rep_chart_groups", "rep_chart_smooth"))
             and isinstance(ac.get("rep_colors"), list) and len(ac["rep_colors"]) >= ac["rep_chart_groups"] and ac.get("rep_chart_label") and ac.get("rep_heat_label") and ac.get("rep_heat_color") and isinstance(ac.get("rep_filter_top"), int) and ac["rep_filter_top"] >= 1 and isinstance(ac.get("rep_filter_labels"), list) and len(ac["rep_filter_labels"]) == 5 and "{n}" in ac["rep_filter_labels"][3] and isinstance(ac.get("rep_heat_cap"), int) and ac["rep_heat_cap"] >= 1
+            and isinstance(ac.get("rep_mute_families"), list) and all(isinstance(f, dict) and f.get("label") and f.get("match") for f in ac["rep_mute_families"])
             and 0 < ac.get("nine_share", 0) < ac.get("nine_intense", 0) <= 100
             and ac["fresh_sessions"] + ac["neuf_window"] <= ld.get("list_sessions", 0)
             and all(ac.get(k) for k in ("label", "leaders_label", "fold_note", "hot_note", "neuf_tip", "nine_tip", "reveil_label", "reveil_tip", "rep_label"))
