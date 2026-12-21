@@ -219,11 +219,11 @@ def check():
             errors.append(f"sectors.{e.get('symbol', '?')} : groupe « {e.get('group')} » absent de display.sectors.groups")
     kp = load("display")["sectors"]["kpis"]
     rr = kp.get("rotation_ratio", [])
-    if not kp["tiles"] or set(kp["tiles"]) - {"ind", "sec", "rot", "rr", "stk", "th", "bo9", "t9", "tq"} or len(set(kp["tiles"])) != len(kp["tiles"]) \
+    if not kp["tiles"] or set(kp["tiles"]) - {"ind", "sec", "rot", "rr", "stk", "th", "bo9", "t9", "tq", "rep"} or len(set(kp["tiles"])) != len(kp["tiles"]) \
             or not (isinstance(kp["rotation_window"], int) and kp["rotation_window"] > 0) or not 1 < kp["record_sessions"] < load("industries")["output"]["sessions"] or not kp.get("record_label") or not kp.get("record_text") \
             or not (isinstance(kp.get("rotation_ratio_sessions"), int) and kp["rotation_ratio_sessions"] > 0) \
             or not (len(rr) == 2 and 0 < rr[0] <= rr[1]) or not 0 < kp.get("breadth_mid", -1) < 100 or not kp.get("benchmark"):
-        errors.append("display.sectors.kpis : tiles parmi ind, sec, rot, rr, stk, th, bo9, t9, tq (sans doublon), rotation_window, record_sessions (< industries.output.sessions), record_label, record_text, "
+        errors.append("display.sectors.kpis : tiles parmi ind, sec, rot, rr, stk, th, bo9, t9, tq, rep (sans doublon), rotation_window, record_sessions (< industries.output.sessions), record_label, record_text, "
                       "rotation_ratio_sessions entier > 0, rotation_ratio = [bas, haut] croissant, breadth_mid entre 0 et 100 et benchmark attendus")
     ad = load("display")["adr"]
     if not (isinstance(ad.get("sessions"), int) and ad["sessions"] > 1 and ad.get("step", 0) > 0):
@@ -310,8 +310,8 @@ def check():
     if not (all(mt.get(k) for k in mk_need) and isinstance(mt.get("repeat"), list) and len(mt["repeat"]) == 2):
         errors.append("sources.tv_breadth.breakouts.marks_text : libellés des repères attendus (" + ", ".join(mk_need) + ", repeat [singulier, pluriel])")
     tt = load("display")["sectors"]["kpis"].get("tiles_text", {})
-    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after")) and isinstance(tt.get("tq_unit"), list) and len(tt["tq_unit"]) == 2 and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
-        errors.append("display.sectors.kpis.tiles_text : libellés des cases 9M attendus (bo9, bo9_none, bo9_ext [singulier, pluriel], bo9_kw, bo9_own, t9, t9_none, t9_loading, t9_sub, t9_kw)")
+    if not (all(tt.get(k) for k in ("bo9", "bo9_none", "bo9_kw", "bo9_own", "t9", "t9_none", "t9_loading", "t9_sub", "t9_kw", "tq", "tq_none", "tq_more", "tq_first", "tq_after", "rep", "rep_none")) and "{g}" in tt.get("rep_sub", "") and "{n}" in tt.get("rep_none", "") and isinstance(tt.get("tq_unit"), list) and len(tt["tq_unit"]) == 2 and isinstance(tt.get("bo9_ext"), list) and len(tt["bo9_ext"]) == 2):
+        errors.append("display.sectors.kpis.tiles_text : libellés des cases 9M attendus (bo9, bo9_none, bo9_ext [singulier, pluriel], bo9_kw, bo9_own, t9, t9_none, t9_loading, t9_sub, t9_kw, tq…, rep, rep_sub ({g}), rep_none ({n}))")
     et = load("etf_themes")
     if not (isinstance(et.get("etfs"), dict) and len(et["etfs"]) >= 5 and all(isinstance(v, str) and v for v in et["etfs"].values())
             and all(isinstance(et.get(k), (int, float)) and et[k] > 0 for k in ("min_weight", "max_per_stock", "pause", "timeout", "stale_days", "min_etfs"))
@@ -421,14 +421,15 @@ def check():
     ac = load("display")["sectors"].get("actifs", {})
     if not (all(isinstance(ac.get(k), int) and not isinstance(ac.get(k), bool) and ac[k] > 0
                 for k in ("fresh_sessions", "neuf_window", "old_sessions", "list_limit", "high_sessions", "chauds_shown", "trend_sessions",
-                          "nine_window", "nine_min"))
+                          "nine_window", "nine_min", "rep_top", "rep_tile_top"))
             and 0 < ac.get("nine_share", 0) < ac.get("nine_intense", 0) <= 100
             and ac["fresh_sessions"] + ac["neuf_window"] <= ld.get("list_sessions", 0)
-            and all(ac.get(k) for k in ("label", "leaders_label", "fold_note", "hot_note", "neuf_tip", "nine_tip", "reveil_label", "reveil_tip"))
+            and all(ac.get(k) for k in ("label", "leaders_label", "fold_note", "hot_note", "neuf_tip", "nine_tip", "reveil_label", "reveil_tip", "rep_label"))
+            and "{g}" in ac.get("rep_others", "") and "{n}" in ac.get("rep_others", "")
             and isinstance(ac.get("open_phases"), list) and set(ac["open_phases"]) <= {x.get("key") for x in load("display").get("phases", {}).get("phase", [])}
             and isinstance(ac.get("refuges"), dict) and all(isinstance(v, list) and v for v in ac["refuges"].values())):
         errors.append("display.sectors.actifs : séances entières > 0, 0 < nine_share < nine_intense ≤ 100, "
-                      "fresh_sessions + neuf_window ≤ leaders.list_sessions, libellés et familles refuges attendus")
+                      "fresh_sessions + neuf_window ≤ leaders.list_sessions, libellés (rep_others avec {g} et {n}) et familles refuges attendus")
     gr = load("groups")
     gnames, seen, dup = set(gr.get("groups", {})), set(), set()
     for g, ts in gr.get("groups", {}).items():
