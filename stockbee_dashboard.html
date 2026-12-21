@@ -232,11 +232,11 @@
   .secact .ry { display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5px; color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
   .secact .rcv { height: 130px; cursor: crosshair; touch-action: pan-y; } .secact .rcv svg { width: 100%; height: 100%; display: block; }
   .secact .rcx { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--faint); padding-left: 22px; } .secact .rcx span:nth-child(2) { color: var(--text); font-weight: 600; }
-  .secact .rrow.neuf .rb, .secact .rkey .neuf { background: var(--up); } .secact .rrow.chaud .rb, .secact .rkey .chaud { background: var(--warn); } .secact .rrow.calme .rb, .secact .rkey .calme { background: var(--faint); }
+  .secact .rrow.lk, .secact .acard.lk { background: color-mix(in srgb, var(--text) 9%, transparent); box-shadow: inset 3px 0 0 var(--text); }   /* tickers de la barre de recherche (22/12/2026) : blanc, distinct de « chaud » */
+  .secact .rrow.neuf .rb, .secact .rkey .neuf { background: var(--up); } .secact .rrow.chaud .rb, .secact .rkey .chaud { background: var(--warn); }
   .secact .rkey { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--muted); margin-top: 4px; } .secact .rkey i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
-  .secact .rrow.lk, .secact .acard.lk { background: color-mix(in srgb, var(--warn) 16%, transparent); box-shadow: inset 3px 0 0 var(--warn); }   /* action en lien (22/12/2026) */
-  .secact .rrow.lk { box-shadow: inset 3px 0 0 var(--warn), inset 0 0 0 1px var(--warn); } .secact .rleg .lk { color: var(--text); font-weight: 600; }
-  .secact .lknote { font-size: 11.5px; color: var(--warn); margin-left: 8px; }
+  .secact .rrow.lk { box-shadow: inset 3px 0 0 var(--text), inset 0 0 0 1px var(--text); } .secact .rrow.lk .rn { font-weight: 700; } .secact .rleg .lk { color: var(--text); font-weight: 600; }
+  .secact .lknote { font-size: 11.5px; color: var(--text); margin-left: 8px; }
   .secact .repch .asec .ahot { padding: 0; min-height: 26px; }
   .secact .rleg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
   .secact .rleg i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 5px; } .secact .rleg b { color: var(--text); font-variant-numeric: tabular-nums; }
@@ -481,6 +481,9 @@
   /* Leaders actifs : symbole toujours lisible, gain et écart au plus haut à droite ; écrans moyens (liste à côté du graphique) :
      capitalisation et miniature masquées (fiche et graphique les donnent) */
   #secTable.act th.c-sym { width: 74px; } #secTable.act th.c-grp { width: auto; } #secTable.act th.c-g21 { width: 66px; } #secTable.act th.c-hi20 { width: 84px; }
+  #secTable .grpgo, #secInfo .grpgo { border: 0; background: none; padding: 0; font: inherit; color: var(--up); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--up) 40%, transparent); text-underline-offset: 2px; }
+  #secTable .grpgo:hover, #secInfo .grpgo:hover { text-decoration-color: currentColor; } .ldstar { color: var(--warn); font-size: 12px; }
+  .etat.ldr { background: var(--panel2); color: var(--text); }
   #secTable.act td.c-g21, #secTable.act td.c-hi20 { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   @media (max-width: 1400px) { #secTable.act .c-cap, #secTable.act .c-spark { display: none; } }
   /* Breakouts 9M du Classement (27/10/2026) : mêmes largeurs que Leaders actifs ; montants à droite */
@@ -2821,6 +2824,11 @@
     renderSectors(); return true;
   }
 
+  // état d'une ligne du niveau Leaders actifs : Neuf / Chaud (leader actif), Leader (leader d'un groupe ni neuf ni chaud), rien
+  const etatChip = t => !t ? '' : `<span class="etat ${t === 'Neuf' ? 'neuf' : t === 'Chaud' ? 'chaud' : 'ldr'}">${escH(t)}</span>`;
+  // noms de groupe cliquables (22/12/2026) : toutes les actions du groupe ; dans sa propre vue, le nom reste du texte
+  const grpLinks = x => x.grp.map((k, i) => actMem && x.keys[i] === actMem ? escH(k)
+    : `<button type="button" class="grpgo" data-grpall="${escA(x.keys[i])}" title="${escA('Toutes les actions de ' + k + ' (★ = leaders)')}">${escH(k)}</button>`).join(' · ');
   const rankable = (D, x) => D.kind === 'etf' || D.kind === 'stk' || D.kind === 'act' || D.kind === 'bo' || x.cnt >= TIC.min_members;   // trop peu de titres : sans rang
   function secRanks(D, end) {                       // Map identifiant -> {rank, score} pour les éléments classables à l'index `end`
     const rows = D.items.filter(x => rankable(D, x)).map(x => ({ s: x.s, score: secScore(x.c, end) })).filter(r => r.score != null);
@@ -2841,7 +2849,7 @@
   function secBuild(D) {
     const end = secEnd(D); secBuiltEnd = end; secD = D; secBuiltKey = D.key + '|' + end;
     const act = D.kind === 'act', bo = D.kind === 'bo';   // Leaders actifs : rang = ordre du gain sur 21 séances ; 9M : ordre de la liste (volume en dollars)
-    const ord = act ? (a, b) => b.g21 - a.g21 || (a.s < b.s ? -1 : 1) : bo ? (a, b) => a.ord - b.ord : null;
+    const ord = act ? (a, b) => (b.g21 ?? -1e9) - (a.g21 ?? -1e9) || (a.s < b.s ? -1 : 1) : bo ? (a, b) => a.ord - b.ord : null;
     const now = ord ? new Map(D.items.slice().sort(ord).map((x, i) => [x.s, { rank: i + 1, score: secScore(x.c, end) }]))
       : end >= 0 ? secRanks(D, end) : new Map(), before = !ord && end >= TI.delta ? secRanks(D, end - TI.delta) : new Map();
     const idx = D.kind === 'sec' || D.kind === 'ind';
@@ -3097,7 +3105,10 @@
         `<button data-sec="${escA(k)}" class="${tvNav.sec === k ? 'on' : ''}" aria-pressed="${tvNav.sec === k}">${escH(l)}<span>${n(k)}</span>${tipI('tvsec:' + k, l)}</button>`).join('') +
         '<span class="fsep" aria-hidden="true"></span>';
     }
-    if (tvNav.lvl === 'act' && actGrp) {              // groupe choisi dans « Groupes actifs » : pastille pour revenir à tous les leaders
+    if (tvNav.lvl === 'act' && actMem) {              // toutes les actions d'un groupe : pastille pour revenir aux leaders actifs
+      const g = (actData() || { G: [] }).G.find(q => q.key === actMem);
+      secChips = `<button data-actg="" class="on" aria-pressed="true" title="Revenir aux leaders actifs">${escH(g ? g.k : actMem.slice(2))} · toutes ses actions ✕</button><span class="fsep" aria-hidden="true"></span>`;
+    } else if (tvNav.lvl === 'act' && actGrp) {              // groupe choisi dans « Groupes actifs » : pastille pour revenir à tous les leaders
       const g = AT && AT.groups.find(q => q.g.key === actGrp);
       secChips = `<button data-actg="" class="on" aria-pressed="true" title="Revenir à tous les leaders actifs">${escH(g ? g.g.k : actGrp.slice(2))} ✕</button><span class="fsep" aria-hidden="true"></span>`;
     }
@@ -3124,7 +3135,7 @@
     };
     if (kind === 'act' && key === 'ctx') return ['Frise des phases', `<p>Une couleur par séance : la phase de marché de l'onglet MM (règles : bulle de la légende). En titre, la phase de la séance affichée, depuis combien de séances, et ses setups recommandés (détail au survol).</p>
       <p><b>Survoler ou glisser sur la frise</b> : toute la page passe à cette séance (cases, groupes actifs) ; un clic la fixe dans « Stats du ». <b>Toucher une case</b> : raccourci vers la liste correspondante.</p>`];
-    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Tous les leaders de la séance (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances), comptés par groupe, chacun une fois : son thème suivi s'il est neuf ou chaud, sinon son industrie si elle l'est, sinon son premier thème suivi, sinon son industrie. Barre = nombre de leaders, colorée selon l'état du groupe : <b>neuf</b>, <b>chaud</b>, ou gris (des leaders, mais le groupe n'est pas encore reconnu) ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne. Les ${escH(AC.leaders_label)} de la liste dessous sont ceux des groupes neufs ou chauds.</p><p>Toucher un groupe : ses leaders dans la liste ; à nouveau : tous les leaders actifs.</p><p><b>${escH(AC.rep_chart_label)}</b> (dessous) : nombre de leaders de chaque groupe, même comptage, séance par séance, sur les ${CFG.industries.leaders.list_sessions} dernières séances (12 mois), courbes lissées sur ${AC.rep_chart_smooth} séances ; ${AC.rep_chart_groups} groupes, fixes quelle que soit la séance (couleurs stables) : les ${AC.rep_chart_now} premiers de la dernière séance, puis ceux qui ont compté le plus de leaders sur la période ; à droite de chaque nom, sa valeur brute à la séance marquée. Survoler (ici ou le graphique de l'action) : la valeur de chaque séance, sans changer le reste ; toucher : elle devient la séance de « Stats du » (barres et liste suivent). Titre : replier ou déplier.</p><p>Action choisie dans le Classement : son industrie et ses thèmes ressortent (barres, cartes, courbes). Composition des groupes d'aujourd'hui appliquée à tout l'historique.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
+    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Les ${escH(AC.leaders_label)} de la liste dessous (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois : dans son groupe s'il est neuf ou chaud, sinon dans son thème suivi. Barre = nombre de leaders actifs ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe : ses leaders actifs dans la liste ; à nouveau : tous.</p><p><b>${escH(AC.rep_chart_label)}</b> (dessous) : nombre de leaders actifs de chaque groupe, séance par séance, sur les ${CFG.industries.leaders.list_sessions} dernières séances (12 mois), courbes lissées sur ${AC.rep_chart_smooth} séances ; ${AC.rep_chart_groups} groupes, fixes quelle que soit la séance (couleurs stables) : les ${AC.rep_chart_now} premiers de la dernière séance, puis ceux qui ont compté le plus de leaders actifs sur la période ; à droite de chaque nom, sa valeur brute à la séance marquée. Survoler (ici ou le graphique de l'action) : la valeur de chaque séance, sans changer le reste ; toucher : elle devient la séance de « Stats du » (barres et liste suivent). Titre : replier ou déplier.</p><p>Tickers de la barre de recherche : leur industrie et leurs thèmes ressortent (barres, cartes, courbes). Composition des groupes d'aujourd'hui appliquée à tout l'historique.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
     if (kind === 'act') return ['Groupes actifs', `<p>Industries TradingView et thèmes suivis (config/themes.toml) <b>neufs</b> ou <b>chauds</b> à la séance des cases ; le nombre = leaders du groupe (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances).</p>
       <p><b>Neuf</b> : ${escH(AC.neuf_tip)}</p><p><b>Chaud</b> : règle de l'onglet Tickers (top ${CFG.tickers.hot_top_pct} % du ${TIN}, seuil des industries, ${TIN} &gt; 1, au moins ${CFG.tickers.hot_min_breadth} % des actions au-dessus de 1).</p>
       <p><b>9M</b> : titres du groupe dans les listes Breakouts 9M des ${AC.nine_window} dernières séances, et leur part du groupe. ${escH(AC.nine_tip)}</p><p><b>${escH(AC.reveil_label)}</b> : ${escH(AC.reveil_tip)} Toucher une carte : les actions de l'industrie.</p><p><b>S'essouffle</b> (au survol) : chaud depuis au moins ${AC.old_sessions} séances ; information seulement (aucune règle de sortie n'a fait mieux que garder, test 9). L'alerte « phase avec groupes chauds » est le seul signal net de fin (test 9).</p>
@@ -3280,7 +3291,7 @@
   // Information, pas un signal d'achat : le document d'analyse (tests 5 à 16) dit ce que chaque état a valu sur 2019-2026.
   const AC = CFG.sectors.actifs;
   let actHot = store.get('mm.acthot') === '1', actFam = 'def';   // actFam : famille de phases du dépliage de Leaders actifs (exp / def)          // Leaders actifs : groupes chauds dépliés (repliés par défaut, 02/11/2026)
-  let ACD = null, actGrp = null, actAll = false, actZero = false, secShownSyms = [], actSyms = [];   // actSyms : leaders actifs (bouton Copier)   // actZero : groupes chauds sans leader dépliés
+  let ACD = null, actGrp = null, actMem = null, actAll = false, actZero = false, secShownSyms = [], actSyms = [];   // actSyms : leaders actifs (bouton Copier)   // actZero : groupes chauds sans leader dépliés
   function actData() {
     if (!IND || !IND.leaders || !Array.isArray(IND.themes) || !IND.industries.every(x => Array.isArray(x.l) && typeof x.g === 'string')) return null;
     if (ACD && ACD.src === IND) return ACD;
@@ -3336,27 +3347,13 @@
   // groupes neufs ou chauds, actAt), chaque leader compté une fois, dans le groupe qui l'y a fait entrer (son industrie si elle est
   // neuve ou chaude, sinon le premier thème suivi neuf ou chaud). Total = nombre de la liste. Information seule.
   let repMemo = new Map();
-  // répartition de TOUS les leaders de la séance (22/12/2026, demande de l'utilisateur : avant, les seuls leaders actifs) ; chacun
-  // une fois : son thème suivi actif, sinon son industrie active, sinon son premier thème suivi, sinon son industrie ; état du groupe
-  // (neuf / chaud / aucun) pour colorer la barre : un groupe gris avec des leaders bouge sans être encore reconnu
-  function repAt(e) {                                  // { n, act, g, rows : [{ key, k, n, st }], by : Map(clé → leaders) } ou null
+  function repAt(e) {                                  // { n : leaders actifs, g : groupes, rows : [{ key, k, n }] du plus fourni au moins fourni } ou null
     const at = IND ? actAt(e) : null; if (!at || !at.day) return null;
     if (repMemo.has(e) && repMemo.get(e).src === at) return repMemo.get(e);
-    const L0 = IND.leaders.start, day = IND.leaders.days[e - L0] || [], st = new Map(at.groups.map(x => [x.g.key, x]));
-    const isAct = k => { const x = st.get(k); return !!(x && (x.hot || x.neuf)); };
-    const ths = at.groups.filter(x => x.g.kind === 'th').map(x => x.g), c = new Map(), by = new Map();
-    for (const [sym, ii, g21] of day) {
-      const I = IND.industries[ii]; if (!I) continue;
-      const cand = ths.filter(g => g.m.has(sym)), ik = 'i:' + I.k;
-      const t = cand.find(g => isAct(g.key)) || (isAct(ik) ? null : cand[0]) || null;
-      const key = t ? t.key : ik, k = t ? t.k : I.k, x = st.get(key);
-      const stt = x && x.neuf ? 'neuf' : x && x.hot ? 'chaud' : '';
-      const o = c.get(key) || { key, k, n: 0, st: stt }; o.n++; c.set(key, o);
-      if (!by.has(key)) by.set(key, []);
-      by.get(key).push({ s: sym, ii, g21, keys: [key], groups: [k], etat: stt === 'neuf' ? 'Neuf' : stt === 'chaud' ? 'Chaud' : '', fam: null });
-    }
+    const st = new Map(at.active.map(x => [x.g.key, x.neuf ? 'neuf' : 'chaud']));   // état du groupe : couleur de la barre (22/12/2026)
+    const c = new Map(); at.leaders.forEach(r => { const o = c.get(r.keys[0]) || { key: r.keys[0], k: r.groups[0], n: 0, st: st.get(r.keys[0]) || 'chaud' }; o.n++; c.set(r.keys[0], o); });
     const rows = [...c.values()].sort((a, b) => b.n - a.n || (a.k < b.k ? -1 : 1));
-    const r = { src: at, n: day.length, act: at.leaders.length, g: rows.length, rows, by }; repMemo.set(e, r); return r;
+    const r = { src: at, n: at.leaders.length, g: rows.length, rows }; repMemo.set(e, r); return r;
   }
   // Évolution (21/12/2026, demande de l'utilisateur) : leaders actifs par groupe à chaque séance de la fenêtre des leaders
   // (industries.leaders.list_sessions, 12 mois) ; courbes : les rep_chart_now premiers groupes de la DERNIÈRE séance, complétés par
@@ -3386,7 +3383,7 @@
     const P = repPick(S, S.L0 + S.n - 1); if (!P.top.length) return '';
     const Ds = IND.dates, je = e - S.L0, inW = je >= 0 && je < S.n;
     const fd = i => fmtDate(Ds[i], { day: 'numeric', month: 'short', year: '2-digit' });
-    const sum = `Tous les leaders · ${S.n} séances · moyenne ${AC.rep_chart_smooth} séances · couleurs fixes : les ${AC.rep_chart_now} premiers groupes de la dernière séance, puis les plus gros cumuls de la période`;
+    const sum = `${S.n} séances · moyenne ${AC.rep_chart_smooth} séances · couleurs fixes : les ${AC.rep_chart_now} premiers groupes de la dernière séance, puis les plus gros cumuls de la période`;
     const hd = `<div class="asec"><button type="button" class="ahot" data-repchfold="1" aria-expanded="${repChOpen}"><span class="car">${repChOpen ? '▾' : '▸'}</span><b>${escH(AC.rep_chart_label)}</b></button>` +
       (repChOpen ? `<span class="note">${escH(sum)}</span>` : '') + '</div>';
     if (!repChOpen) return `<div class="repch">${hd}</div>`;
@@ -3407,9 +3404,9 @@
     const order = P.top.map((t, i) => i).sort((a, b) => lk(P.top[a]) - lk(P.top[b]));   // courbes en lien dessinées en dernier (devant)
     const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${months}${grid}${order.map(i => line(P.ser[i], C[i], P.top[i])).join('')}${mark}</svg>`;
     const leg = P.top.map((t, i) => { const v = inW ? P.raw[i][je] : null;
-      return `<span class="${lk(t) ? 'lk' : ''}" title="${escA(t.k + ' : cumul de ses leaders sur la période')}"><i style="background:${escA(C[i])}"></i>${escH(t.k)} <b class="rlv">${v != null ? v : ''}</b></span>`; }).join('');
+      return `<span class="${lk(t) ? 'lk' : ''}" title="${escA(t.k + ' : cumul de ses leaders actifs sur la période')}"><i style="background:${escA(C[i])}"></i>${escH(t.k)} <b class="rlv">${v != null ? v : ''}</b></span>`; }).join('');
     return `<div class="repch" data-repch="1">${hd}` +
-      `<div class="rcw"><div class="ry"><span>${mx}</span><span>${half}</span><span>0</span></div><div class="rcv" role="img" aria-label="${escA('Leaders par groupe sur ' + S.n + ' séances ; toucher : choisir la séance')}">${svg}</div></div>` +
+      `<div class="rcw"><div class="ry"><span>${mx}</span><span>${half}</span><span>0</span></div><div class="rcv" role="img" aria-label="${escA('Leaders actifs par groupe sur ' + S.n + ' séances ; toucher : choisir la séance')}">${svg}</div></div>` +
       `<div class="rcx"><span>${escH(fd(S.L0))}</span><span class="rdt">${inW ? escH(fd(e)) : ''}</span><span>${escH(fd(S.L0 + S.n - 1))}</span></div><div class="rleg">${leg}</div></div>`;
   }
   function repPeek(j) {                                // survol : réticule, date et valeurs de la légende seuls (j = null : retour à la séance marquée)
@@ -3432,18 +3429,20 @@
     const j = Math.max(0, Math.min(S.n - 1, Math.round((ev.clientX - r.left) / r.width * (S.n - 1))));
     return { d: IND.dates[S.L0 + j], j };
   }
-  // action « en lien » (22/12/2026) : celle choisie dans le Classement (fenêtre graphique) ; ses groupes (son industrie et ses
-  // thèmes suivis) ressortent dans les barres, les cartes Neufs / Chauds et les courbes d'évolution
+  // tickers « en lien » (22/12/2026, demande de l'utilisateur) : SEULEMENT ceux de la barre de recherche de l'onglet (mm.srch) ; leurs
+  // groupes (industrie et thèmes suivis) ressortent dans les barres, les cartes Neufs / Chauds et les courbes d'évolution
   function linkKeys() {
-    if (secView !== 'tv' || !secSel || !['stk', 'act', 'bo'].includes(tvNav.lvl)) return null;
+    const syms = tkParse(srchText); if (!syms.length) return null;
     const A = actData(); if (!A) return null;
-    const s = secSel, keys = new Set();
-    A.G.forEach(g => { if (g.kind === 'th' && g.m.has(s)) keys.add(g.key); });
-    const T = window.TICKERS, r = T && typeof tkLookup === 'function' ? tkLookup(s) : null;
-    if (r && r[T.cols.indexOf('kept')]) keys.add('i:' + T.inds[r[T.cols.indexOf('ind')]][0]);
-    else if (tvNav.lvl === 'stk' && tvNav.ind) keys.add('i:' + tvNav.ind);
-    else { const L = (actAt(actEnd()) || { leaders: [] }).leaders.find(x => x.s === s); if (L && IND.industries[L.ii]) keys.add('i:' + IND.industries[L.ii].k); }
-    return keys.size ? { s, keys } : null;
+    const T = window.TICKERS; if (!T) try { if (!tkLoaded.tickers) tkLoad(renderSecKpis); } catch (x) { /* index Tickers pas encore initialisé (premier rendu) */ }
+    const L = (actAt(actEnd()) || { leaders: [] }).leaders, keys = new Set();
+    syms.forEach(s => {
+      A.G.forEach(g => { if (g.kind === 'th' && g.m.has(s)) keys.add(g.key); });
+      const r = T ? tkLookup(s) : null;
+      if (r && r[T.cols.indexOf('kept')]) keys.add('i:' + T.inds[r[T.cols.indexOf('ind')]][0]);
+      else { const x = L.find(q => q.s === s); if (x && IND.industries[x.ii]) keys.add('i:' + IND.industries[x.ii].k); }
+    });
+    return keys.size ? { s: syms.join(', '), keys } : null;
   }
   function repBars(e) {                                // barres en tête de Leaders actifs : rep_top groupes, le reste en une ligne
     const R = repAt(e); if (!R || !R.n) return '';
@@ -3451,15 +3450,15 @@
     const pc = n => Math.round(100 * n / R.n);
     const row = r => {                                 // toucher : les leaders actifs du groupe (on reste ici) ; à nouveau : tous
       const sel = tvNav.lvl === 'act' && actGrp === r.key;
-      const tip = `${r.k} : ${r.n} leader${r.n > 1 ? 's' : ''} sur ${R.n} (${pc(r.n)} %) · groupe ${r.st || 'ni neuf ni chaud'} · toucher : ${sel ? 'tous les leaders actifs' : 'ses leaders'}`;
-      return `<button type="button" class="rrow${r.st ? ' ' + r.st : ' calme'}${sel ? ' on' : ''}${LK && LK.keys.has(r.key) ? ' lk' : ''}" data-actg="${escA(r.key)}" aria-pressed="${sel}" title="${escA(tip)}" aria-label="${escA(tip)}">` +
+      const tip = `${r.k} : ${r.n} leader${r.n > 1 ? 's' : ''} actif${r.n > 1 ? 's' : ''} sur ${R.n} (${pc(r.n)} %) · toucher : ${sel ? 'tous les leaders actifs' : 'ses leaders actifs'}`;
+      return `<button type="button" class="rrow ${r.st}${sel ? ' on' : ''}${LK && LK.keys.has(r.key) ? ' lk' : ''}" data-actg="${escA(r.key)}" aria-pressed="${sel}" title="${escA(tip)}" aria-label="${escA(tip)}">` +
         `<span class="rn">${escH(r.k)}</span><span class="rt"><span class="rb" style="width:${(100 * r.n / mx).toFixed(1)}%"></span></span><span class="rv">${r.n}<span> · ${pc(r.n)} %</span></span></button>`;
     };
     const others = rest.length ? `<div class="rrow ro${LK && rest.some(r => LK.keys.has(r.key)) ? ' lk' : ''}"><span class="rn">${escH(tpl(AC.rep_others, { g: rest.length, n: rest.reduce((s, r) => s + r.n, 0) }))}</span>` +
       `<span class="rv">${pc(rest.reduce((s, r) => s + r.n, 0))} %</span></div>` : '';
-    return `<div class="arep"><div class="asec"><b>${escH(AC.rep_label)}</b><span class="note">${R.n} leaders · ${R.g} groupes · ${R.act} dans un groupe neuf ou chaud</span>${LK ? `<span class="lknote">${escH(LK.s)} : ses groupes en surbrillance</span>` : ''}${tipI('act:rep', AC.rep_label)}</div>` +
+    return `<div class="arep"><div class="asec"><b>${escH(AC.rep_label)}</b><span class="note">${R.n} leaders actifs · ${R.g} groupes</span>${LK ? `<span class="lknote">${escH(LK.s)} (recherche) : groupes en surbrillance</span>` : ''}${tipI('act:rep', AC.rep_label)}</div>` +
       `<div class="rgrid">${top.map(row).join('')}${others}</div>` +
-      `<div class="rkey"><span><i class="neuf"></i>neuf</span><span><i class="chaud"></i>chaud</span><span><i class="calme"></i>ni l'un ni l'autre : des leaders, groupe pas encore reconnu</span></div>${repChart(e)}</div>`;
+      `<div class="rkey"><span><i class="neuf"></i>groupe neuf</span><span><i class="chaud"></i>groupe chaud</span></div>${repChart(e)}</div>`;
   }
   // 9M par groupe (31/10/2026) : titres d'une industrie (actions retenues) ou d'un thème suivi présents dans les listes 9M des
   // nine_window séances jusqu'à la séance e ; part = titres ÷ membres du groupe. Index Tickers (industrie) chargé à la demande.
@@ -3494,11 +3493,40 @@
   }
   const nineLvl = x => !x ? '' : x.n >= AC.nine_min && x.share >= AC.nine_intense ? 'i' : x.n >= AC.nine_min && x.share >= AC.nine_share ? 'f' : '';
   const actThAt = e => { const A = actData(); if (!A || e < 0) return null; const H = A.hotAt(e); return A.G.filter(g => g.kind === 'th' && g.n >= TIC.min_members && H.has(g.key)).length; };
+  // toutes les actions d'un groupe (22/12/2026, demande de l'utilisateur : voir les setups qui se préparent dans le groupe d'un
+  // leader) : industrie = son fichier ; thème suivi = ses membres, dans les fichiers de leurs industries ; ★ = leader de la séance
+  function actMemLevel(e, at, base) {
+    const A = actData(), g = A && A.G.find(q => q.key === actMem); if (!g) { actMem = null; return null; }
+    let want;                                            // [{ s, I }] : action et son industrie
+    if (g.kind === 'ind') want = null;
+    else {
+      const T = window.TICKERS; if (!T) { if (!tkLoaded.tickers) tkLoad(renderSectors); return Object.assign(base, { key: 'act|attente|' + e, wait: true, mem: g }); }
+      const ci = T.cols.indexOf('ind'), ck = T.cols.indexOf('kept');
+      want = [...g.m].map(sy => { const r = tkLookup(sy), I = r && r[ck] ? IND.industries.find(x => x.k === T.inds[r[ci]][0]) : null; return I ? { s: sy, I } : null; }).filter(Boolean);
+    }
+    const inds = g.kind === 'ind' ? [IND.industries[g.i]] : [...new Set(want.map(w => w.I))];
+    const wait = inds.filter(I => !(window.TV_STOCKS && window.TV_STOCKS[I.f]) && !tvFailed.has(I.f));
+    wait.forEach(I => tvLoad(I));
+    if (wait.length) return Object.assign(base, { key: 'act|attente|' + e, wait: true, mem: g });
+    const day = IND.leaders.days[e - IND.leaders.start] || [], ldr = new Map(day.map(([sy, , g21]) => [sy, g21])), act = new Map(at.leaders.map(r => [r.s, r]));
+    const NS = CFG.industries.leaders.sessions, key = 'act|mem|' + g.key + '|' + IND.dates[e];
+    const pairs = g.kind === 'ind' ? ((window.TV_STOCKS || {})[inds[0].f] || { rows: [] }).rows.map(row => ({ row, I: inds[0] }))
+      : want.map(w => { const F = (window.TV_STOCKS || {})[w.I.f]; const row = F && F.rows.find(q => q[0] === w.s); return row ? { row, I: w.I } : null; }).filter(Boolean);
+    const F0 = inds.map(I => (window.TV_STOCKS || {})[I.f]).find(Boolean);
+    const items = tvItems(key, () => pairs.map(({ row, I }) => {
+      const [sy, n, cap, c, v, o, h, l] = row, F = window.TV_STOCKS[I.f];
+      let k = F.dates.length - 1; while (k > 0 && F.dates[k] > IND.dates[e]) k--;
+      const g21 = ldr.has(sy) ? ldr.get(sy) : c[k] != null && c[k - NS] ? (c[k] / c[k - NS] - 1) * 100 : null, r = act.get(sy);
+      return { s: sy, n, lbl: sy, sub: n, cap, c, v, ...(o ? { op: o, h, l } : {}), g21, grp: [g.k], keys: [g.key], etat: r ? r.etat : ldr.has(sy) ? 'Leader' : '',
+               lead: ldr.has(sy), fam: null, ind: I };
+    }));
+    return { kind: 'act', key, dates: F0 ? F0.dates : [], vu: F0 ? F0.vu || 1 : 1, items, act: at, mem: g };
+  }
   function actLevel() {                                // niveau « Leaders actifs » : actions de plusieurs industries (fichiers chargés à la demande)
     const e = actEnd(), at = actAt(e), base = { kind: 'act', dates: [], items: [], act: at };
     if (!at || !at.day) return Object.assign(base, { key: 'act|vide|' + e, none: true });
-    const inAct = actGrp && at.active.some(x => x.g.key === actGrp), RA = actGrp && !inAct ? repAt(e) : null;   // groupe non actif (barre grise, 22/12/2026) : ses leaders
-    const list = !actGrp ? at.leaders : inAct ? at.leaders.filter(r => r.keys.includes(actGrp)) : (RA && RA.by.get(actGrp)) || [];
+    if (actMem) { const M = actMemLevel(e, at, base); if (M) return M; }
+    const list = actGrp ? at.leaders.filter(r => r.keys.includes(actGrp)) : at.leaders;
     const files = [...new Set(list.map(r => IND.industries[r.ii].f))];
     const wait = files.filter(f => !(window.TV_STOCKS && window.TV_STOCKS[f]) && !tvFailed.has(f));
     wait.forEach(f => tvLoad(IND.industries.find(i => i.f === f)));
@@ -3520,8 +3548,17 @@
     const t = $('secSplit') || $('secTable');            // haut du Classement (fil, liste et graphique), s'il est hors de l'écran
     if (t && t.scrollIntoView && typeof window.scrollTo === 'function' && t.getBoundingClientRect && (t.getBoundingClientRect().top > window.innerHeight || t.getBoundingClientRect().top < 0)) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
+  function goMem(key) {                                // toutes les actions d'un groupe (★ = leaders) ; ✕ ou un autre choix : retour aux leaders actifs
+    actMem = key || null; actGrp = null; actAll = false; secSel = null;
+    if (secView !== 'tv') { secView = 'tv'; store.set('mm.secview', 'tv'); }
+    if (!listOpen) { listOpen = true; foldSet('list', true); }
+    tvNav = { lvl: 'act', sec: tvNav.sec, ind: null }; tvSave(); $('view-sec').classList.remove('detail');
+    renderSectors();
+    const t = $('secSplit') || $('secTable');
+    if (t && t.scrollIntoView && typeof window.scrollTo === 'function' && t.getBoundingClientRect && (t.getBoundingClientRect().top > window.innerHeight || t.getBoundingClientRect().top < 0)) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
   function goAct(key) {                                // ouvre Leaders actifs (tous, ou ceux d'un groupe), sélection remise à zéro
-    actGrp = key || null; actAll = false; secSel = null;
+    actGrp = key || null; actMem = null; actAll = false; secSel = null;
     if (secView !== 'tv') { secView = 'tv'; store.set('mm.secview', 'tv'); }
     tvNav = { lvl: 'act', sec: tvNav.sec, ind: null }; tvSave(); $('view-sec').classList.remove('detail');
     renderSectors();
@@ -4882,7 +4919,7 @@
       renderSecFilt(); $('secHead').innerHTML = ''; $('secMeta').textContent = ''; $('secSortBar').hidden = true;
       body.innerHTML = `<tr class="loading"><td>${D.kind === 'bo' ? (D.wait ? `Chargement de la liste ${escH(BOC.short_label)}…`
           : `Pas de relevé ${escH(BOC.short_label)} pour cette séance : la liste commence le ${D.first ? fmtDate(D.first, { day: 'numeric', month: 'short', year: 'numeric' }) : '—'} (TradingView ne garde pas d'historique de ce scan).`)
-        : D.kind === 'act' ? (D.wait ? 'Chargement des leaders actifs…'
+        : D.kind === 'act' ? (D.wait ? (D.mem ? `Chargement des actions de ${escH(D.mem.k)}…` : 'Chargement des leaders actifs…')
           : D.none ? `Liste des leaders disponible sur les ${CFG.industries.leaders.list_sessions} dernières séances : choisis une séance plus récente dans « Stats du ».`
           : 'Aucun leader dans les groupes neufs ou chauds à cette séance.')
         : D.wait ? `Chargement des actions de ${escH(D.ind.k)}…`
@@ -4933,15 +4970,15 @@
       : secSort.k === 'cap' ? `<span class="dsub on">${capFmt(r.x.cap)}</span>` : `<span class="dsub${secSort.k === 'delta' ? ' on' : ''}">${delta(r)}</span>`;
     const cell = {
       rank: r => `<td class="rank">${r.rank ?? '—'}</td>`,
-      sym: r => `<td class="sym l" title="${escA(r.x.n)}">${escH(r.x.lbl || r.x.s)}<span class="tsub">${sub(r)}</span></td>`,
+      sym: r => `<td class="sym l" title="${escA(r.x.n)}">${escH(r.x.lbl || r.x.s)}${D.mem && r.x.lead ? ' <span class="ldstar" title="Leader de la séance (+' + CFG.industries.leaders.gain_pct + ' % sur ' + CFG.industries.leaders.sessions + ' séances)">★</span>' : ''}<span class="tsub">${sub(r)}</span></td>`,
       grp: r => secView === 'etf' ? `<td class="grp l c-grp" title="${escA(r.x.d || r.x.n)}">${escH(theme(r.x))}</td>`
-        : r.x.grp ? `<td class="grp l c-grp" title="${escA(r.x.etat + ' · ' + r.x.grp.join(', ') + ' · ' + r.x.ind.k)}"><span class="etat ${r.x.etat === 'Neuf' ? 'neuf' : 'chaud'}">${escH(r.x.etat)}</span>${escH(r.x.grp.join(' · '))}${r.x.fam ? ` <span class="tag" title="Famille refuge (étiquette, pas une liste fixe : test 12)">${escH(r.x.fam)}</span>` : ''}</td>`
+        : r.x.grp ? `<td class="grp l c-grp" title="${escA([r.x.etat, r.x.grp.join(', '), r.x.ind.k].filter(Boolean).join(' · '))}">${etatChip(r.x.etat)}${grpLinks(r.x)}${r.x.fam ? ` <span class="tag" title="Famille refuge (étiquette, pas une liste fixe : test 12)">${escH(r.x.fam)}</span>` : ''}</td>`
         : D.kind === 'bo' ? `<td class="grp l c-grp" title="${escA(r.x.indName || r.x.sub)}">${escH(r.x.indName || '—')}${r.x.lead ? ' <span class="tag" title="Leader actif (groupe neuf ou chaud)">★</span>' : ''}</td>`
         : `<td class="grp l c-grp" title="${escA(r.x.sub)}">${escH(r.x.sub)}</td>`,
       dv: r => `<td class="c-dv">${r.x.dv == null ? '<span class="tag">—</span>' : usdFmt(r.x.dv)}</td>`,
       pbo: r => `<td class="c-pbo"><span class="pos">+${nf(r.x.pbo, 1)} %</span></td>`,
       bvol: r => `<td class="c-bvol">${nf(r.x.bvol / 1e6, 1)} M${r.x.xr != null ? `<span class="tsub">×${nf(r.x.xr, r.x.xr >= 10 ? 0 : 1)} veille</span>` : ''}</td>`,
-      g21: r => `<td class="c-g21"><span class="pos">${r.x.g21 > 0 ? '+' : ''}${nf(r.x.g21, 0)} %</span></td>`,
+      g21: r => `<td class="c-g21">${r.x.g21 == null ? '—' : `<span class="${r.x.g21 >= 0 ? 'pos' : 'neg'}">${r.x.g21 > 0 ? '+' : ''}${nf(r.x.g21, 0)} %</span>`}</td>`,
       hi20: r => `<td class="c-hi20">${r.hi20 == null ? '<span class="tag">—</span>' : r.hi20 >= -0.5 ? '<span class="pos">au plus haut</span>' : `<span style="color:var(--muted)">${nf(r.hi20, 0)} %</span>`}</td>`,
       cnt: r => `<td class="cnt c-cnt">${r.x.cnt}${r.few && !r.tooFew ? ' <span class="tag" title="Moins de ' + TIC.few_members + ' titres retenus">peu</span>' : ''}</td>`,
       brd: r => `<td class="brd c-brd">${r.brd == null ? '—' : nf(r.brd, 0) + ' %'}</td>`,
@@ -4965,7 +5002,7 @@
       return `<tr data-s="${escA(r.x.s)}" class="${cl}">${cols.map(id => cell[id](r)).join('')}</tr>`;
     }).join('') + (D.kind === 'act' && sorted.length > lim ? `<tr class="rkmore"><td colspan="${cols.length}"><button type="button" data-actall="1">${actAll ? `Revenir aux ${lim} premiers` : `+ ${sorted.length - lim} autres`}</button></td></tr>` : '');
     const nRanked = secRows.filter(r => r.rank != null).length, short = secRows.length - nRanked;
-    const unit = { etf: 'ETF classés', sec: 'secteurs classés', ind: 'groupes classés', stk: 'actions classées', act: 'leaders actifs', bo: 'titres' }[D.kind];
+    const unit = { etf: 'ETF classés', sec: 'secteurs classés', ind: 'groupes classés', stk: 'actions classées', act: D.mem ? `actions de ${D.mem.k} (★ ${D.items.filter(x => x.lead).length} leaders)` : 'leaders actifs', bo: 'titres' }[D.kind];
     $('secMeta').textContent = D.kind === 'bo' ? `${BOC.short_label} du ${fmtDate(D.day)} · ${secRows.length} ${unit} · graphiques jusqu'au ${fmtDate(D.dates[secBuiltEnd], { day: 'numeric', month: 'short' })}`
       : `${fmtDate(D.dates[secBuiltEnd])} · ${nRanked} ${unit}${short ? ` · ${short} sans rang` : ''}`;
     const late = secView === 'tv' && !pinned && SEC && IND && IND.asof < SEC.asof;   // séance des ETF plus récente que celle de TradingView
@@ -5020,6 +5057,7 @@
 
   $('secRows').addEventListener('click', e => {
     if (e.target.closest('[data-actall]')) { actAll = !actAll; renderSectors(); return; }   // Leaders actifs : « + N autres »
+    const gg = e.target.closest('[data-grpall]'); if (gg) { goMem(gg.dataset.grpall); return; }   // nom de groupe : toutes ses actions
     const o = e.target.closest('[data-open]');
     if (o && o.dataset && o.dataset.open != null) { tvOpen(o.dataset.open); return; }   // « › » : niveau suivant
     const tr = e.target.closest('tr'); if (!tr || !tr.dataset.s) return;
@@ -5031,6 +5069,7 @@
     const tr = e.target.closest('tr'); if (tr && tr.dataset.s) tvOpen(tr.dataset.s);
   });
   $('secOpen').addEventListener('click', () => tvOpen(secSel));
+  $('secInfo').addEventListener('click', e => { const gg = e.target.closest('[data-grpall]'); if (gg) goMem(gg.dataset.grpall); });   // fiche (mobile : colonne masquée)
   $('secBack').addEventListener('click', () => { $('view-sec').classList.remove('detail'); renderSectors(); });
   $('secView').addEventListener('click', e => {        // bascule ETF / TradingView ; chaque vue garde sa sélection et son ordre de colonnes
     const b = e.target.closest('button'); if (!b || !b.dataset.v || b.disabled || b.dataset.v === secView) return;
@@ -5048,7 +5087,7 @@
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.above != null) { tvAbove = !tvAbove; store.set('mm.tvabove', tvAbove ? '1' : '0'); }
     else if (b.dataset.sec != null) { tvNav.sec = b.dataset.sec; tvSave(); }
-    else if (b.dataset.actg != null) { actGrp = b.dataset.actg || null; actAll = false; secSel = null; }
+    else if (b.dataset.actg != null) { actGrp = b.dataset.actg || null; actMem = null; actAll = false; secSel = null; }
     else return;
     renderSectors();
   });
@@ -5244,7 +5283,7 @@
           : ' · <span class="muted">pas de graphique (ETF, ADR ou titre hors de la classification TradingView des actions)</span>');
     } else if (D.kind === 'act') {
       $('secTitle').textContent = `${x.s} · ${x.n}`;
-      $('secInfo').innerHTML = `<span class="etat ${x.etat === 'Neuf' ? 'neuf' : 'chaud'}">${escH(x.etat)}</span>${escH(x.grp.join(' · '))} · ${escH(x.ind.k)} (${escH(tvSecLabel(x.ind.sec))}) · capitalisation ${capFmt(x.cap)} $`;
+      $('secInfo').innerHTML = `${x.lead && D.mem ? '<span class="ldstar">★</span> ' : ''}${etatChip(x.etat)}${grpLinks(x)} · ${escH(x.ind.k)} (${escH(tvSecLabel(x.ind.sec))}) · capitalisation ${capFmt(x.cap)} $`;
     } else {
       $('secTitle').textContent = `${x.s} · ${x.n}`;
       $('secInfo').innerHTML = `${escH(D.ind.k)} (${escH(tvSecLabel(D.ind.sec))}) · capitalisation ${capFmt(x.cap)} $`;
