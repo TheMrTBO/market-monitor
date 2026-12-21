@@ -26,3 +26,13 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-21,2026-12-21T22:07:41+00:00,false,NASDAQ:TRDA,TRDA,Entrada Therapeutics Inc,Health Technology,Biotechnology,4.26,-2.96,4.0,-6.1,151703,0.38,166780431,24121890,
 2026-12-21,2026-12-21T22:07:41+00:00,false,NYSE:BTGO,BTGO,"BitGo Holdings, Inc. Class A",Technology Services,Data Processing Services,3.48,-2.25,3.82,9.77,202468,0.12,419057727,66942680,
 2026-12-21,2026-12-21T22:07:41+00:00,false,NYSE:BTU,BTU,Peabody Energy Corporation,Energy Minerals,Coal,16.36,3.35,15.53,-5.07,348005,0.14,1994284015,120822525,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:ALOY,ALOY,REalloys Inc.,Non-Energy Minerals,Other Metals/Minerals,3.43,-3.65,3.6125,5.32,112713,0.06,238956679,50884836,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:CGEM,CGEM,"Cullinan Therapeutics, Inc.",Health Technology,Pharmaceuticals: Major,8.86,-0.23,9.74,9.93,180147,0.19,575199438,49180633,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:JANX,JANX,"Janux Therapeutics, Inc.",Health Technology,Biotechnology,10.055,-1.03,10.527,4.69,109406,0.12,615199261,57868605,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:PEPG,PEPG,PepGen Inc.,Health Technology,Biotechnology,4.38,-0.68,5.3049,21.12,1352055,0.47,303364412,61771645,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:PHAT,PHAT,"Phathom Pharmaceuticals, Inc.",Health Technology,Pharmaceuticals: Major,5.9,0.51,6.18,4.75,106031,0.08,479619998,57796468,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:RFIL,RFIL,"RF Industries, Ltd.",Electronic Technology,Electronic Components,8.95,1.82,8.0249,-10.34,196676,0.9,97087461,9106380,amc
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:SATL,SATL,Satellogic Inc. Class A,Electronic Technology,Aerospace & Defense,3.08,8.45,3.21,4.22,725108,0.15,474605728,116136472,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:STTK,STTK,"Shattuck Labs, Inc.",Health Technology,Biotechnology,4.11,-3.29,3.88,-5.6,106051,0.09,418572889,87070672,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NASDAQ:TRDA,TRDA,Entrada Therapeutics Inc,Health Technology,Biotechnology,4.26,-2.96,4.07,-4.46,159423,0.4,166780431,24121890,
+2026-12-21,2026-12-21T22:19:34+00:00,false,NYSE:BTGO,BTGO,"BitGo Holdings, Inc. Class A",Technology Services,Data Processing Services,3.48,-2.25,3.7523,7.82,223048,0.13,419057727,66942680,
