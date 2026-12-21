@@ -421,8 +421,7 @@ def check():
     ac = load("display")["sectors"].get("actifs", {})
     if not (all(isinstance(ac.get(k), int) and not isinstance(ac.get(k), bool) and ac[k] > 0
                 for k in ("fresh_sessions", "neuf_window", "old_sessions", "list_limit", "high_sessions", "chauds_shown", "trend_sessions",
-                          "nine_window", "nine_min", "rep_top", "rep_tile_top", "rep_chart_groups", "rep_chart_now", "rep_chart_smooth"))
-            and ac["rep_chart_now"] <= ac["rep_chart_groups"]
+                          "nine_window", "nine_min", "rep_top", "rep_tile_top", "rep_chart_groups", "rep_chart_smooth"))
             and isinstance(ac.get("rep_colors"), list) and len(ac["rep_colors"]) >= ac["rep_chart_groups"] and ac.get("rep_chart_label")
             and 0 < ac.get("nine_share", 0) < ac.get("nine_intense", 0) <= 100
             and ac["fresh_sessions"] + ac["neuf_window"] <= ld.get("list_sessions", 0)

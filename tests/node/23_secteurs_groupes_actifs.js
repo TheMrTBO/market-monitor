@@ -123,12 +123,12 @@ actClick(A,{actfold:'1'});
   const restR=wantR.slice(AC.rep_top);
   ok('répartition des leaders actifs (pastille Neuf / Chaud sur chaque barre) : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
     &&(!restR.length||strip(hR).includes(restR.length+' autres groupes · '+restR.reduce((s,r)=>s+r[1],0)+' leaders actifs'))&&strip(hR).includes(dayR.length+' leaders actifs · '+wantR.length+' groupes'),gotR.slice(0,3).join(' | ')+' · '+dayR.length+' leaders actifs'); }
-// 21/12/2026 : graphique d'évolution sous les barres : une courbe par groupe (les rep_chart_now premiers de la dernière séance d'abord, fixes depuis le 22/12/2026), légende = valeur brute
+// 21/12/2026 : graphique d'évolution sous les barres : une courbe par groupe (les rep_chart_groups premiers des barres de la séance, + recherche, depuis le 22/12/2026), légende = valeur brute
 // (la séance des tests est la dernière : ses barres et la tête de légende coïncident)
 { const hC=A.$('secAct')._h, chC=(hC.split('class="repch"')[1]||''), paths=(chC.match(/<path d="M/g)||[]).length, legC=[...chC.matchAll(/<\/i>([^<]*?) <b class="rlv">(\d*)<\/b><\/span>/g)].map(m=>[m[1].replace(/&amp;/g,'&'),m[2]===''?null:+m[2]]);
   const barsC=[...hC.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[m[1].replace(/&amp;/g,'&'),+m[2]]);
-  const nowC=Math.min(AC.rep_chart_now,barsC.length);
-  ok('évolution : '+AC.rep_chart_groups+' courbes au plus, les '+AC.rep_chart_now+' premiers groupes de la séance en tête de légende avec leur nombre',chC.length>0&&paths>0&&paths<=AC.rep_chart_groups&&legC.length===paths
+  const nowC=Math.min(AC.rep_chart_groups,barsC.length);   // 22/12/2026 : les courbes suivent les barres de la séance
+  ok('évolution : les '+AC.rep_chart_groups+' premiers groupes des barres de la séance, dans le même ordre, avec leur nombre',chC.length>0&&paths>0&&paths<=AC.rep_chart_groups&&legC.length===paths
     &&legC.slice(0,nowC).every((l,i)=>l[0]===barsC[i][0]&&l[1]===barsC[i][1])&&new RegExp(IND.leaders.days.length+' séances').test(strip(chC)),paths+' courbes · '+legC.slice(0,3).map(l=>l.join(' ')).join(' | ')); }
 // 22/12/2026 : barres aux couleurs des courbes d'« Évolution » (même groupe, même couleur) ; sans courbe : gris
 { const hK=A.$('secAct')._h, chK=(hK.split('class="repch"')[1]||''), legK=[...chK.matchAll(/<i style="background:([^"]+)"><\/i>([^<]*?) <b/g)].map(m=>[m[2].replace(/&amp;/g,'&'),m[1]]);
@@ -150,6 +150,7 @@ A.L.secChips.click({target:{closest:()=>({dataset:{actg:''}})}});
 ok('sans recherche : aucune surbrillance',!/lknote/.test(A.$('secAct')._h));
 { const sy=exp[0][0], S=boot({...ls,'mm.srch':sy},{after:files}); tab(S); const h=S.$('secAct')._h;
   ok('recherche « '+sy+' » : ses groupes en surbrillance',h.includes(sy+' (recherche)')&&/class="rrow [a-z]+[^"]* lk"/.test(h),strip((h.match(/<span class="lknote">.*?<\/span>/)||[''])[0]));
+  { const chS=(h.split('class="repch"')[1]||''); ok('recherche : le groupe du ticker a sa courbe (légende en orange)',/<span class="lk"[^>]*><i style="background:#[0-9a-f]{6}"><\/i>/.test(chS),strip((chS.match(/<span class="lk".*?<\/span>/)||[''])[0])); }
   const k=(S.$('secRows')._h.match(/data-grpall="([^"]+)"/)||[])[1];
   ok('liste : noms de groupe cliquables',!!k,k);
   if(k){ S.L.secRows.click({target:{closest:sel=>sel==='[data-grpall]'?{dataset:{grpall:k}}:null}});
