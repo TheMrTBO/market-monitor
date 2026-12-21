@@ -450,8 +450,8 @@ trend_sessions = 5            # ligne « Sur N s » : groupes chauds, neufs et l
 # cache/analyse_secteurs/test_secteurs_leaders.py : surreprésentation par secteur sans effet stable sur 2019-2023 et 2024-2026).
 rep_top = 10                  # barres en tête de Leaders actifs : les rep_top premiers groupes, le reste en une ligne
 rep_tile_top = 3              # case « Leaders par groupe » : groupes nommés à droite (et segments de la barre empilée)
-rep_label = "Répartition des leaders actifs"
-rep_others = "{g} autres groupes · {n} leaders actifs"
+rep_label = "Répartition des leaders (tous groupes)"   # 22/12/2026 : tous les leaders, plus seulement les actifs
+rep_others = "{g} autres groupes · {n} leaders"
 # graphique d'évolution sous les barres (21/12/2026, demande de l'utilisateur) : leaders actifs par groupe, séance par séance, sur
 # toute la fenêtre des leaders (industries.leaders.list_sessions) ; une courbe pour chacun des rep_chart_groups groupes qui en ont
 # compté le plus sur la fenêtre ; survol = aperçu de la séance, toucher = séance de « Stats du » (comme la frise)
