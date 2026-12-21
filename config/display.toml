@@ -452,6 +452,14 @@ rep_top = 10                  # barres en tête de Leaders actifs : les rep_top 
 rep_tile_top = 3              # case « Leaders par groupe » : groupes nommés à droite (et segments de la barre empilée)
 rep_label = "Répartition des leaders actifs"
 rep_others = "{g} autres groupes · {n} leaders actifs"
+# graphique d'évolution sous les barres (21/12/2026, demande de l'utilisateur) : leaders actifs par groupe, séance par séance, sur
+# toute la fenêtre des leaders (industries.leaders.list_sessions) ; une courbe pour chacun des rep_chart_groups groupes qui en ont
+# compté le plus sur la fenêtre ; survol = aperçu de la séance, toucher = séance de « Stats du » (comme la frise)
+rep_chart_groups = 6          # courbes : d'abord les rep_chart_now premiers groupes de la séance choisie, puis les plus gros cumuls de la période
+rep_chart_now = 3
+rep_chart_smooth = 5          # courbes lissées sur cette moyenne de séances (1 = brut) ; la légende garde la valeur brute de la séance
+rep_chart_label = "Évolution"
+rep_colors = ["#2a78d6", "#e8862e", "#1f9d55", "#c9455b", "#8a63d2", "#1aa3a3"]   # une couleur par courbe, dans l'ordre du classement
 label = "Leaders actifs"       # bloc (« Groupes actifs » jusqu'au 02/11/2026 : section Réveil en double avec Convergence des 9M, retirée)
 leaders_label = "Leaders actifs"
 open_phases = ["exp_a", "exp_b", "exp_c", "hot"]   # Leaders actifs déplié par défaut dans ces phases (breakouts de leaders) ; replié ailleurs (02/11/2026)
