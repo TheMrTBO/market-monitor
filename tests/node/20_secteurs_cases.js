@@ -147,7 +147,7 @@ ok('survol du graphique : séance des cases inchangée (pas de « Survol : »)',
 if(bad) console.log('Error : '+bad+' contrôle(s) en échec');// --- cases par défaut depuis l'audit du 31/10/2026 : Industries, Rotation, 9M à regarder (sans liste 9M : absente), Thèmes 9M
 { const D0=boot({},{tiles:false}); tab(D0); view(D0,'tv');
   const ks0=[...D0.$('secKpis')._h.matchAll(/data-sk="(\w+)"/g)].map(m=>m[1]).join(',');
-  ok('cases par défaut (06/12/2026) : Industries, Rotation, Thèmes qui durent',ks0==='ind,rot,tq',ks0); }
+  ok('cases par défaut (21/12/2026) : Industries, Rotation, Thèmes qui durent, Leaders par groupe',ks0==='ind,rot,tq,rep',ks0); }
 { const D=boot({},{tiles:false,after:'MM_CONFIG.sectors.kpis.tiles=["ind","rot","bo9","t9"];'}); tab(D); view(D,'tv');
   const ks=[...D.$('secKpis')._h.matchAll(/data-sk="([^"]+)"/g)].map(m=>m[1]);
   ok('cases 9M réactivées : '+D.sb.MM_CONFIG.sectors.kpis.tiles.join(', ')+' (9M à regarder masquée sans liste 9M)',ks.join(',')==='ind,rot,t9'&&!/data-sk="(sec|rr|stk|th)"/.test(D.$('secKpis')._h),ks.join(','));
