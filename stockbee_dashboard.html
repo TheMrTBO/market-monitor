@@ -235,7 +235,7 @@
   .secact .rrow.lk, .secact .acard.lk { background: var(--hlbg); box-shadow: inset 3px 0 0 var(--hl); }   /* tickers de la barre de recherche (22/12/2026) : même orange que le reste de l'onglet (#srchCss) */
   .secact .rrow .rb { background: var(--faint); }   /* barres neutres : l'état est la pastille Neuf / Chaud (22/12/2026), l'orange reste à la recherche */
   .secact .rrow .rn .etat { margin-right: 6px; }
-  .secact .rrow.lk { box-shadow: inset 3px 0 0 var(--hl), inset 0 0 0 1px var(--hl); } .secact .rrow.lk .rn { font-weight: 700; } .secact .rrow.lk .rb { background: var(--hl); } .secact .rleg .lk { color: var(--hl); } .secact .rleg .lk { color: var(--text); font-weight: 600; }
+  .secact .rrow.lk { box-shadow: inset 3px 0 0 var(--hl), inset 0 0 0 1px var(--hl); } .secact .rrow.lk .rn { font-weight: 700; } .secact .rleg .lk { color: var(--hl); } .secact .rleg .lk { color: var(--text); font-weight: 600; }
   .secact .lknote { font-size: 11.5px; color: var(--hl); margin-left: 8px; }
   .secact .repch .asec .ahot { padding: 0; min-height: 26px; }
   .secact .rleg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
@@ -3447,12 +3447,14 @@
   function repBars(e) {                                // barres en tête de Leaders actifs : rep_top groupes, le reste en une ligne
     const R = repAt(e); if (!R || !R.n) return '';
     const LK = linkKeys(), top = R.rows.slice(0, AC.rep_top), rest = R.rows.slice(AC.rep_top), mx = top[0].n;
+    // couleur de la courbe d'« Évolution » reprise sur la barre du groupe (22/12/2026 : repérer plus vite) ; sans courbe : gris
+    const S = repSeries(), PK = S && S.n >= 2 ? repPick(S, S.L0 + S.n - 1) : null, colOf = new Map(PK ? PK.top.map((t, i) => [t.key, AC.rep_colors[i]]) : []);
     const pc = n => Math.round(100 * n / R.n);
     const row = r => {                                 // toucher : les leaders actifs du groupe (on reste ici) ; à nouveau : tous
       const sel = tvNav.lvl === 'act' && actMem === r.key;   // 22/12/2026 : toucher = toutes les actions du groupe (★ = leaders)
       const tip = `${r.k} : ${r.n} leader${r.n > 1 ? 's' : ''} actif${r.n > 1 ? 's' : ''} sur ${R.n} (${pc(r.n)} %) · toucher : ${sel ? 'retour aux leaders actifs' : 'toutes ses actions (★ = leaders)'}`;
       return `<button type="button" class="rrow ${r.st}${sel ? ' on' : ''}${LK && LK.keys.has(r.key) ? ' lk' : ''}" data-actg="${escA(r.key)}" aria-pressed="${sel}" title="${escA(tip)}" aria-label="${escA(tip)}">` +
-        `<span class="rn">${etatChip(r.st === 'neuf' ? 'Neuf' : 'Chaud')}${escH(r.k)}</span><span class="rt"><span class="rb" style="width:${(100 * r.n / mx).toFixed(1)}%"></span></span><span class="rv">${r.n}<span> · ${pc(r.n)} %</span></span></button>`;
+        `<span class="rn">${etatChip(r.st === 'neuf' ? 'Neuf' : 'Chaud')}${escH(r.k)}</span><span class="rt"><span class="rb" style="width:${(100 * r.n / mx).toFixed(1)}%${colOf.has(r.key) ? ';background:' + escA(colOf.get(r.key)) : ''}"></span></span><span class="rv">${r.n}<span> · ${pc(r.n)} %</span></span></button>`;
     };
     const others = rest.length ? `<div class="rrow ro${LK && rest.some(r => LK.keys.has(r.key)) ? ' lk' : ''}"><span class="rn">${escH(tpl(AC.rep_others, { g: rest.length, n: rest.reduce((s, r) => s + r.n, 0) }))}</span>` +
       `<span class="rv">${pc(rest.reduce((s, r) => s + r.n, 0))} %</span></div>` : '';

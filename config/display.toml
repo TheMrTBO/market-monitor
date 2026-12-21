@@ -459,7 +459,7 @@ rep_chart_groups = 6          # courbes : d'abord les rep_chart_now premiers gro
 rep_chart_now = 3
 rep_chart_smooth = 5          # courbes lissées sur cette moyenne de séances (1 = brut) ; la légende garde la valeur brute de la séance
 rep_chart_label = "Évolution"
-rep_colors = ["#2a78d6", "#e8862e", "#1f9d55", "#c9455b", "#8a63d2", "#1aa3a3"]   # une couleur par courbe, dans l'ordre du classement
+rep_colors = ["#2a78d6", "#d65db1", "#1f9d55", "#c9455b", "#8a63d2", "#1aa3a3"]   # une couleur par courbe, dans l'ordre du classement ; reprises sur les barres de répartition (22/12/2026) ; pas d'orange : réservé à la surbrillance de la recherche (--hl)
 label = "Leaders actifs"       # bloc (« Groupes actifs » jusqu'au 02/11/2026 : section Réveil en double avec Convergence des 9M, retirée)
 leaders_label = "Leaders actifs"
 open_phases = ["exp_a", "exp_b", "exp_c", "hot"]   # Leaders actifs déplié par défaut dans ces phases (breakouts de leaders) ; replié ailleurs (02/11/2026)

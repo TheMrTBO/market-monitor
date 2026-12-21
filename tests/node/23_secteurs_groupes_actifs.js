@@ -130,6 +130,10 @@ actClick(A,{actfold:'1'});
   const nowC=Math.min(AC.rep_chart_now,barsC.length);
   ok('évolution : '+AC.rep_chart_groups+' courbes au plus, les '+AC.rep_chart_now+' premiers groupes de la séance en tête de légende avec leur nombre',chC.length>0&&paths>0&&paths<=AC.rep_chart_groups&&legC.length===paths
     &&legC.slice(0,nowC).every((l,i)=>l[0]===barsC[i][0]&&l[1]===barsC[i][1])&&new RegExp(IND.leaders.days.length+' séances').test(strip(chC)),paths+' courbes · '+legC.slice(0,3).map(l=>l.join(' ')).join(' | ')); }
+// 22/12/2026 : barres aux couleurs des courbes d'« Évolution » (même groupe, même couleur) ; sans courbe : gris
+{ const hK=A.$('secAct')._h, chK=(hK.split('class="repch"')[1]||''), legK=[...chK.matchAll(/<i style="background:([^"]+)"><\/i>([^<]*?) <b/g)].map(m=>[m[2].replace(/&amp;/g,'&'),m[1]]);
+  const barK=[...hK.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb" style="([^"]*)"/g)].map(m=>[m[1].replace(/&amp;/g,'&'),(m[2].match(/background:([^;]+)/)||[])[1]||null]);
+  ok('barres : couleur de la courbe du groupe, gris sans courbe',barK.length>0&&barK.every(([k,c])=>{const l=legK.find(x=>x[0]===k);return l?c===l[1]:c===null;})&&barK.some(b=>b[1]),barK.slice(0,3).map(b=>b.join(' ')).join(' | ')); }
 // 22/12/2026 : « Évolution » et Neufs repliables d'un clic sur leur titre (comme les histogrammes)
 { const hF=A.$('secAct')._h; ok('replis : titres « Évolution » et Neufs cliquables',/data-repchfold="1" aria-expanded="true"/.test(hF)&&(!/etat neuf/.test(hF)||/data-neuffold="1" aria-expanded="true"/.test(hF)),''); }
 ok('déplier : cartes revenues',(A.$('secAct')._h.match(/data-actg="[^"]*" class="acard/g)||[]).length===nNeufs&&ls['mm.fold.act@def']==='0');
