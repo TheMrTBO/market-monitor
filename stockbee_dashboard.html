@@ -3111,7 +3111,7 @@
     };
     if (kind === 'act' && key === 'ctx') return ['Frise des phases', `<p>Une couleur par séance : la phase de marché de l'onglet MM (règles : bulle de la légende). En titre, la phase de la séance affichée, depuis combien de séances, et ses setups recommandés (détail au survol).</p>
       <p><b>Survoler ou glisser sur la frise</b> : toute la page passe à cette séance (cases, groupes actifs) ; un clic la fixe dans « Stats du ». <b>Toucher une case</b> : raccourci vers la liste correspondante.</p>`];
-    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Tous les leaders de la séance (actions retenues à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances), comptés par groupe (config/groups.toml, thèmes compris), pas seulement ceux des groupes neufs ou chauds de la liste dessous. Barre = nombre de leaders ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe neuf ou chaud : ses leaders ici ; un autre groupe : ses actions dans le Classement.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
+    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Les ${escH(AC.leaders_label)} de la liste dessous (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois : dans son groupe s'il est neuf ou chaud, sinon dans son thème suivi. Barre = nombre de leaders actifs ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe : ses leaders actifs dans la liste ; à nouveau : tous.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
     if (kind === 'act') return ['Groupes actifs', `<p>Industries TradingView et thèmes suivis (config/themes.toml) <b>neufs</b> ou <b>chauds</b> à la séance des cases ; le nombre = leaders du groupe (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances).</p>
       <p><b>Neuf</b> : ${escH(AC.neuf_tip)}</p><p><b>Chaud</b> : règle de l'onglet Tickers (top ${CFG.tickers.hot_top_pct} % du ${TIN}, seuil des industries, ${TIN} &gt; 1, au moins ${CFG.tickers.hot_min_breadth} % des actions au-dessus de 1).</p>
       <p><b>9M</b> : titres du groupe dans les listes Breakouts 9M des ${AC.nine_window} dernières séances, et leur part du groupe. ${escH(AC.nine_tip)}</p><p><b>${escH(AC.reveil_label)}</b> : ${escH(AC.reveil_tip)} Toucher une carte : les actions de l'industrie.</p><p><b>S'essouffle</b> (au survol) : chaud depuis au moins ${AC.old_sessions} séances ; information seulement (aucune règle de sortie n'a fait mieux que garder, test 9). L'alerte « phase avec groupes chauds » est le seul signal net de fin (test 9).</p>
@@ -3137,7 +3137,7 @@
         <p><b>Action</b> : toucher la case affiche les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances <b>et toujours au-dessus</b> : c'est là qu'apparaissent les nouveaux meneurs (ouvre une industrie pour voir ses actions).</p>
         <p>Repère mesuré sur l'historique disponible (${IND.dates.length} séances ; fenêtres qui se chevauchent, un seul cycle : un repère, pas une prévision) :</p><ul>${rrBack('rr', SKP.rotation_ratio_sessions)}</ul>${g3.replace('pointillé : 50 %', 'pointillé : 1')}<p class="src">Information, pas un conseil d'investissement.</p>`],
       bo9: ['9M à regarder', `<p>Nombre de titres de la liste Breakouts 9M de la séance avec une <b>bougie forte</b> (clôture à au moins ${BOC.candle_close_pct} % de la bougie, range ≥ l'ADR et &gt; celui de la veille) et une semaine sous +${BOC.extended_pct} % ; dessous : les bougies fortes déjà étendues.</p><p>${escH(BOC.edge_note)}</p><p>Toucher : le bloc Breakouts 9M.</p><p>Courbe et jauge : le même compte sur toute la fenêtre publiée, calculé par le robot sur les actions retenues (cache Polygon) ; le chiffre du jour vient de la liste TradingView quand elle existe (elle compte aussi ETF et ADR), sinon du calcul maison (mention sous le chiffre).</p>`],
-      rep: [SKP.tiles_text.rep, `<p>Tous les leaders de la séance (actions retenues à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances), comptés par groupe (config/groups.toml, thèmes compris) : le total, le nombre de groupes, les ${AC.rep_tile_top} plus fournis à droite ; dessous, leur part (le gris : tous les autres groupes).</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p><p>Toucher : Leaders actifs, avec la répartition détaillée en tête.</p>`],
+      rep: [SKP.tiles_text.rep, `<p>Les ${escH(AC.leaders_label)} de la séance (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois (son groupe, sinon son thème suivi) : le total (celui de la liste), le nombre de groupes, les ${AC.rep_tile_top} plus fournis à droite ; dessous, leur part (le gris : tous les autres groupes).</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p><p>Toucher : Leaders actifs, avec la répartition détaillée en tête.</p>`],
       tq: [SKP.tiles_text.tq, `<p>Groupes et thèmes suivis de la zone <b>${escH(MP.zones.lasting)}</b> de la Convergence des 9M : à la fois chauds (même règle que les Leaders actifs) et en 9M fort (au moins ${AC.nine_min} titres et ${AC.nine_share} % des membres sur ${AC.nine_window} séances). Les trois premiers par nombre de titres en 9M, ce nombre à côté.</p><p>Dessous : où regarder d'abord selon la phase de la séance. ${escH(MP.zone_notes.lasting)}</p><p>Pas de courbe : le compte des groupes n'a pas d'avance mesurée ; l'avance porte sur le groupe (thème 9M déjà en cours, tests 2008-2025).</p><p>Toucher : la Convergence des 9M, filtrée sur ${escH(MP.zones.lasting)}.</p>`],
       t9: [SKP.tiles_text.t9, `<p>Même compte que le bloc Convergence des 9M (groupes et thèmes suivis des zones). Règle d'un groupe : au moins ${AC.nine_min} actions retenues, et ${AC.nine_share} % des membres, sont apparues dans les listes Breakouts 9M des ${AC.nine_window} dernières séances ; dessous : ceux de la zone ${escH(AC.reveil_label)} au rang ${TIN} sous ${MP.board.low_rank} (${escH(MP.board.low_label)}s).</p><p>${escH(AC.nine_tip)}</p><p>${escH(AC.reveil_label)} : ${escH(AC.reveil_tip)}</p><p>Toucher : le bloc Convergence des 9M.</p>`],
       ind: [`Groupes ${TIN} > 1`, `<p>Groupes classés (au moins ${TIC.min_members} titres) dont le ${TIN} dépasse 1, sur tous ceux qui ont un ${TIN} à cette séance : la <b>largeur</b> du mouvement, groupe par groupe. Dessous : la même part ${TI.delta} séances plus tôt.</p>${g3}<p>Toucher : affiche les groupes au-dessus de 1 ; à nouveau : retour au classement. Tous les groupes : bouton « Groupes » du fil.</p><p class="src">Indices équipondérés des groupes de config/groups.toml (clôtures Polygon / Massive).</p>`],
@@ -3319,30 +3319,30 @@
                   thHot: th.filter(x => x.hot).length, thN: th.length };
     A.at.set(e, res); return res;
   }
-  // Répartition des leaders par groupe (21/12/2026, demande de l'utilisateur) : TOUS les leaders de la séance (leaders.days,
-  // +gain_pct % sur `sessions` séances), comptés par groupe (industries de config/groups.toml, thèmes compris). Information seule.
+  // Répartition des Leaders actifs par groupe (21/12/2026, demande de l'utilisateur) : la liste « Leaders actifs » (leaders des
+  // groupes neufs ou chauds, actAt), chaque leader compté une fois, dans le groupe qui l'y a fait entrer (son industrie si elle est
+  // neuve ou chaude, sinon le premier thème suivi neuf ou chaud). Total = nombre de la liste. Information seule.
   let repMemo = new Map();
-  function repAt(e) {                                  // { n : leaders, g : groupes, rows : [{ ii, k, n }] du plus fourni au moins fourni } ou null
-    if (!IND || !IND.leaders || !Array.isArray(IND.leaders.days)) return null;
-    const day = e >= IND.leaders.start ? IND.leaders.days[e - IND.leaders.start] : null; if (!day) return null;
-    if (repMemo.has(e) && repMemo.get(e).src === day) return repMemo.get(e);
-    const c = new Map(); day.forEach(([, ii]) => c.set(ii, (c.get(ii) || 0) + 1));
-    const rows = [...c].map(([ii, n]) => ({ ii, k: IND.industries[ii].k, n })).sort((a, b) => b.n - a.n || (a.k < b.k ? -1 : 1));
-    const r = { src: day, n: day.length, g: rows.length, rows }; repMemo.set(e, r); return r;
+  function repAt(e) {                                  // { n : leaders actifs, g : groupes, rows : [{ key, k, n }] du plus fourni au moins fourni } ou null
+    const at = IND ? actAt(e) : null; if (!at || !at.day) return null;
+    if (repMemo.has(e) && repMemo.get(e).src === at) return repMemo.get(e);
+    const c = new Map(); at.leaders.forEach(r => { const o = c.get(r.keys[0]) || { key: r.keys[0], k: r.groups[0], n: 0 }; o.n++; c.set(r.keys[0], o); });
+    const rows = [...c.values()].sort((a, b) => b.n - a.n || (a.k < b.k ? -1 : 1));
+    const r = { src: at, n: at.leaders.length, g: rows.length, rows }; repMemo.set(e, r); return r;
   }
-  function repBars(e, at) {                            // barres en tête de Leaders actifs : rep_top groupes, le reste en une ligne
+  function repBars(e) {                                // barres en tête de Leaders actifs : rep_top groupes, le reste en une ligne
     const R = repAt(e); if (!R || !R.n) return '';
     const top = R.rows.slice(0, AC.rep_top), rest = R.rows.slice(AC.rep_top), mx = top[0].n;
-    const act = new Set(at ? at.active.map(x => x.g.key) : []), pc = n => Math.round(100 * n / R.n);
-    const row = r => {                                 // groupe neuf ou chaud : ses leaders (on reste ici) ; sinon : ses actions dans le Classement
-      const key = 'i:' + r.k, on = act.has(key), sel = tvNav.lvl === 'act' && actGrp === key;
-      const tip = `${r.k} : ${r.n} leader${r.n > 1 ? 's' : ''} sur ${R.n} (${pc(r.n)} %) · toucher : ${on ? 'ses leaders' : 'ses actions'}`;
-      return `<button type="button" class="rrow${sel ? ' on' : ''}" ${on ? `data-actg="${escA(key)}"` : `data-actind="${escA(r.k)}"`} title="${escA(tip)}" aria-label="${escA(tip)}">` +
+    const pc = n => Math.round(100 * n / R.n);
+    const row = r => {                                 // toucher : les leaders actifs du groupe (on reste ici) ; à nouveau : tous
+      const sel = tvNav.lvl === 'act' && actGrp === r.key;
+      const tip = `${r.k} : ${r.n} leader${r.n > 1 ? 's' : ''} actif${r.n > 1 ? 's' : ''} sur ${R.n} (${pc(r.n)} %) · toucher : ${sel ? 'tous les leaders actifs' : 'ses leaders actifs'}`;
+      return `<button type="button" class="rrow${sel ? ' on' : ''}" data-actg="${escA(r.key)}" aria-pressed="${sel}" title="${escA(tip)}" aria-label="${escA(tip)}">` +
         `<span class="rn">${escH(r.k)}</span><span class="rt"><span class="rb" style="width:${(100 * r.n / mx).toFixed(1)}%"></span></span><span class="rv">${r.n}<span> · ${pc(r.n)} %</span></span></button>`;
     };
     const others = rest.length ? `<div class="rrow ro"><span class="rn">${escH(tpl(AC.rep_others, { g: rest.length, n: rest.reduce((s, r) => s + r.n, 0) }))}</span>` +
       `<span class="rv">${pc(rest.reduce((s, r) => s + r.n, 0))} %</span></div>` : '';
-    return `<div class="arep"><div class="asec"><b>${escH(AC.rep_label)}</b><span class="note">${R.n} leaders · ${R.g} groupes · tous les leaders, pas seulement neufs ou chauds</span>${tipI('act:rep', AC.rep_label)}</div>` +
+    return `<div class="arep"><div class="asec"><b>${escH(AC.rep_label)}</b><span class="note">${R.n} leaders actifs · ${R.g} groupes</span>${tipI('act:rep', AC.rep_label)}</div>` +
       `<div class="rgrid">${top.map(row).join('')}${others}</div></div>`;
   }
   // 9M par groupe (31/10/2026) : titres d'une industrie (actions retenues) ou d'un thème suivi présents dans les listes 9M des
@@ -3522,7 +3522,7 @@
       (at.leaders.length ? `<button type="button" class="copybtn" data-actcopy="1" title="Copier les ${at.leaders.length} leaders actifs (tickers séparés par des virgules)"><svg class="i"><use href="#i-copy"/></svg><span>Copier</span></button>` : '') + '</div>' +
       (!actOpen && actFam === 'def' ? `<div class="note actfold">${escH(AC.fold_note)}</div>` : '');   // raison du repli, sous l'en-tête
     actSyms = at.leaders.map(r => r.s);
-    const bars = repBars(e, at);                       // répartition des leaders (21/12/2026) : visible même bloc replié
+    const bars = repBars(e);                       // répartition des leaders (21/12/2026) : visible même bloc replié
     if (!actOpen) { box.classList.add('folded'); box.innerHTML = head + bars; return; }
     box.classList.remove('folded');
     const trl = trend.length ? `<div class="atrend"><span class="note">Sur ${T} s</span>${trend.join('')}</div>` : '';
@@ -4137,7 +4137,7 @@
     if (was === id) { skMode = null; return; }             // case active touchée : retour au classement
     SK_ACT[id].set(); skMode = id;
   }
-  const SK_GO = { rep: 'Voir la répartition des leaders par groupe (Leaders actifs)', tq: 'Voir les Thèmes qui durent dans la Convergence des 9M', bo9: 'Voir les Breakouts 9M, couloir « À regarder en premier »', t9: 'Voir la Convergence des 9M (groupes et leurs 9M)', th: 'Afficher les leaders actifs (groupes neufs et chauds)', ind: 'Afficher les industries au-dessus de 1', sec: 'Afficher les secteurs au-dessus de 1', rot: 'Voir le flux par secteur : où arrive et d\'où part le mouvement', rr: `Afficher les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances et toujours au-dessus`, stk: 'Classer par % des actions au-dessus de 1' };
+  const SK_GO = { rep: 'Voir la répartition des leaders actifs par groupe', tq: 'Voir les Thèmes qui durent dans la Convergence des 9M', bo9: 'Voir les Breakouts 9M, couloir « À regarder en premier »', t9: 'Voir la Convergence des 9M (groupes et leurs 9M)', th: 'Afficher les leaders actifs (groupes neufs et chauds)', ind: 'Afficher les industries au-dessus de 1', sec: 'Afficher les secteurs au-dessus de 1', rot: 'Voir le flux par secteur : où arrive et d\'où part le mouvement', rr: `Afficher les industries entrées au-dessus de 1 ces ${SKP.rotation_ratio_sessions} séances et toujours au-dessus`, stk: 'Classer par % des actions au-dessus de 1' };
   function renderSecKpis(dHover) {
     if (!dHover) renderSrch();                         // récap de la barre de recherche et surbrillance (03/11/2026)
     const box = $('secKpis'), note = $('secKpiNote'); if (!box || !note) return;
