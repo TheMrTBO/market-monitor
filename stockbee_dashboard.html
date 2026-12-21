@@ -238,6 +238,10 @@
   .secrep .rlg.mu { opacity: .45; } .secrep .rlg.mu .rlb { text-decoration: line-through; } .secrep .rlg.on .rlb { color: var(--text); font-weight: 700; }
   .secrep .rlg.lk .rlb { color: var(--hl); font-weight: 600; }
   .secrep .rcv svg.hov path { stroke-opacity: .2; } .secrep .rcv svg.hov path.hi { stroke-opacity: 1; stroke-width: 3.2; }
+  /* frise des phases sous « Évolution » (22/12/2026) : mêmes séances que les courbes ; glisser dessus (souris ou doigt) = parcourir le temps */
+  .secrep .rph { grid-column: 2; height: 12px; cursor: ew-resize; touch-action: pan-y; } .secrep .rph svg { width: 100%; height: 100%; display: block; background: var(--panel2); border-radius: 2px; }
+  .secrep .rcv { touch-action: pan-y; } .secrep .rdt i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 6px; vertical-align: -1px; }
+  .secrep .rdt .rpn { font-weight: 400; color: var(--muted); }
   .secrep .rheat { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 8px; }
   .secrep .rheat .asec .ahot { padding: 0; min-height: 26px; }
   .secrep .hinfo { font-size: 12px; color: var(--muted); min-height: 1.4em; font-variant-numeric: tabular-nums; } .secrep .hinfo b { color: var(--text); }
@@ -3157,7 +3161,7 @@
     };
     if (kind === 'act' && key === 'ctx') return ['Frise des phases', `<p>Une couleur par séance : la phase de marché de l'onglet MM (règles : bulle de la légende). En titre, la phase de la séance affichée, depuis combien de séances, et ses setups recommandés (détail au survol).</p>
       <p><b>Survoler ou glisser sur la frise</b> : toute la page passe à cette séance (cases, groupes actifs) ; un clic la fixe dans « Stats du ». <b>Toucher une case</b> : raccourci vers la liste correspondante.</p>`];
-    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Les ${escH(AC.leaders_label)} (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois : dans son groupe s'il est neuf ou chaud, sinon dans son thème suivi. Barre = nombre de leaders actifs ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe : toutes ses actions dans la liste (★ = leaders) ; à nouveau : retour aux leaders actifs.</p><p><b>${escH(AC.rep_chart_label)}</b> (dessous, pleine largeur) : nombre de leaders actifs de chaque groupe, séance par séance, sur les ${CFG.industries.leaders.list_sessions} dernières séances (12 mois), courbes lissées sur ${AC.rep_chart_smooth} séances. Sélecteur : tous les groupes chauds et neufs de la séance choisie, ou les neufs, ou les chauds, ou les ${AC.rep_filter_top} premières barres, ou les groupes de la recherche ; les groupes de la recherche (en orange) et le groupe choisi restent toujours tracés. En couleur : les ${AC.rep_chart_groups} premiers, la recherche et le groupe choisi (couleur fixe par groupe, la même que sa barre) ; les autres en gris. Légende : la pastille masque ou réaffiche la courbe ; le nom ouvre le groupe dans le Classement (toutes ses actions, ★ = leaders). Survoler (ici ou le graphique de l'action) : la courbe la plus proche ressort avec sa valeur ; toucher : la séance devient celle de « Stats du ». Échelle calée sur les courbes visibles.</p><p><b>${escH(AC.rep_heat_label)}</b> (replié par défaut) : une ligne par groupe qui a eu au moins un leader actif sur la fenêtre, une colonne par séance, plus foncé = plus de leaders actifs ; survol : le détail ; toucher une case : sa séance ; toucher un nom : le groupe dans le Classement.</p><p>Tickers de la barre de recherche : leur industrie et leurs thèmes ressortent (barres, cartes, courbes). Composition des groupes d'aujourd'hui appliquée à tout l'historique.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
+    if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Les ${escH(AC.leaders_label)} (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois : dans son groupe s'il est neuf ou chaud, sinon dans son thème suivi. Barre = nombre de leaders actifs ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe : toutes ses actions dans la liste (★ = leaders) ; à nouveau : retour aux leaders actifs.</p><p><b>${escH(AC.rep_chart_label)}</b> (dessous, pleine largeur) : nombre de leaders actifs de chaque groupe, séance par séance, sur les ${CFG.industries.leaders.list_sessions} dernières séances (12 mois), courbes lissées sur ${AC.rep_chart_smooth} séances. Sélecteur : tous les groupes chauds et neufs de la séance choisie, ou les neufs, ou les chauds, ou les ${AC.rep_filter_top} premières barres, ou les groupes de la recherche ; les groupes de la recherche (en orange) et le groupe choisi restent toujours tracés. En couleur : les ${AC.rep_chart_groups} premiers, la recherche et le groupe choisi (couleur fixe par groupe, la même que sa barre) ; les autres en gris. Légende : la pastille masque ou réaffiche la courbe ; le nom ouvre le groupe dans le Classement (toutes ses actions, ★ = leaders). Survoler (ici ou le graphique de l'action) : la courbe la plus proche ressort avec sa valeur ; toucher : la séance devient celle de « Stats du ». Échelle calée sur les courbes visibles.</p><p><b>Frise des phases</b> (sous les courbes) : la phase de marché de chaque séance, mêmes couleurs que la frise du haut ; sous le graphique, la date et la phase de la séance survolée. Glisser dessus (souris ou doigt) : parcourir les séances ; doigt levé ou clic : la séance devient celle de « Stats du ».</p><p><b>${escH(AC.rep_heat_label)}</b> (replié par défaut) : une ligne par groupe qui a eu au moins un leader actif sur la fenêtre, une colonne par séance, plus foncé = plus de leaders actifs ; survol : le détail ; toucher une case : sa séance ; toucher un nom : le groupe dans le Classement.</p><p>Tickers de la barre de recherche : leur industrie et leurs thèmes ressortent (barres, cartes, courbes). Composition des groupes d'aujourd'hui appliquée à tout l'historique.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
     if (kind === 'act') return ['Groupes actifs', `<p>Industries TradingView et thèmes suivis (config/themes.toml) <b>neufs</b> ou <b>chauds</b> à la séance des cases ; le nombre = leaders du groupe (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances).</p>
       <p><b>Neuf</b> : ${escH(AC.neuf_tip)}</p><p><b>Chaud</b> : règle de l'onglet Tickers (top ${CFG.tickers.hot_top_pct} % du ${TIN}, seuil des industries, ${TIN} &gt; 1, au moins ${CFG.tickers.hot_min_breadth} % des actions au-dessus de 1).</p>
       <p><b>9M</b> : titres du groupe dans les listes Breakouts 9M des ${AC.nine_window} dernières séances, et leur part du groupe. ${escH(AC.nine_tip)}</p><p><b>${escH(AC.reveil_label)}</b> : ${escH(AC.reveil_tip)} Toucher une carte : les actions de l'industrie.</p><p><b>S'essouffle</b> (au survol) : chaud depuis au moins ${AC.old_sessions} séances ; information seulement (aucune règle de sortie n'a fait mieux que garder, test 9). L'alerte « phase avec groupes chauds » est le seul signal net de fin (test 9).</p>
@@ -3472,14 +3476,19 @@
       `<line class="rhv" x1="-10" x2="-10" y1="0" y2="${H}" stroke="${css('--ccross')}" stroke-width="1.5" vector-effect="non-scaling-stroke" visibility="hidden"/>`;
     const rank = i => (P.top[i].lk || P.top[i].on ? 2 : P.top[i].c ? 1 : 0), order = vis.slice().sort((a, b) => rank(a) - rank(b));   // gris dessous, recherche et sélection devant
     const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${months}${grid}${order.map(line).join('')}${mark}</svg>`;
+    let phs = '';                                      // frise des phases : une bande par suite de séances à la même phase, alignée sur les courbes
+    for (let j = 0; j < S.n;) { const k = phaseKeyAt(Ds[S.L0 + j]); let q = j + 1; while (q < S.n && phaseKeyAt(Ds[S.L0 + q]) === k) q++;
+      if (k) phs += `<rect x="${(j - 0.5).toFixed(1)}" y="0" width="${q - j}" height="1" fill="${escA(PHK[k].color)}"/>`; j = q; }
+    const phMk = `<rect class="pmk" x="${inW ? je - 0.5 : -9}" y="0" width="1" height="1" fill="${css('--text')}"/><rect class="phv" x="-9" y="0" width="1" height="1" fill="${css('--ccross')}" visibility="hidden"/>`;
+    const strip = PHASES.length ? `<div class="rph" title="Phases de marché : glisser pour parcourir les séances"><svg viewBox="0 0 ${S.n - 1} 1" preserveAspectRatio="none" aria-hidden="true">${phs}${phMk}</svg></div>` : '';
     const leg = P.top.map((t, i) => { const v = inW ? P.raw[i][je] : null, mu = repMute.has(t.key);
       return `<span class="rlg${t.lk ? ' lk' : ''}${t.on ? ' on' : ''}${mu ? ' mu' : ''}"><button type="button" class="rmu" data-repmute="${escA(t.key)}" aria-pressed="${!mu}" title="${escA((mu ? 'Afficher' : 'Masquer') + ' la courbe de ' + t.k)}"><i style="background:${escA(t.c || css('--faint'))}"></i></button>` +
         `<button type="button" class="rlb" data-actg="${escA(t.key)}" aria-pressed="${t.on}" title="${escA(t.k + (t.lk ? ' (recherche)' : '') + ' : ' + (t.on ? 'retour aux leaders actifs' : 'toutes ses actions dans le Classement (★ = leaders)'))}">${escH(t.k)} <b class="rlv">${v != null ? v : ''}</b></button></span>`; }).join('') +
       (repMute.size ? `<button type="button" class="amore" data-repunmute="1">Tout réafficher (${repMute.size} masquée${repMute.size > 1 ? 's' : ''})</button>` : '');
     const note = `${S.n} séances · moyenne ${AC.rep_chart_smooth} séances · ${vis.length} courbe${vis.length > 1 ? 's' : ''} · en couleur : les ${AC.rep_chart_groups} premiers, la recherche et le groupe choisi · légende : la pastille masque la courbe, le nom ouvre le groupe dans le Classement`;
     return `<div class="repch" data-repch="1">${hd}<span class="note">${escH(note)}</span><div class="hinfo rhn" aria-live="polite"></div>` +
-      (any ? `<div class="rcw"><div class="ry"><span>${mx}</span><span>${half}</span><span>0</span></div><div class="rcv" role="img" aria-label="${escA('Leaders actifs par groupe sur ' + S.n + ' séances ; toucher : choisir la séance')}">${svg}</div></div>` +
-      `<div class="rcx"><span>${escH(fd(S.L0))}</span><span class="rdt">${inW ? escH(fd(e)) : ''}</span><span>${escH(fd(S.L0 + S.n - 1))}</span></div>` : `<div class="note">Aucune courbe pour ce choix à cette séance.</div>`) +
+      (any ? `<div class="rcw"><div class="ry"><span>${mx}</span><span>${half}</span><span>0</span></div><div class="rcv" role="img" aria-label="${escA('Leaders actifs par groupe sur ' + S.n + ' séances ; toucher : choisir la séance')}">${svg}</div>${strip ? '<span></span>' + strip : ''}</div>` +
+      `<div class="rcx"><span>${escH(fd(S.L0))}</span><span class="rdt">${inW ? repDt(e) : ''}</span><span>${escH(fd(S.L0 + S.n - 1))}</span></div>` : `<div class="note">Aucune courbe pour ce choix à cette séance.</div>`) +
       `<div class="rleg">${leg}</div></div>`;
   }
   function repHit(ev, j) {                             // courbe la plus proche du pointeur à la séance j (index dans repPick), null sinon
@@ -3496,12 +3505,17 @@
       inf.innerHTML = t && k != null ? `<b>${escH(t.k)}</b> · ${escH(fmtDate(IND.dates[S.L0 + k], { day: 'numeric', month: 'short', year: '2-digit' }))} : <b>${P.raw[i][k]}</b> leader${P.raw[i][k] > 1 ? 's' : ''} actif${P.raw[i][k] > 1 ? 's' : ''}` : ''; }
   }
   let repHvJ = null;
+  function repDt(i) {                                  // date de la séance i et sa phase de marché (pastille + nom), sous le graphique
+    const d = IND.dates[i], k = phaseKeyAt(d);
+    return escH(fmtDate(d, { day: 'numeric', month: 'short', year: '2-digit' })) + (k ? `<i style="background:${escA(PHK[k].color)}"></i><span class="rpn">${escH(PHK[k].name)}</span>` : '');
+  }
   function repPeek(j) {                                // survol : réticule, date et valeurs de la légende seuls (j = null : retour à la séance marquée)
     const box = $('secRep'), S = repSer; if (!box || !S || !box.querySelector) return;
     const ch = box.querySelector('.repch .rcv'); if (!ch || !ch.querySelector) return;
     const P = repPick(S, actEnd()), hv = ch.querySelector('.rhv'), je = actEnd() - S.L0, k = j == null ? je : j, inW = k >= 0 && k < S.n; repHvJ = j;
     if (hv) { const x = j == null ? -10 : (j / (S.n - 1) * 600).toFixed(1); hv.setAttribute('x1', x); hv.setAttribute('x2', x); hv.setAttribute('visibility', j == null ? 'hidden' : 'visible'); }
-    const dt = box.querySelector('.repch .rdt'); if (dt) dt.textContent = inW ? fmtDate(IND.dates[S.L0 + k], { day: 'numeric', month: 'short', year: '2-digit' }) : '';
+    const dt = box.querySelector('.repch .rdt'); if (dt) dt.innerHTML = inW ? repDt(S.L0 + k) : '';
+    const pv = box.querySelector('.repch .rph .phv'); if (pv) { pv.setAttribute('x', j == null ? -9 : j - 0.5); pv.setAttribute('visibility', j == null ? 'hidden' : 'visible'); }
     box.querySelectorAll('.repch .rlv').forEach((b, i) => { b.textContent = inW && P.raw[i] && P.raw[i][k] != null ? P.raw[i][k] : ''; });
   }
   function repPeekDate(d) {                            // séance survolée ailleurs (graphique de l'action) → réticule d'« Évolution »
@@ -3511,7 +3525,7 @@
     const j = i - S.L0; repPeek(j >= 0 && j < S.n ? j : null);
   }
   function repDate(ev) {                               // séance sous le pointeur dans le graphique d'évolution (null hors du graphique)
-    const v = ev.target && ev.target.closest && ev.target.closest('.repch .rcv'), S = repSer; if (!v || typeof v.getBoundingClientRect !== 'function' || !S || !IND) return null;
+    const v = ev.target && ev.target.closest && ev.target.closest('.repch .rcv, .repch .rph'), S = repSer; if (!v || typeof v.getBoundingClientRect !== 'function' || !S || !IND) return null;
     const r = v.getBoundingClientRect(); if (!r.width) return null;
     const j = Math.max(0, Math.min(S.n - 1, Math.round((ev.clientX - r.left) / r.width * (S.n - 1))));
     return { d: IND.dates[S.L0 + j], j };
@@ -5239,8 +5253,25 @@
     const hh = heatAt(ev); heatInfo(hh); if (hh) repPeek(hh.j);
   };
   $('secRep').addEventListener('pointermove', repMove);
+  let repDrag = null;                                  // doigt posé sur « Évolution » ou sa frise : glisser = parcourir les séances
+  $('secRep').addEventListener('pointerdown', ev => {
+    if (ev.pointerType === 'mouse') return; const h = repDate(ev); if (!h) return;
+    repDrag = { el: ev.target.closest('.rcv, .rph'), x: ev.clientX, moved: false, d: h.d };
+    try { ev.target.setPointerCapture(ev.pointerId); } catch (x) { /* déjà relâché */ }
+    repPeek(h.j);
+  });
+  $('secRep').addEventListener('pointermove', ev => {
+    if (!repDrag || ev.pointerType === 'mouse') return; if (Math.abs(ev.clientX - repDrag.x) > 6) repDrag.moved = true;
+    const S = repSer, r = repDrag.el && repDrag.el.getBoundingClientRect ? repDrag.el.getBoundingClientRect() : null; if (!S || !r || !r.width) return;
+    const j = Math.max(0, Math.min(S.n - 1, Math.round((ev.clientX - r.left) / r.width * (S.n - 1)))); repDrag.d = IND.dates[S.L0 + j]; repPeek(j);
+  });
+  $('secRep').addEventListener('pointerup', ev => { if (!repDrag || ev.pointerType === 'mouse') return; const g = repDrag; repDrag = null;
+    if (g.moved) { repSkipClick = true; showDate(g.d); } });
+  $('secRep').addEventListener('pointercancel', () => { if (repDrag) { repDrag = null; repPeek(null); } });
+  let repSkipClick = false;                            // le clic qui suit un glisser au doigt ne rechoisit pas la séance
   $('secRep').addEventListener('pointerleave', () => { heatInfo(null); if (repHover) { repHover = false; } repPeek(null); repHi(null); });
   const actOnClick = e => {        // Leaders actifs et bloc Répartition : un groupe = toutes ses actions ; un point du graphique = sa séance
+    if (repSkipClick) { repSkipClick = false; if (repDate(e)) return; }
     const rd = repDate(e) || heatAt(e); if (rd) { repHover = false; showDate(rd.d); return; }
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.repfold != null) { repOpen = !repOpen; foldSet('rep', repOpen); renderSecKpis(); return; }
