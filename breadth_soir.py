@@ -32,25 +32,27 @@ class Stale(Exception):
 
 
 def snapshot(items):
-    """{ticker: (clôture, volume, clôture de la veille)} des actions ordinaires du relevé (mêmes règles que le T2108)."""
+    """{ticker: (clôture, volume, clôture de la veille, ouverture, plus haut, plus bas)} des actions ordinaires du relevé (mêmes
+    règles que le T2108) ; les trois dernières servent aux bougies de l'onglet Secteurs (fetch_industries.py --soir)."""
     from fetch_tv_breadth import SCAN_COLS, common
     out = {}
     for d in items:
         r = dict(zip(SCAN_COLS, d))
         if common(r) and None not in (r.get("name"), r.get("close"), r.get("close[1]"), r.get("volume")) and r["close[1]"] > 0:
-            out[r["name"]] = (r["close"], r["volume"], r["close[1]"])
+            out[r["name"]] = (r["close"], r["volume"], r["close[1]"], r.get("open"), r.get("high"), r.get("low"))
     return out
 
 
-def provisional(day, snap, dates, history, universe, splits):
-    """{up25m, down25m, up25q, down25q, t2108, n} de la séance `day` ; Stale si le cache n'est pas à la veille."""
+def merge(day, snap, dates, history, universe):
+    """(séance `day` au format du cache {ticker: [clôture, volume(, ouverture, plus haut, plus bas)]}, {ticker: ratio des splits
+    du jour}) ; Stale si le cache n'est pas à la veille. Commun au breadth et à l'onglet Secteurs (fetch_industries.py --soir)."""
     if not dates or dates[-1] >= day:
         raise Stale(f"cache Polygon déjà à la séance {dates[-1] if dates else '—'} (rien à compléter pour {day})")
     prev = history[dates[-1]]
     pairs = [t for t in snap if t in universe and t in prev and prev[t][0] and prev[t][0] > 0]
     today, today_splits, match = {}, {}, 0
     for t in pairs:
-        c, v, c1 = snap[t]
+        c, v, c1, *ohl = snap[t]
         r = prev[t][0] / c1                       # dernière clôture en cache ÷ clôture de la veille TradingView
         if abs(r - 1) <= CFG["match_tol"]:
             match += 1
@@ -58,16 +60,23 @@ def provisional(day, snap, dates, history, universe, splits):
             today_splits[t] = r                   # split du jour : TradingView a déjà ajusté la veille
         else:
             continue                              # veilles incohérentes entre les deux sources : titre ignoré
-        today[t] = [c, v]
+        today[t] = [c, v, *ohl]
     for t in snap:                                # pas de clôture la veille en cache (suspension…) : gardé, comme Polygon
         if t in universe and t not in today and t not in pairs:
-            today[t] = [snap[t][0], snap[t][1]]
+            today[t] = [snap[t][0], snap[t][1], *snap[t][3:]]
     if not pairs or match < CFG["min_match"] * len(pairs):
         raise Stale(f"dernière séance du cache ({dates[-1]}) différente de la veille de {day} : {match} clôtures "
                     f"identiques sur {len(pairs)} (minimum {CFG['min_match']:.0%})")
     active = sum(1 for t in prev if t in universe and prev[t][0])
     if len(today) < CFG["min_coverage"] * active:
         raise Stale(f"{len(today)} titres retrouvés sur TradingView pour {active} cotés la veille (minimum {CFG['min_coverage']:.0%})")
+    return today, today_splits
+
+
+def provisional(day, snap, dates, history, universe, splits):
+    """{up25m, down25m, up25q, down25q, t2108, n} de la séance `day` ; Stale si le cache n'est pas à la veille."""
+    today, today_splits = merge(day, snap, dates, history, universe)
+    prev = history[dates[-1]]
     win = dates[-bo.QUARTER:]                     # fenêtre la plus longue (trimestre) : la séance du jour a l'indice QUARTER
     sp = {d: dict(splits.get(d, {})) for d in win}
     sp[day] = today_splits

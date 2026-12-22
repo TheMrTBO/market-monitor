@@ -4,6 +4,9 @@
 Classification : secteur du scanner public TradingView (sans compte ni clé) ; groupe = config/groups.toml à la place de son
 industrie depuis le 10/11/2026 (regroup : liste validée, sinon groupe provisoire, colonne ga de tickers_data.js).
 Clôtures : historique Polygon du cache (fetch_history.py, lancé avant par le workflow), ajustées des splits comme breadth_own.py.
+Le soir (--soir, postmarket.yml, 22/12/2026) : la séance du jour, que Polygon ne publie que dans la nuit, est ajoutée au cache avec
+les cours du screener TradingView (breadth_soir.merge) ; mêmes calculs, payload marqué prov = true. Elle est gardée tant que le
+cache Polygon n'a pas la séance, puis recalculée depuis Polygon (marque retirée).
 Actions retenues : filtres de config/industries.toml (sous-type, bourses, prix, volume moyen, capitalisation).
 Indice d'un secteur / d'une industrie (équipondéré par action) : base 100, puis × (1 + moyenne des variations du jour des
 titres cotés la veille et le jour, chacune plafonnée à ±daily_return_clip). La composition est celle du jour du calcul.
@@ -491,28 +494,83 @@ def write(payload, files, tk=None):
         TICKERS_OUT.write_text("window.TICKERS = " + json.dumps(tk, separators=(",", ":"), ensure_ascii=False) + ";\n")
 
 
+def published(path=None):
+    """(dernière séance, provisoire ?) de industries_data.js publié ; (None, False) s'il manque ou est illisible."""
+    try:
+        text = Path(path or OUT).read_text()
+        d = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+        return d["asof"], bool(d.get("prov"))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, False
+
+
+def needed():
+    """Séance du dernier relevé TradingView plus récente que celle publiée (postmarket.yml : sinon, rien à calculer le soir)."""
+    from fetch_tv_breadth import OUT as TV_OUT, load_existing
+    days, (asof, _) = sorted(load_existing(TV_OUT)), published()
+    return bool(days) and asof is not None and days[-1] > asof
+
+
+def add_evening(dates, history, universe, splits):
+    """(dates, history, splits) complétés de la séance du jour relevée sur TradingView ; None si rien à ajouter (motif affiché)."""
+    from datetime import datetime, timezone
+    import breadth_soir as bs
+    import fetch_tv_breadth as tb
+    items = tb.screener()
+    day, res = tb.measure(items, datetime.now(timezone.utc))
+    if day is None:
+        print(f"Secteurs du soir : rien à calculer ({res}).")
+        return None
+    if (published()[0] or "") >= day:
+        print(f"Secteurs du soir : séance {day} déjà publiée.")
+        return None
+    try:
+        today, today_splits = bs.merge(day, bs.snapshot(items), dates, history, universe)
+    except bs.Stale as e:
+        print(f"::warning::Secteurs du soir impossible : {e}. La séance attendra le calcul Polygon de la nuit.")
+        return None
+    return dates + [day], {**history, day: today}, {**splits, day: today_splits}
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rescan", action="store_true", help="réinterroger TradingView même si la séance est déjà publiée")
+    ap.add_argument("--soir", action="store_true", help="ajouter la séance du jour, provisoire (cours TradingView)")
+    ap.add_argument("--needed", action="store_true", help="écrit needed=true|false (sortie GitHub Actions) et s'arrête")
     args = ap.parse_args()
+    if args.needed:
+        print(f"needed={'true' if needed() else 'false'}")
+        return
     import fetch_data as fd                       # importe requests : seulement si on exécute le calcul
     import fetch_history as fh
     dates, history = fh.load_history()
-    dates = dates[-CFG["output"]["sessions"]:]    # le cache peut être plus long (breadth maison) : fenêtre de la vue TradingView
-    need = TI["long"] + TI["delta"]               # un TI65 aujourd'hui et il y a `delta` séances (colonne Δ)
-    if len(dates) < need:
-        sys.exit(f"Historique insuffisant : {len(dates)} séances en cache (minimum {need}). Lance python fetch_history.py.")
+    asof, prov = published()
+    if not args.soir and prov and dates and asof > dates[-1]:   # Polygon n'a pas encore la séance : celle du soir reste publiée
+        print(f"Séance {asof} provisoire gardée (cache Polygon : {dates[-1]}).")
+        return
     try:
         universe = set(json.loads(fd.UNIVERSE_FILE.read_text())["tickers"])
     except (OSError, ValueError, KeyError):
         sys.exit("Univers introuvable (cache/universe.json) : lance python fetch_history.py.")
-    close, vol, ohlc = series(dates, history, universe, fh.load_splits_file())
+    splits = fh.load_splits_file()
+    if args.soir:
+        got = add_evening(dates, history, universe, splits)
+        if got is None:
+            return
+        dates, history, splits = got
+    dates = dates[-CFG["output"]["sessions"]:]    # le cache peut être plus long (breadth maison) : fenêtre de la vue TradingView
+    need = TI["long"] + TI["delta"]               # un TI65 aujourd'hui et il y a `delta` séances (colonne Δ)
+    if len(dates) < need:
+        sys.exit(f"Historique insuffisant : {len(dates)} séances en cache (minimum {need}). Lance python fetch_history.py.")
+    close, vol, ohlc = series(dates, history, universe, splits)
     tv, scan, fallback = composition(dates[-1], *((None, None) if args.rescan else published_universe()))
     tv = regroup(tv, load_descriptions())          # groupes de config/groups.toml à la place des industries TradingView
     members = select(tv, close, vol)
     payload, files = compute(dates, close, vol, members, ohlc=ohlc)
     payload["comp"] = {"asof": scan, "fallback": fallback}     # date de la composition (secours si TradingView a échoué)
+    if args.soir:
+        payload["prov"] = True                     # séance du jour sur les cours TradingView, jusqu'au calcul Polygon
     extra_files, extra_names = extras(dates, close, vol, ohlc, tv, members)
     files.update(extra_files)
     tk = tickers(dates, close, vol, tv, members, scan, fallback, extra_names, ohlc)

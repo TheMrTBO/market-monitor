@@ -80,7 +80,7 @@ def front_config():
         "colors": d["colors"], "chart_nine": d["chart_nine"], "ticker_popup": d["ticker_popup"],
         "etf_themes": {**{k: load("etf_themes")[k] for k in ("label", "tip", "row_label", "row_max")}, "file": step("etf_themes")["output"]},
         "sectors": {"groups": d["sectors"]["groups"], "views": d["sectors"]["views"], "group_tips": d["sectors"]["group_tips"],
-                    "kpis": d["sectors"]["kpis"], "rrg": d["sectors"]["rrg"], "actifs": d["sectors"]["actifs"], "map": d["sectors"]["map"], "now": d["sectors"]["now"],
+                    "kpis": d["sectors"]["kpis"], "rrg": d["sectors"]["rrg"], "actifs": d["sectors"]["actifs"], "map": d["sectors"]["map"], "now": d["sectors"]["now"], "seance": d["sectors"]["seance"],
                     "breakouts": load("sources")["tv_breadth"]["breakouts"],
                     "labels": {e["symbol"]: e["label"] for e in sectors()}},
         "groups": {k: load("groups")["auto"][k] for k in ("mark", "tip")},
@@ -241,6 +241,10 @@ def check():
             and set(mp.get("zones", {})) == zk and all(mp["zones"].values()) and set(mp.get("zone_notes", {})) == zk and mp.get("tip")):
         errors.append("display.sectors.map : shown (booléen), label, 0 < x_hot < 100, 0 < y_max ≤ 100, trail entier de 2 à 21, y_scale (log et y_log_k / sqrt / linear), y_ticks, titres d'axes, read_hint, time_sessions de 10 à industries.output.sessions, time_label, side_share 40-75, map_min et zone_min 200-1200, grow_max 0-1000, zones et zone_notes "
                       "(reveil, lasting, trend, calm) et tip attendus")
+    se = load("display")["sectors"].get("seance", {})
+    if not (all(se.get(k) for k in ("late", "late_more", "late_open", "late_wait", "late_tag", "prov", "prov_more", "prov_tag"))
+            and "{asof}" in se["late"] and "{day}" in se["late_more"] and "{asof}" in se["late_tag"] and "{asof}" in se["prov"]):
+        errors.append("display.sectors.seance : textes late*, prov* attendus, avec {asof} (late, late_tag, prov) et {day} (late_more)")
     bd = mp.get("board", {})
     if not (bd.get("label") and bd.get("copy_tip") and "{z}" in bd.get("copy_zone_tip", "") and bd.get("neuf_label") and set(bd.get("notes", {})) == {"neuf", "other"} and all(bd["notes"].values()) and bd.get("other_label")
             and isinstance(bd.get("other_max"), int) and bd["other_max"] >= 1 and isinstance(bd.get("dots_max"), int) and bd["dots_max"] >= 1

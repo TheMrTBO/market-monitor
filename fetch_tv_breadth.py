@@ -47,7 +47,7 @@ COLUMNS = ["date", "t2108", "n", "up4", "down4"]   # n = actions avec clôture e
 # kind = s (action ordinaire), d (ADR), e (ETF ou autre fonds) ; ep = EP probable du soir (1 / 0, None sans moyenne de volume)
 BO_COLUMNS = ["ticker", "pct", "volume", "vol_ratio", "dvol", "pos", "rr", "rp", "w", "kind", "ep"]
 SCAN_COLS = ["close", f"SMA{CFG['sma']}", "subtype", "time", "current_session", "close[1]", "volume", "volume[1]", "name", "type", "exchange",
-             "high", "low", "high[1]", "low[1]", "ADR", "Perf.W", f"average_volume_{BO['ep_avg_sessions']}d_calc", "market_cap_basic"]
+             "high", "low", "high[1]", "low[1]", "ADR", "Perf.W", f"average_volume_{BO['ep_avg_sessions']}d_calc", "market_cap_basic", "open"]
 
 
 def load_existing(path):

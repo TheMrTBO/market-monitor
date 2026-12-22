@@ -276,6 +276,80 @@ except SystemExit:
 check("scanner : liste tronquée (limite atteinte) refusée, fichiers non modifiés", truncated)
 del sys.modules["fetch_postmarket"]
 
+# séance du soir (--soir, 22/12/2026) : cours TradingView ajoutés au cache Polygon, mêmes résultats que Polygon ; gardée tant que
+# le cache n'a pas la séance, puis recalculée (marque prov retirée)
+def soir_test():
+    import random
+    import types as _t
+    from datetime import timedelta
+    sys.modules.setdefault("requests", _t.ModuleType("requests"))
+    import breadth_soir as bs, fetch_data as fd, fetch_history as fh, fetch_tv_breadth as tb
+    rng, N = random.Random(1), 90
+    ds, d0 = [], date(2026, 6, 1)
+    while len(ds) < N:
+        if d0.weekday() < 5:
+            ds.append(d0.isoformat())
+        d0 += timedelta(days=1)
+    names = [f"S{i:02d}" for i in range(30)]
+    hist, px = {x: {} for x in ds}, {t: 20.0 for t in names}
+    for x in ds:
+        for i, t in enumerate(names):
+            px[t] *= 1 + rng.uniform(-.04, .04) + (.012 if i % 3 == 0 else 0)
+            c = round(px[t], 4)
+            hist[x][t] = [c, 2_000_000 + 1000 * rng.randrange(900), round(c * .99, 4), round(c * 1.02, 4), round(c * .97, 4)]
+    D, cached = ds[-1], ds[:-1]
+    comp_rows = [{"name": t, "description": t, "exchange": "NYSE", "subtype": "common", "sector": "Tech", "industry": f"I{i % 3}",
+                  "market_cap_basic": 5e9, "float_shares_outstanding": 1e8} for i, t in enumerate(names)]
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        keep = {(m, k): getattr(m, k) for m, k in ((fi, "OUT"), (fi, "TICKERS_OUT"), (fi, "FOLDER"), (fi, "DESCRIPTIONS"), (fi, "scan_tradingview"),
+                (tb, "OUT"), (tb, "screener"), (tb, "measure"), (fd, "UNIVERSE_FILE"), (fh, "load_history"), (fh, "load_splits_file"))}
+        argv = sys.argv
+        try:
+            fi.OUT, fi.TICKERS_OUT, fi.FOLDER, fi.DESCRIPTIONS = tmp / "industries_data.js", tmp / "tickers_data.js", tmp / "industries", tmp / "x.json"
+            tb.OUT, fd.UNIVERSE_FILE = tmp / "tv.js", tmp / "u.json"
+            fd.UNIVERSE_FILE.write_text(json.dumps({"tickers": names}))
+            fi.scan_tradingview = lambda: comp_rows
+            fh.load_history, fh.load_splits_file = lambda: (list(cached), {x: hist[x] for x in cached}), lambda: {}
+            prev = hist[ds[-2]]
+            tb.screener = lambda: [[{"name": t, "close": r[0], "volume": r[1], "open": r[2], "high": r[3], "low": r[4], "close[1]": prev[t][0],
+                                     "subtype": tb.CFG["subtype"], "type": tb.CFG["type"], "exchange": tb.CFG["exchanges"][0]}.get(k) for k in tb.SCAN_COLS]
+                                   for t, r in hist[D].items()]
+            tb.measure = lambda items, now: (D, (50, 30, 1, 1))
+            tb.write_js([[D, 41.0, 5000, 7, 3]], None, tb.OUT)
+            run = lambda *a: (setattr(sys, "argv", ["x", *a]), fi.main())
+            read = lambda: json.loads(fi.OUT.read_text().split("=", 1)[1].strip().rstrip(";"))
+            run()
+            check("soir : séance de la veille publiée, calcul nécessaire", read()["asof"] == ds[-2] and fi.needed())
+            run("--soir")
+            ev = read()
+            stocks = {p.name: p.read_text() for p in fi.FOLDER.glob("*.js")}
+            check("soir : séance du jour, marquée provisoire, plus rien à calculer", ev["asof"] == D and ev.get("prov") is True and not fi.needed())
+            before = fi.OUT.read_text()
+            run()
+            check("soir : mise à jour avant Polygon, séance provisoire gardée", fi.OUT.read_text() == before)
+            run("--soir")
+            check("soir : second passage, fichier identique", fi.OUT.read_text() == before)
+            cached.append(D)
+            run()
+            mo = read()
+            check("nuit : recalcul Polygon, marque retirée", mo["asof"] == D and "prov" not in mo)
+            ev.pop("prov")
+            check("soir = nuit à cours égaux (leaders, indices, TI65, bougies)", ev == mo and len(mo["leaders"]["days"][-1]) > 0
+                  and stocks == {p.name: p.read_text() for p in fi.FOLDER.glob("*.js")})
+            del cached[-2:]                                       # cache en retard d'une séance : refus, rien n'est écrit
+            tb.measure = lambda items, now: ("2099-01-02", (50, 30, 1, 1))
+            before = fi.OUT.read_text()
+            run("--soir")
+            check("soir : cache pas à la veille, rien n'est écrit", fi.OUT.read_text() == before)
+        finally:
+            sys.argv = argv
+            for (m, k), v in keep.items():
+                setattr(m, k, v)
+
+
+soir_test()
+
 # groupes de l'onglet Secteurs (config/groups.toml, 10/11/2026) : liste validée, puis description, puis groupe le plus fréquent
 # de l'industrie TradingView, puis industrie TradingView ; idempotent (relecture de la composition publiée)
 import re as _re

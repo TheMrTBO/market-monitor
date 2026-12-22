@@ -131,7 +131,7 @@ check("9M +4 % : % du jour, volume, volume ÷ veille, volume en dollars ; repèr
       and bo[3] == ["AAA", 4.0, 9_000_000, 1.8, 93_600_000, None, None, None, None, "s", None])
 check("9M +4 % : type du titre (s action, d ADR, e ETF)", {x[0]: x[9] for x in bo} == {"EEE": "s", "DRX": "d", "ETX": "e", "AAA": "s"})
 # repères (31/10/2026) : colonnes high, low, high[1], low[1], ADR, Perf.W ajoutées en fin de SCAN_COLS
-assert tb.SCAN_COLS[-8:-2] == ["high", "low", "high[1]", "low[1]", "ADR", "Perf.W"], "ordre des colonnes du test"
+assert tb.SCAN_COLS[-9:-3] == ["high", "low", "high[1]", "low[1]", "ADR", "Perf.W"], "ordre des colonnes du test"
 mk = lambda name, c, h, l, h1, l1, adr, w: [c, 10, "common", BAR_1019, P, 10.0, 20_000_000, 10_000_000, name, None, None, h, l, h1, l1, adr, w]
 # KKK : clôture 11,9 dans 10,2-12,0 → 94 % ; range 1,8 ÷ ADR 0,9 = 2,0 ; (12/10,2−1) ÷ (10,5/10−1) = 3,53 ; semaine +8,26 %
 marked = tb.breakouts([mk("KKK", 11.9, 12.0, 10.2, 10.5, 10.0, 0.9, 8.26),

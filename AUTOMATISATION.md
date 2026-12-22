@@ -38,6 +38,8 @@ attend la fin du premier (groupe `concurrency: market-monitor`) ou apparaît « 
 Réglages communs : en-têtes `Authorization: Bearer <jeton>`, `Accept: application/vnd.github+json`,
 `X-GitHub-Api-Version: 2022-11-28`, `Content-Type: application/json` ; corps `{"ref":"main"}` ; réponse attendue **204** ; notification en cas d'échec activée.
 Hors fenêtre (ex. samedi soir), `fetch_postmarket.py` ne fait rien : pas de commit.
+Depuis le 22/12/2026, ce workflow calcule aussi une fois par soir l'onglet Secteurs (séance provisoire, `fetch_industries.py --soir`) ;
+aucun créneau à changer dans cron-job.org.
 **Relevés en séance** (05/11/2026) : heures dans `config/intraday.toml` (New York) ; `fetch_intraday.py` choisit le relevé dû et
 ne fait rien hors des relevés, ni pour un relevé déjà pris (pas de requête, pas de commit). Essai manuel en séance : Actions >
 « Relevés en séance » > Run workflow, champ `slot` = `10:00`, `12:00` ou `15:30`. Changer une heure : `config/intraday.toml` +
