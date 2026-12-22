@@ -38,7 +38,7 @@ récupérées par des workflows GitHub Actions déclenchés par **cron-job.org**
 | `industries_data.js`, `tickers_data.js`, `industries/` | Données publiées **sans être commitées** (ignorées par `.gitignore` depuis le 20/10/2026 : ~2,7 Mo d'historique Git par séance) ; `industries/*.js` : `window.TV_STOCKS[<fichier>]`. Gardées entre deux passages par le cache Actions `generes-`, secours = site publié (`generated.py`). En local : `python generated.py fetch`. |
 | `stockbee_dashboard.html` | **Tout le front** (HTML + CSS + JS, canvas, aucune librairie) ; ~3 100 lignes, découpage prévu (phase 4). |
 | `.github/workflows/update.yml` | Mise à jour complète + publication. |
-| `.github/workflows/postmarket.yml` | Scan post-market seul + publication si changement. |
+| `.github/workflows/postmarket.yml` | Scan post-market + calculs du soir (breadth, et onglet Secteurs depuis le 22/12/2026) + publication si changement. |
 | `.github/workflows/short.yml` | Short interest seul (12:17 UTC, lun-sam) + publication si changement. |
 | `.github/workflows/intraday.yml` | Relevés en séance seuls (créneaux de `[workflows.intraday]`, lun-ven) + publication si changement ; `workflow_dispatch` avec `slot` facultatif (essai manuel). |
 | `.github/workflows/ci.yml` | Tests sur chaque pull request. |
@@ -51,7 +51,7 @@ récupérées par des workflows GitHub Actions déclenchés par **cron-job.org**
 cron-job.org (heure exacte, UTC)  ─┐            créneaux `schedule` GitHub (secours, souvent en retard)
                                    ▼                         │
   workflow_dispatch → update.yml : fetch_history.py, fetch_descriptions.py → update_all.py (étapes de config/sources.toml) ─┐
-                    → postmarket.yml : fetch_postmarket.py, fetch_tv_breadth.py, breadth_soir.py ────┤
+                    → postmarket.yml : fetch_postmarket.py, fetch_tv_breadth.py, breadth_soir.py, fetch_industries.py --soir ────┤
                     → intraday.yml : fetch_intraday.py (en séance ; cache `historique-` en lecture seule ; intraday_data.js seul, hors historique) ─┤
                       (breadth_soir : seulement si la séance manque ; cache `historique-` de update.yml restauré en lecture seule)
                                                                                                       ▼
@@ -260,7 +260,15 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
   du pre-market US = 04:00 à New York = **08:00 UTC** (heure d'été US) ou 09:00 UTC (hiver US), soit 10:00 à Paris, mais 09:00
   à Paris entre le changement d'heure européen et l'américain (fin octobre → 1er dimanche de novembre ; 2e → dernier dimanche
   de mars). Les créneaux cron-job.org sont en **UTC** (vérifié sur les heures des commits) : ils ne bougent pas aux
-  changements d'heure. Le soir, la vue TradingView montre la veille (alerte « séance … pas encore publiée » dans l'onglet).
+  changements d'heure. En décembre 2026, la séance est prise dès le passage de 01:17 UTC.
+- **Onglet Secteurs le soir** (22/12/2026, exception au gel à la demande de l'utilisateur) : dès la clôture (≈ 22 h 20 à Paris), `postmarket.yml`
+  lance `fetch_industries.py --soir` : cache Polygon jusqu'à la veille + cours TradingView du jour (`breadth_soir.merge`, partagé avec le
+  breadth), mêmes calculs, `prov: true` dans `industries_data.js`. Fichiers repassés par le cache `generes-` ; `update.yml` garde cette séance
+  tant que Polygon ne l'a pas, puis la recalcule (marque retirée). Échec ou contrôle refusé : la veille reste publiée. Écart mesuré
+  sur la séance du 21/12/2026 (cours TradingView relevés le lendemain) : mêmes 209 leaders, TI65, 9M ; 98,8 % des clôtures à ±0,1 %.
+- **Séance réellement affichée** (22/12/2026) : `secSeance` compare le jour demandé (« Stats du » ou dernière séance du site) à celui des données ;
+  bandeau `#secWarn` en tête de l'onglet et rappel dans la Répartition et le Classement (`secTag`) : données de la veille, ou séance
+  provisoire. Textes : `display.toml [sectors.seance]`. Avant, un jour choisi sans données montrait la veille sans le dire.
 - **Audit de l'onglet Secteurs** (31/10/2026, à la demande de l'utilisateur ; tests hors dépôt 2008-2025) : 4 cases par défaut
   (`tiles = ["ind", "rot", "bo9", "t9"]` : Industries TI65 > 1, Rotation, **9M à regarder** = bougies fortes pas étendues de la
   liste 9M de la séance (`boCountAt`), **Thèmes 9M** = industries à `nine_min` titres et `nine_share` % en 9M sur `nine_window`

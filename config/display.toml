@@ -419,6 +419,19 @@ default_view_in = "all"       # vue dans un secteur ou une industrie (peu de mem
 folded = true
 shown = true                  # retirée le 27/10/2026 (aucune avance mesurée, tests 13-14), remise le 03/11/2026 à la demande de l'utilisateur, en fin d'onglet ; false = la retirer
 
+[sectors.seance]
+# Séance réellement affichée dans l'onglet Secteurs (demande de l'utilisateur du 22/12/2026 : le jour choisi pouvait montrer les
+# données de la veille sans le dire). Bandeau en tête de l'onglet, rappel dans la Répartition et le Classement.
+# {day} = séance demandée, {asof} = séance des données affichées
+late = "Données du {asof}"
+late_more = "séance du {day} pas encore disponible"
+late_open = "Séance en cours : elle s'affichera ici le soir, après la clôture."
+late_wait = "Elle s'affiche en général dans l'heure qui suit la clôture, sinon dans la nuit."
+late_tag = "⚠ données du {asof}, pas du {day}"
+prov = "Séance du {asof} provisoire"
+prov_more = "Cours TradingView du soir ; recalculée dans la nuit sur les cours Polygon, quelques leaders ou TI65 peuvent changer."
+prov_tag = "provisoire"
+
 [sectors.actifs]
 # Bloc « Groupes actifs » et niveau « Leaders actifs » de la vue TradingView (refonte du 27/10/2026, exception au gel accordée le
 # 27/10/2026 à la demande de l'utilisateur). Leaders et signaux calculés par fetch_industries.py (config/industries.toml [leaders]).

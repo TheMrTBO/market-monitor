@@ -841,6 +841,8 @@
   .phbar { --phc: var(--faint); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; align-items: start;
     background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--phc); border-radius: var(--r); padding: 10px 14px; margin: 10px 0 0; font-size: 12.5px; }
   .phbar[hidden] { display: none; }
+  .intra.secwarn { margin: 0 0 var(--blk); } .secwarn.late { border-style: solid; background: color-mix(in srgb, var(--warn) 16%, var(--panel)); font-size: 13.5px; } .secwarn b { color: var(--warn); }
+  .sectag { color: var(--warn); font-weight: 600; }
   .phbar.intra { border-style: dashed; border-color: var(--warn); border-left: 4px solid var(--phc); }   /* phase provisoire (séance en cours) */
   /* séance en cours (relevés en séance, 05/11/2026) : bandeau orange en pointillés au-dessus de la phase ; source « en séance » des cases */
   .intra { background: color-mix(in srgb, var(--warn) 7%, var(--panel)); border: 1px dashed var(--warn); border-radius: var(--r); padding: 8px 14px; margin: 10px 0 0; font-size: 12.5px; }
@@ -883,7 +885,7 @@
   /* mobile : bandeau compact (phase et setups) ; un toucher déplie l'état de fond, la jauge, la précision et le signal (mémorisé : mm.phase) */
   @media (max-width: 640px) {
     .phbar { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 8px 12px 0; padding: 9px 12px; cursor: pointer; }
-    .intra { margin: 8px 12px 0; padding: 8px 12px; } .intra .irel { margin-left: 0; flex-basis: 100%; }
+    .intra { margin: 8px 12px 0; padding: 8px 12px; } .intra.secwarn { margin: 0 12px var(--blk); } .intra .irel { margin-left: 0; flex-basis: 100%; }
     .phbar .phset-c { grid-column: auto; }
     .phbar .phname { font-size: 17px; } .phbar .phset { font-size: 16px; }
     .phcar { display: inline; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 500; }
@@ -1189,6 +1191,7 @@
 
   <div id="view-sec" hidden>
     <div id="dslot-sec"></div>
+    <section class="intra secwarn" id="secWarn" role="status" hidden></section>   <!-- séance réellement affichée : veille ou provisoire (22/12/2026) -->
     <!-- haut de page (retour UX du 27/10/2026) : les cases, point d'ancrage, toujours visibles ; puis la frise des phases en
          séparateur net (titre de la phase, séance, bande) entre le contexte et ce qui en découle ; les blocs dessous se replient -->
     <div class="kpis secstrip" id="secKpis" role="group" aria-label="Résumé de la séance (vue TradingView)" hidden></div>
@@ -2830,7 +2833,7 @@
     // du classement du jour ; ?v= de la page (bouton « Actualiser ») en plus
     const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null;
     const el = document.createElement('script');
-    el.src = `${TIC.folder}/${encodeURIComponent(ind.f)}.js?v=${IND.asof.replace(/-/g, '')}${m ? m[1] : ''}`;
+    el.src = `${TIC.folder}/${encodeURIComponent(ind.f)}.js?v=${IND.asof.replace(/-/g, '')}${IND.prov ? 'p' : ''}${m ? m[1] : ''}`;
     const wake = () => { const w = tvWaiters.get(ind.f) || new Set(); tvWaiters.delete(ind.f); w.forEach(fn => fn()); };
     el.onload = () => { tvLoading.delete(ind.f); if (!(window.TV_STOCKS && window.TV_STOCKS[ind.f])) tvFailed.add(ind.f); wake(); };
     el.onerror = () => { tvLoading.delete(ind.f); tvFailed.add(ind.f); wake(); };
@@ -3589,7 +3592,7 @@
     const box = $('secRep'); if (!box) return;
     const R = IND && secView === 'tv' ? repAt(e) : null; box.hidden = !R || !R.n; if (box.hidden) { box.innerHTML = ''; return; }
     const head = `<div class="ahead">${dragH('rep')}<button type="button" class="foldh" data-repfold="1" aria-expanded="${repOpen}"><span class="car">${repOpen ? '▾' : '▸'}</span><b>${escH(AC.rep_label)}</b></button>` +
-      `<span class="fsum">· ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })} · ${R.n} leaders actifs · ${R.g} groupes</span>${tipI('act:rep', AC.rep_label)}</div>`;
+      `<span class="fsum">· ${secTag()}${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })} · ${R.n} leaders actifs · ${R.g} groupes</span>${tipI('act:rep', AC.rep_label)}</div>`;
     box.classList.toggle('folded', !repOpen);
     box.innerHTML = head + (repOpen ? `<div class="repcols">${repBars(e)}</div>${repHeat(e)}` : '');
   }
@@ -5054,7 +5057,25 @@
   });
   $('secKpis').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.sk) { e.preventDefault(); e.target.click(); } });
 
+  // Séance demandée (« Stats du », sinon la dernière connue du site) contre séance des données de l'onglet (22/12/2026) :
+  // late = le jour demandé n'est pas encore là, les chiffres sont d'une séance d'avant ; prov = séance du soir (cours TradingView)
+  function secSeance() {
+    const src = secView === 'etf' ? SEC : IND; if (!src) return null;
+    const S = sbDates(), asof = src.asof, last = S.length ? S[S.length - 1] : asof;
+    const want = pinned || (SEC && SEC.asof > last ? SEC.asof : last), late = want > asof;
+    const D = f => ({ day: fmtDate(want, f), asof: fmtDate(asof, f) });
+    return { late, want, asof, prov: !late && !!src.prov && want === asof, long: D({ weekday: 'long', day: 'numeric', month: 'long' }), short: D({ day: 'numeric', month: 'short' }) };
+  }
+  const SEA = CFG.sectors.seance;
+  const secTag = () => { const q = secSeance(); return !q || !(q.late || q.prov) ? '' : `<span class="sectag">${escH(tpl(q.late ? SEA.late_tag : SEA.prov_tag, q.short))}</span> · `; };
+  function renderSecWarn() {
+    const q = secSeance(), el = $('secWarn'), on = !!q && (q.late || q.prov); el.hidden = !on; if (!on) { el.innerHTML = ''; return; }
+    el.classList.toggle('late', q.late);
+    el.innerHTML = q.late ? `<b>⚠ ${escH(tpl(SEA.late, q.long))}</b> · ${escH(tpl(SEA.late_more, q.long))}. ${escH(q.want === INTRA_D ? SEA.late_open : SEA.late_wait)}`
+      : `<b>${escH(tpl(SEA.prov, q.long))}</b> · ${escH(SEA.prov_more)}`;
+  }
   function renderSectors() {
+    renderSecWarn();
     const body = $('secRows');
     if (secView !== 'tv' || tvNav.lvl !== 'ind') skEntries = false;   // filtre « entrées » propre au niveau industries
     renderSecView();
@@ -5159,9 +5180,9 @@
     const unit = { etf: 'ETF classés', sec: 'secteurs classés', ind: 'groupes classés', stk: 'actions classées', act: D.mem ? `actions de ${D.mem.k} (★ ${D.items.filter(x => x.lead).length} leaders)` : 'leaders actifs', bo: 'titres' }[D.kind];
     $('secMeta').textContent = D.kind === 'bo' ? `${BOC.short_label} du ${fmtDate(D.day)} · ${secRows.length} ${unit} · graphiques jusqu'au ${fmtDate(D.dates[secBuiltEnd], { day: 'numeric', month: 'short' })}`
       : `${fmtDate(D.dates[secBuiltEnd])} · ${nRanked} ${unit}${short ? ` · ${short} sans rang` : ''}`;
-    const late = secView === 'tv' && !pinned && SEC && IND && IND.asof < SEC.asof;   // séance des ETF plus récente que celle de TradingView
-    $('secMeta').classList.toggle('late', !!late);
-    if (late) $('secMeta').innerHTML = `<span class="neg" title="Les actions viennent de l'historique Polygon (plan gratuit), publié le lendemain matin de la séance">⚠ séance du ${fmtDate(SEC.asof, { day: 'numeric', month: 'short' })} pas encore publiée</span> · ` + escH($('secMeta').textContent);
+    const tag = D.kind === 'bo' ? '' : secTag();       // liste 9M : sa propre date, déjà écrite
+    $('secMeta').classList.toggle('late', !!tag);
+    if (tag) $('secMeta').innerHTML = tag + escH($('secMeta').textContent);
     const sel = body.querySelector && body.querySelector('tr.sel');
     const lblOf = new Map(sorted.map(r => [r.x.s, r.x.lbl || r.x.s]));
     detNavSync('sec', sorted.map(r => r.x.s), secSel, { etf: 'ETF', sec: 'Secteur', ind: 'Groupe', stk: 'Titre', act: 'Titre' }[D.kind], s => lblOf.get(s) || s);

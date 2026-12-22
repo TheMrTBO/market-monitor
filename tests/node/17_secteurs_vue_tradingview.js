@@ -79,8 +79,18 @@ ok('% > 1 = valeur du fichier à la dernière séance',r1[0].cells[2]===pc,r1[0]
 const sp=r1[0].h.match(/<polyline points="([^"]+)" class="(u|d)"/);
 const nSp=Array.from({length:CFG.ti65.spark},(_,j)=>sc(s0.c,IND.dates.length-CFG.ti65.spark+j)).filter(v=>v!=null).length;
 ok('miniature : un point par séance avec un TI65 (sur '+CFG.ti65.spark+'), couleur selon le dernier',!!sp&&sp[1].split(' ').length===nSp&&sp[2]===(sc(s0.c,IND.dates.length-1)>=1?'u':'d'),sp&&sp[2]);
-const lateExp=IND.asof<A.sb.SECTORS.asof;
-ok('alerte si la séance TradingView est en retard sur les ETF',lateExp===/pas encore publiée/.test(A.$('secMeta')._h||''),lateExp?strip(A.$('secMeta')._h):'à jour');
+// séance réellement affichée (22/12/2026) : bandeau et rappel dès que le jour demandé, choisi ou non, dépasse les données
+{ const S=A.sb.SECTORS, days=[...new Set(A.sb.PRICES.QQQ.map(r=>r[0]))].sort(), lastS=[...IND.dates].pop();
+  tab(A);
+  const warn=X=>strip(X.$('secWarn')._h), meta=X=>strip(X.$('secMeta')._h);
+  ok('données en retard : bandeau et rappel du Classement',A.$('secWarn').hidden===false&&/^⚠ Données du .* pas encore disponible/.test(warn(A))&&/^⚠ données du /.test(meta(A)),warn(A));
+  const pick=(X,d)=>{X.$('dPick').value=d;(X.L.dPick.change||X.L.dPick.input)({target:X.$('dPick')});};
+  const prevD=IND.dates[IND.dates.length-2];
+  pick(A,'2099-01-01'); ok('jour du calendrier choisi sans données : bandeau',A.$('secWarn').hidden===false&&/pas encore disponible/.test(warn(A)));
+  pick(A,prevD); ok('séance passée choisie, données présentes : aucun bandeau',A.$('secWarn').hidden===true&&!/données du/.test(A.$('secMeta')._t),A.$('secMeta')._t);
+  const X=boot({'mm.secview':'tv'},{after:'INDUSTRIES.prov=true;'}); tab(X); pick(X,lastS);
+  ok('séance du soir : « provisoire » en bandeau et au Classement',/provisoire/.test(warn(X))&&/^provisoire/.test(meta(X)),warn(X));
+  A.L.dToday.click&&A.L.dToday.click(); if(A.$('dToday')._c)A.$('dToday')._c(); }
 ok('fil d\'Ariane : Secteurs (courant) › Groupes, avec bulle',curLvl(A)==='0'&&crumbs(A).join(' › ')==='Secteurs '+IND.sectors.length+' › Groupes '+IND.industries.length&&/data-tip="lvl:sec"/.test(A.$('secFilt')._h),crumbs(A).join(' > '));
 ok('pastille TI65 > 1 seule (pas de pastilles de secteur à ce niveau)',chips(A).length===1&&chips(A)[0].k==='1');
 ok('graphique : courbe (cache local sans OHLC), pas de bougies',bodies(A)===0&&(A.Sx.secCanvas||{})['#d6d6d6']>0,bodies(A)+' corps');

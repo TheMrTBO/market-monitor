@@ -66,9 +66,33 @@ jobs:
         continue-on-error: true
         run: python breadth_soir.py --needed >> "$GITHUB_OUTPUT"
 
+      # Fichiers générés (config/storage.toml [generated] : vue TradingView, index Tickers), jamais commités : repris du
+      # cache de update.yml (mêmes chemins), sinon du site publié ; sans eux le site n'est pas republié (rien n'est perdu).
+      # Restaurés avant le calcul du soir de l'onglet Secteurs, qui lit la séance publiée et la composition.
+      - name: Restaurer les fichiers générés (cache hors dépôt)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            industries_data.js
+            tickers_data.js
+            industries
+          key: generes-${{ github.run_id }}   # jamais trouvée : on prend le plus récent (restore-keys)
+          restore-keys: generes-
+
+      - name: Secours si le cache manque (version du site publié)
+        continue-on-error: true
+        run: python generated.py fetch     # ne télécharge que s'il manque un fichier
+
+      # Onglet Secteurs du soir (fetch_industries.py --soir, 22/12/2026) : séance du jour, provisoire (leaders, groupes, TI65,
+      # bougies), avec les cours TradingView et le même cache Polygon ; update.yml la garde jusqu'à la séance Polygon, dans la nuit.
+      - name: Secteurs du soir à calculer ?
+        id: sect
+        continue-on-error: true
+        run: python fetch_industries.py --needed >> "$GITHUB_OUTPUT"
+
       - name: Restaurer l'historique des clôtures (cache de update.yml, lecture seule)
         id: soir_cache
-        if: steps.soir.outputs.needed == 'true'
+        if: steps.soir.outputs.needed == 'true' || steps.sect.outputs.needed == 'true'
         continue-on-error: true
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
@@ -81,8 +105,35 @@ jobs:
         continue-on-error: true
         run: python breadth_soir.py && python validate_data.py breadth || git checkout -- breadth_data.js
 
+      - name: Secteurs du soir (séance provisoire ; contrôle, sinon retour à la version d'avant)
+        id: sect_calc
+        if: steps.sect.outputs.needed == 'true' && steps.soir_cache.outputs.cache-matched-key != ''
+        continue-on-error: true
+        run: |
+          python generated.py snapshot "$RUNNER_TEMP/generes"
+          if python fetch_industries.py --soir && python validate_data.py industries; then
+            if [ "$(python fetch_industries.py --needed)" = "needed=false" ]; then echo "updated=true" >> "$GITHUB_OUTPUT"; fi
+          else
+            python generated.py restore "$RUNNER_TEMP/generes"
+            echo "::warning::Secteurs du soir non publiés : la séance attendra le calcul Polygon de la nuit."
+          fi
+
+      # Même clé (contenu) que update.yml, qui reprend ainsi la séance du soir au passage suivant.
+      - name: Sauvegarder les fichiers générés (cache hors dépôt)
+        if: steps.sect_calc.outputs.updated == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            industries_data.js
+            tickers_data.js
+            industries
+          key: generes-${{ hashFiles('industries_data.js', 'tickers_data.js', 'industries/*.js') }}
+
       - name: Enregistrer le scan
         id: commit
+        env:
+          SECT: ${{ steps.sect_calc.outputs.updated }}   # Secteurs du soir calculés : site à republier même sans commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -91,7 +142,7 @@ jobs:
           git add breadth_data.js                    # calcul maison du soir (inchangé s'il n'a pas tourné)
           if git diff --cached --quiet; then
             echo "Aucun changement (hors post-market ou scan identique)."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+            if [ "$SECT" = "true" ]; then echo "changed=true"; else echo "changed=false"; fi >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "Scan post-market du $(date -u '+%Y-%m-%d %H:%M UTC')"
@@ -104,24 +155,6 @@ jobs:
           done
           echo "::error::Scan non poussé : main a changé pendant l'exécution (3 essais)."
           exit 1
-
-      # Fichiers générés (config/storage.toml [generated] : vue TradingView, index Tickers), jamais commités : repris du
-      # cache de update.yml (mêmes chemins), sinon du site publié ; sans eux le site n'est pas republié (rien n'est perdu).
-      - name: Restaurer les fichiers générés (cache hors dépôt)
-        if: steps.commit.outputs.changed == 'true'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
-        with:
-          path: |
-            industries_data.js
-            tickers_data.js
-            industries
-          key: generes-${{ github.run_id }}   # jamais trouvée : on prend le plus récent (restore-keys)
-          restore-keys: generes-
-
-      - name: Secours si le cache manque (version du site publié)
-        if: steps.commit.outputs.changed == 'true'
-        continue-on-error: true
-        run: python generated.py fetch     # ne télécharge que s'il manque un fichier
 
       - name: Préparer le site
         id: site
