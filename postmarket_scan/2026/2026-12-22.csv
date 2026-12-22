@@ -9,3 +9,10 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-22,2026-12-22T21:37:44+00:00,false,NYSE:HIW,HIW,"Highwoods Properties, Inc.",Finance,Real Estate Investment Trusts,28.73,1.38,30.0,4.42,272872,0.22,3126336267,108846927,
 2026-12-22,2026-12-22T21:37:44+00:00,false,NYSE:KBH,KBH,KB Home,Consumer Durables,Homebuilding,38.7,2.65,36.77,-4.99,787787,0.58,2290755098,57935654,amc
 2026-12-22,2026-12-22T21:37:44+00:00,false,NYSE:KVYO,KVYO,"Klaviyo, Inc. Class A",Technology Services,Packaged Software,19.22,-0.1,18.3621,-4.46,584676,0.1,5417343985,118097295,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NASDAQ:ASST,ASST,"Strive, Inc. Class A",Finance,Financial Conglomerates,10.8,14.89,11.27,4.35,1443578,0.15,1221821605,118884800,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NASDAQ:CYPH,CYPH,Cypherpunk Technologies Inc.,Finance,Financial Conglomerates,10.795,15.83,11.64,7.83,336386,0.23,138906762,11118071,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NASDAQ:HUBG,HUBG,"Hub Group, Inc. Class A",Transportation,Air Freight/Couriers,20.54,1.78,18.5,-9.93,159619,0.13,1234077823,58981687,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NASDAQ:OLMA,OLMA,"Olema Oncology, Inc.",Health Technology,Pharmaceuticals: Major,7.63,2.55,7.25,-4.98,120859,0.09,651790596,70401473,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NYSE:HIW,HIW,"Highwoods Properties, Inc.",Finance,Real Estate Investment Trusts,28.73,1.38,30.0,4.42,272872,0.22,3126336267,108846927,
+2026-12-22,2026-12-22T21:52:43+00:00,false,NYSE:KBH,KBH,KB Home,Consumer Durables,Homebuilding,38.7,2.65,37.01,-4.37,867345,0.64,2290755098,57935654,amc
+2026-12-22,2026-12-22T21:52:43+00:00,false,NYSE:KVYO,KVYO,"Klaviyo, Inc. Class A",Technology Services,Packaged Software,19.22,-0.1,18.3621,-4.46,584676,0.1,5417343985,118097295,
