@@ -29,6 +29,9 @@
 # Autres gros ADR chinois (≥ 3 Md$ ou ≥ 30 M$ échangés par jour) classés par métier, la corrélation ne servant que de contrôle (rappel de
 # l'utilisateur) : FUTU, TIGR → Courtage en ligne / crypto ; EDU, TAL → Education & Training Services ; HTHT, ATAT → Lodging ;
 # ZTO → Integrated Freight & Logistics ; GDS → Neocloud / data centers IA ; ZLAB → Biotechnology.
+# 23/12/2026 (demande de l'utilisateur) : Robotique / automatisation complétée par les fabricants de robots : AGLT (Agility Robotics, humanoïdes ;
+# remplace CCXI, le SPAC qui l'a introduite en Bourse le 05/11/2026), RR, SERV, PDYN (sous les seuils : industries.toml [universe] exempt).
+# Robots chirurgicaux sortis de ce groupe, où leur description les plaçait : SSII, STXS avec ISRG ; PROF → Medical Devices.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -266,9 +269,9 @@ words = 'dry bulk|drybulk'
 "Logiciels de conception (EDA / CAO)" = ["ADSK", "BSY", "CDNS", "PDFS", "PTC", "SNPS"]
 "Luxury Goods" = ["CPRI", "ELA", "MOV", "REAL", "SIG", "TPR"]
 "Medical Care Facilities" = ["ACHC", "ADUS", "AGL", "AMN", "ARDT", "ASTH", "AUNA", "AVAH", "BKD", "CHE", "CON", "CYH", "DVA", "EHC", "ENSG", "GMRS", "GRDN", "HCA", "HCSG", "INNV", "LFST", "MD", "NHC", "NUTX", "OPCH", "PACS", "PNTG", "RDNT", "SGRY", "SNDA", "SRTA", "STLN", "THC", "UHS", "USPH"]
-"Medical Devices" = ["ABT", "AHCO", "AORT", "ATEC", "AVR", "AXGN", "BFLY", "BSX", "BVS", "CBLL", "CLPT", "CNMD", "CV", "DCTH", "ENOV", "ESTA", "EW", "GEHC", "GMED", "HAE", "IART", "INMD", "INSP", "IRMD", "IRTC", "ITGR", "KIDS", "LIVN", "LMRI", "MDT", "MOBI", "NPCE", "NVCR", "OFIX", "PEN", "PRCT", "QDEL", "RCEL", "SI", "SIBN", "STE", "SYK", "TCMD", "TMDX", "UFPT", "VMD", "VREX", "ZBH"]
+"Medical Devices" = ["ABT", "AHCO", "AORT", "ATEC", "AVR", "AXGN", "BFLY", "BSX", "BVS", "CBLL", "CLPT", "CNMD", "CV", "DCTH", "ENOV", "ESTA", "EW", "GEHC", "GMED", "HAE", "IART", "INMD", "INSP", "IRMD", "IRTC", "ITGR", "KIDS", "LIVN", "LMRI", "MDT", "MOBI", "NPCE", "NVCR", "OFIX", "PEN", "PRCT", "PROF", "QDEL", "RCEL", "SI", "SIBN", "STE", "SYK", "TCMD", "TMDX", "UFPT", "VMD", "VREX", "ZBH"]
 "Medical Distribution" = ["CAH", "COR", "HSIC", "MCK"]
-"Medical Instruments & Supplies" = ["ALGN", "ANGO", "ATR", "ATRC", "BAX", "BDX", "CERS", "ICUI", "ISRG", "KMTS", "LMAT", "MDLN", "MMSI", "NNNN", "NVST", "PLSE", "RMD", "SMTI", "SOLV", "STVN", "TFX", "WRBY", "WST", "XRAY", "ZJYL"]
+"Medical Instruments & Supplies" = ["ALGN", "ANGO", "ATR", "ATRC", "BAX", "BDX", "CERS", "ICUI", "ISRG", "KMTS", "LMAT", "MDLN", "MMSI", "NNNN", "NVST", "PLSE", "RMD", "SMTI", "SOLV", "SSII", "STVN", "STXS", "TFX", "WRBY", "WST", "XRAY", "ZJYL"]
 "Metal Fabrication" = ["ATI", "CRS", "ESAB", "GPGI", "IIIN", "MEC", "MLI", "PRLB", "WOR"]
 "Mineurs bitcoin" = ["ABTC", "BTDR", "CLSK", "HIVE", "MARA", "RIOT"]
 "Mineurs d'argent" = ["AG", "ASM", "EXK", "HL", "HSLV", "NEWP", "PAAS", "SCZM", "SSMR", "SVM", "USAS", "VZLA"]
@@ -320,7 +323,7 @@ words = 'dry bulk|drybulk'
 "Residential Construction" = ["BXBL", "CCS", "CVCO", "DFH", "DHI", "GRBK", "HOV", "IBP", "KBH", "LEN", "LEN.B", "LGIH", "MHO", "MTH", "PHM", "SKY", "TOL"]
 "Resorts & Casinos" = ["BALY", "BYD", "CZR", "HGV", "LVS", "MCRI", "MGM", "MTN", "PENN", "RRR", "TNL", "VAC", "WYNN"]
 "Restaurants" = ["ARCO", "BH", "BJRI", "BLMN", "BRCB", "BROS", "CAKE", "CAVA", "CBRL", "CMG", "CNNE", "DIN", "DPZ", "DRI", "EAT", "FWRG", "JMKE", "KRUS", "LOCO", "MCD", "PTLO", "PZZA", "QSR", "SBUX", "SG", "SHAK", "TXRH", "WEN", "WING", "YUM", "YUMC"]
-"Robotique / automatisation" = ["ATS", "CCXI", "CGNX", "EMR", "ROK", "RRX", "SYM", "TER"]
+"Robotique / automatisation" = ["AGLT", "ATS", "CGNX", "EMR", "PDYN", "ROK", "RR", "RRX", "SERV", "SYM", "TER"]
 "Santé animale" = ["ELAN", "IDXX", "NEOG", "PAHC", "ZTS"]
 "Santé numérique" = ["BTSG", "CARL", "CERT", "CTEV", "DOCS", "EVH", "GDRX", "HIMS", "HNGE", "HQY", "HSTM", "HTFL", "NRC", "OMCL", "OMDA", "PHR", "PRVA", "SDGR", "SOPH", "TDOC", "VEEV", "WAY"]
 "Scientific & Technical Instruments" = ["ESE", "FTV", "ITRI", "ITRN", "KEYS", "MLAB", "NOVT", "ST", "TDY", "TRMB", "VNT", "VPG"]

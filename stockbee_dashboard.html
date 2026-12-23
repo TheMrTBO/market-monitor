@@ -3152,7 +3152,7 @@
   // --- bulles d'information de l'onglet (filtres, niveaux, colonnes) : contenu calculé à l'ouverture (voir openTip)
   function secTip(id) {
     const i = id.indexOf(':'), kind = i < 0 ? id : id.slice(0, i), key = i < 0 ? '' : id.slice(i + 1);
-    const filt = `prix ≥ ${nf(TIC.min_price)} $, volume moyen sur ${TIC.avg_volume_sessions} séances ≥ ${nf(TIC.min_avg_volume)} actions, capitalisation ≥ ${capFmt(TIC.min_market_cap)} $`;
+    const filt = `prix ≥ ${nf(TIC.min_price)} $, volume moyen sur ${TIC.avg_volume_sessions} séances ≥ ${nf(TIC.min_avg_volume)} actions, capitalisation ≥ ${capFmt(TIC.min_market_cap)} $${TIC.exempt.length ? ` (exceptions choisies, sans seuil de prix ni de capitalisation : ${TIC.exempt.join(', ')})` : ''}`;
     const lvl = secView === 'etf' ? 'etf' : secD ? secD.kind : 'sec';
     const g3 = `<p>Mini-courbe : ${TI.spark} dernières séances (pointillé : ${SKP.breadth_mid} %). Jauge ${SKP.record_label} : position dans la plage des ${SKP.record_sessions} séances précédentes ; « plus haut / plus bas ${SKP.record_text} » = information sur un indicateur retardé, pas un signal.</p>`;
     // repère mesuré du ratio de rotation : variation moyenne de SKP.benchmark (IWM par défaut) sur les rotation_ratio_sessions séances suivantes, par zone

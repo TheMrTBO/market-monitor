@@ -21,6 +21,8 @@ min_price = 1.0               # dernière clôture, dollars (3 $ jusqu'au 02/12/
 min_avg_volume = 100_000      # volume moyen (actions) sur avg_volume_sessions séances
 avg_volume_sessions = 50
 min_market_cap = 300_000_000  # dollars (capitalisation TradingView)
+exempt = ["PDYN", "RR", "SERV"]  # retenues malgré min_price et min_market_cap, volume moyen toujours exigé (choix de l'utilisateur, 23/12/2026 :
+                              # fabricants de robots ; seuil gardé à 300 M$ : à 100 M$, 352 entrées, Acier / alliages 32e → 1er) ; groupe : groups.toml
 
 [index]
 base = 100                    # valeur de départ des indices

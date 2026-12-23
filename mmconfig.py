@@ -91,7 +91,7 @@ def front_config():
                     "short_stale_days": load("short")["stale_days"]},
         "industries": {**{k: ind["index"][k] for k in ("min_members", "few_members")}, "folder": ind["output"]["folder"],
                        "volume": ind["volume"], "leaders": ind["leaders"],
-                       **{k: ind["universe"][k] for k in ("min_price", "min_avg_volume", "avg_volume_sessions", "min_market_cap")}},
+                       **{k: ind["universe"][k] for k in ("min_price", "min_avg_volume", "avg_volume_sessions", "min_market_cap", "exempt")}},
         "themes": [{"name": t["name"], "etf": t.get("etf")} for t in themes()],
         "sector_fr": d["postmarket"]["sector_fr"],
         "sources": {s["name"]: {"label": s["label"], "inline": s["label_inline"]} for s in steps()},
@@ -408,6 +408,12 @@ def check():
         orphans = set(adrs) - {t for ts in load("groups").get("groups", {}).values() for t in ts}
         if orphans:
             errors.append(f"industries.universe.adrs : sans groupe dans groups.toml : {', '.join(sorted(orphans))}")
+    exempt = u.get("exempt")
+    if not (isinstance(exempt, list) and all(isinstance(t, str) and re.fullmatch(r"[A-Z][A-Z.]*", t) for t in exempt)
+            and len(set(exempt)) == len(exempt)):
+        errors.append("industries.universe : exempt (tickers en majuscules, sans doublon) attendu")
+    elif orphans := set(exempt) - {t for ts in load("groups").get("groups", {}).values() for t in ts}:
+        errors.append(f"industries.universe.exempt : sans groupe dans groups.toml : {', '.join(sorted(orphans))}")
     if not (ix["base"] > 0 and 0 < ix["daily_return_clip"] and 1 <= ix["min_members"] <= ix["few_members"]):
         errors.append("industries.index : base > 0, plafond > 0 et 1 ≤ min_members ≤ few_members attendus")
     if not (ind["output"]["stock_sessions"] > ti["long"] and re.fullmatch(r"[a-z0-9_-]+", ind["output"]["folder"])):
