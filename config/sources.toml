@@ -20,8 +20,8 @@ max_downloads = 100    # séances téléchargées au plus par passage (≈ 20 mi
 
 [stockbee]
 # Market Monitor de Stockbee (fetch_stockbee.py) : Google Sheet publié, un onglet par année (même disposition de colonnes).
-# ⚠️ Chaque janvier, Stockbee ouvre un onglet pour la nouvelle année : ajouter ici son gid (lien « Publier sur le web » de
-# l'onglet, paramètre gid=…), sinon la série s'arrête au 31/12 (`--check` signale l'année manquante dès le 1er janvier).
+# Nouvelle année (2027, 2028…) : rien à faire. Son onglet, nommé par l'année, est trouvé dans la liste publique des onglets et
+# accepté si ses colonnes sont celles des onglets connus. L'ajouter ici (gid=… de l'onglet) reste possible : une requête de moins.
 sheet = "1O6OhS7ciA8zwfycBfGPbP2fWJnR0pn2UUvFZVDP9jpE"
 gids = { "2019" = 1089581064, "2020" = 2093835319, "2021" = 1981550515, "2022" = 1394777987, "2023" = 632667710, "2024" = 1146204629, "2025" = 780188096, "2026" = 1082103394 }
 timeout = 60                  # secondes par onglet

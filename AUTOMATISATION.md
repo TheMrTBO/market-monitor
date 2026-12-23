@@ -126,7 +126,8 @@ jour. Pour forcer une récupération immédiate : onglet Actions > « Run workfl
   ou plus ancien que la version précédente, il est **annulé** et les anciennes données sont restaurées.
 - **Versions épinglées** : `requests` et `yfinance` (voir `requirements.txt`) et les actions GitHub, épinglées par
   empreinte de commit. **Dependabot** propose chaque semaine les mises à jour, à relire avant de fusionner.
-- **Garde-fou avant commit** dans le workflow, et avertissement dans le dashboard si les données ont plus de 30 h.
+- **Garde-fou avant commit** (`publish_guard.py`), source par source : une source en panne garde ses anciennes données et est
+  signalée ⚠, les autres sont publiées ; et avertissement dans le dashboard si les données ont plus de 30 h.
 - Commande manuelle : `python validate_data.py` (code de sortie 1 si une source est invalide).
 
 ## Points d'attention (retours des forums)

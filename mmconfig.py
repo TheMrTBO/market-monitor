@@ -201,9 +201,9 @@ def check():
             and all(po.get(k) for k in ("label", "label_prov", "label_sb"))):
         errors.append("display.phases.own : primary sb ou own, choc_pct entre 0 et 1, compare_sessions entier > 0, since vide ou AAAA-MM-JJ, libellés attendus")
     sbk = load("sources")["stockbee"]
-    year = datetime.now(ZoneInfo(m["timezone"])).year
-    if str(year) not in sbk["gids"]:
-        errors.append(f"sources.stockbee : onglet {year} absent de gids (Stockbee ouvre un onglet par année : ajouter son gid)")
+    years = sorted(int(y) for y in sbk["gids"])          # l'année suivante est trouvée par fetch_stockbee.py : aucune date limite ici
+    if not years or years != list(range(years[0], years[-1] + 1)) or not all(isinstance(g, int) for g in sbk["gids"].values()):
+        errors.append("sources.stockbee : gids = une année sans trou → numéro d'onglet (entier)")
     for l in pm.get("links", []):
         if not l.get("label") or not str(l.get("url", "")).startswith("https://") or not re.search(r"\{(sym|symd|tv)\}", l.get("url", "")):
             errors.append(f"postmarket.links « {l.get('label', '?')} » : libellé, url https:// et {{sym}}, {{symd}} ou {{tv}} attendus")
@@ -576,6 +576,14 @@ def check():
         if "upload-pages-artifact" in text and gen and (not blocks or any("\n".join(x.strip() for x in b.strip().splitlines()) != cache_paths for b in blocks)):
             errors.append(f"{wf.name} : cache « {gen.get('cache_prefix')} » absent ou chemins différents de storage.generated "
                           f"(attendu, dans l'ordre : {', '.join(cache_paths.splitlines())})")
+    # update.yml : chaque fichier commité d'une source (restore) doit être enregistré (git add) et annulable (filet de sécurité)
+    text = (WORKFLOWS / "update.yml").read_text() if (WORKFLOWS / "update.yml").exists() else ""
+    skip = set(gen.get("files", [])) | {d.rstrip("/") + "/" for d in gen.get("dirs", [])}
+    for cmd in ("git add", "git checkout --"):
+        listed = {f for line in re.findall(re.escape(cmd) + r" ([^#\n;|]*)", text) for f in line.split()}
+        miss = sorted({f for s in steps() if not s.get("separate") for f in s["restore"]} - skip - listed)
+        if miss:
+            errors.append(f"update.yml : « {cmd} » oublie {', '.join(miss)} (fichiers des sources de sources.toml)")
     if not JS.exists() or JS.read_text() != js_text():
         errors.append("config_data.js n'est pas à jour : lance python mmconfig.py --js")
     return errors

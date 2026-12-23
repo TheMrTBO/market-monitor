@@ -34,6 +34,7 @@ récupérées par des workflows GitHub Actions déclenchés par **cron-job.org**
 | `mm/store/` | **Stockage historique** (phase 3) : interface `Store` (upsert idempotent, read, latest), backend `git_csv`, conversion des `*_data.js` (`importers.py`), synchronisation vers la branche `data` (`sync.py`), CLI `python -m mm.store import|sync|check|stats`. |
 | `data-store/` | Branche orpheline **`data`** extraite localement (`git worktree`, ignorée sur `main`) : CSV de l'historique. |
 | `validate_data.py` | Contrôles de cohérence par source (fraîcheur lue dans `config/sources.toml`, bornes de valeurs dans le code). |
+| `publish_guard.py` | Dernier contrôle de `update.yml` avant publication : isole la source en panne, publie les autres, corrige `status_data.js` (voir §3). |
 | `*_data.js`, `status_data.js` | Données publiées (variables globales `window.X`), commitées par le robot sur `main`. |
 | `industries_data.js`, `tickers_data.js`, `industries/` | Données publiées **sans être commitées** (ignorées par `.gitignore` depuis le 20/10/2026 : ~2,7 Mo d'historique Git par séance) ; `industries/*.js` : `window.TV_STOCKS[<fichier>]`. Gardées entre deux passages par le cache Actions `generes-`, secours = site publié (`generated.py`). En local : `python generated.py fetch`. |
 | `stockbee_dashboard.html` | **Tout le front** (HTML + CSS + JS, canvas, aucune librairie) ; ~3 100 lignes, découpage prévu (phase 4). |
@@ -55,7 +56,7 @@ cron-job.org (heure exacte, UTC)  ─┐            créneaux `schedule` GitHub 
                     → intraday.yml : fetch_intraday.py (en séance ; cache `historique-` en lecture seule ; intraday_data.js seul, hors historique) ─┤
                       (breadth_soir : seulement si la séance manque ; cache `historique-` de update.yml restauré en lecture seule)
                                                                                                       ▼
-            validate_data.py (contrôle) → commit des *_data.js sur main (rebase, 3 essais) → déploiement Pages
+            publish_guard.py (contrôle par source, validate_data.py) → commit des *_data.js sur main (rebase, 3 essais) → déploiement Pages
             fichiers générés (industries_data.js, tickers_data.js, industries/) : cache Actions `generes-` (restauré avant
             update_all.py, sauvegardé après le contrôle ; clé = contenu), secours `generated.py fetch` (site publié) ;
             jamais commités ; postmarket.yml / short.yml les restaurent avant de republier (absents : pas de publication)
@@ -68,7 +69,9 @@ cron-job.org (heure exacte, UTC)  ─┐            créneaux `schedule` GitHub 
                actifs (fichiers des industries de leurs leaders, chargés à la demande)
 ```
 Restauration d'une étape en échec : `restore` de `config/sources.toml` accepte un dossier (entrée finissant par `/`, ex. `industries/`).
-Contrôle global en échec (`update.yml`) : `*_data.js` commités → `git checkout` ; fichiers générés → `generated.py restore` (copie d'avant `update_all.py`).
+Contrôle avant publication (`publish_guard.py`, `update.yml`, 23/12/2026) : **source par source**. Une source invalide ou trop ancienne garde seule sa
+version précédente (HEAD, ou copie `generated.py snapshot` pour les fichiers générés) et passe « en échec » dans `status_data.js`, avec sa date réellement
+publiée ; les autres sont publiées. Annulation de tout le passage seulement si ce contrôle plante (`handled` absent).
 Concurrence : tous les workflows qui écrivent partagent le groupe `market-monitor` (jamais deux écritures simultanées ; GitHub
 ne garde qu'une exécution en attente par groupe : créneaux d'`intraday.yml` aux minutes 0 et 30, à l'écart du post-market).
 
@@ -77,7 +80,7 @@ ne garde qu'une exécution en attente par groupe : créneaux d'`intraday.yml` au
 |---|---|---|
 | `market.toml` | fuseau, heures de clôture / fin du post-market / début du pre-market | robot, front |
 | `schedule.toml` | expressions cron (cron-job.org) et créneaux GitHub de secours, par workflow | front (prochaine mise à jour), `--check` (compare aux workflows) |
-| `sources.toml` | étapes du robot : script, fichier, essais, attentes, libellés, **fraîcheur** ; `[stockbee]` (Google Sheet, un gid par année, délai) ; `[tv_breadth]` (relevé TradingView) et `[tv_breadth.breakouts]` (scan 9M +4 % : hausse, volume, volume en hausse, prix minimum, séances gardées, limite d'affichage ; repères : bougie forte `candle_*`, étendu `extended_pct`, « 9M ×n » `repeat_*`, couloirs `lanes` / `lanes_sub`, `edge_note` ; lu aussi par le front) ; `[history]` : profondeur de l'historique Polygon (séances : 490 depuis le 28/10/2026, gardées, appels/min) ; `[breadth_soir]` : contrôles du calcul du soir (tolérance, part identique, split, couverture) | `update_all.py`, `validate_data.py`, `fetch_history.py`, front |
+| `sources.toml` | étapes du robot : script, fichier, essais, attentes, libellés, **fraîcheur** ; `[stockbee]` (Google Sheet, gids des années connues, les suivantes sont trouvées seules, délai) ; `[tv_breadth]` (relevé TradingView) et `[tv_breadth.breakouts]` (scan 9M +4 % : hausse, volume, volume en hausse, prix minimum, séances gardées, limite d'affichage ; repères : bougie forte `candle_*`, étendu `extended_pct`, « 9M ×n » `repeat_*`, couloirs `lanes` / `lanes_sub`, `edge_note` ; lu aussi par le front) ; `[history]` : profondeur de l'historique Polygon (séances : 490 depuis le 28/10/2026, gardées, appels/min) ; `[breadth_soir]` : contrôles du calcul du soir (tolérance, part identique, split, couverture) | `update_all.py`, `validate_data.py`, `fetch_history.py`, front |
 | `postmarket.toml` | filtres du scan (prix, volume, variation), limites, séances gardées, essais / attentes / délai des requêtes au screener (`request_*`), lien de la fiche (`[[links]]` : Finviz ; `{sym}`, `{symd}`, `{tv}`) | `fetch_postmarket.py`, front |
 | `sectors.toml` | univers des ETF : symbole, nom, groupe, origine, libellé court, description | `fetch_sectors.py`, front |
 | `industries.toml` | vue TradingView : requête du scanner (marché, type, bourses, limite de lignes), filtres des actions retenues (sous-type, prix, volume moyen, capitalisation), ADR choisis (`adrs`, type `adr_type`), indice (base, plafond des variations, titres minimum / « peu de titres »), volume en dollars relatif (`[volume]`), leaders et grappes des groupes actifs (`[leaders]`), séances du calcul (`[output] sessions`, 190 : fenêtre prise à la fin du cache Polygon, plus long depuis le 28/10/2026) et par action, dossier, unité des volumes | `fetch_industries.py`, `validate_data.py`, front |
@@ -247,9 +250,9 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
   n'existe que sur un chiffre Stockbee : notre T2108 a un biais de niveau (univers ≈ 5 150 titres contre ≈ 6 550 chez Worden). Contrôle
   croisé (corrélation, écart moyen, sur `config/display.toml [breadth] compare_sessions` séances) : pied de page et bulles ⓘ.
   Sur l'onglet SA, trait plein = Stockbee seul ; la variation du T2108 se calcule dans la même source (pas de faux saut).
-- **Stockbee, chaque janvier** : un nouvel onglet par année dans son Google Sheet ; ajouter son gid dans `config/sources.toml
-  [stockbee] gids`, sinon la série s'arrête au 31/12 (`--check` échoue dès le 1er janvier, donc la CI aussi ; `fetch_stockbee.py`
-  l'écrit dans son journal ; le contrôle de fraîcheur échoue après `max_age` jours).
+- **Stockbee, chaque janvier** : un nouvel onglet par année dans son Google Sheet, trouvé **sans intervention** par
+  `fetch_stockbee.new_tabs` (liste publique `pubhtml`, onglet nommé « 2027 », colonnes identiques exigées). Pas encore ouvert ou colonnes
+  changées : écrit dans le journal, Stockbee passe « ⚠ non mis à jour » après `max_age` jours, le reste du site continue.
 - Planification GitHub non fiable (créneaux sautés, jusqu'à 3-5 h de retard) → cron-job.org.
 - Yahoo renvoie le soir la bougie du jour sans clôture → étape « en retard », version précédente gardée (pas un échec).
 - TradingView vide les champs post-market pendant la séance régulière ; données différées de 15 min.
