@@ -130,6 +130,9 @@ def from_js_files(store, folder, only=None, run_id=None):
         path = Path(folder) / fname
         if not path.exists():
             continue
-        for dataset, rows in conv(load_js(path)).items():
+        data = load_js(path)
+        if fname == "prices_data.js" and (Path(folder) / "btc_data.js").exists():
+            data = {k: v for k, v in data.items() if k != "BTC"}   # ancienne copie du BTC : btc_data.js fait foi (sinon deux valeurs qui s'écrasent à chaque passage)
+        for dataset, rows in conv(data).items():
             report[dataset] = store.upsert(dataset, rows)
     return report

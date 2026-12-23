@@ -146,6 +146,15 @@
   .secsplit { display: grid; grid-template-columns: minmax(560px, 46%) minmax(0, 1fr); gap: 8px; align-items: start; }
   @media (max-width: 1000px) { .secsplit { grid-template-columns: minmax(0, 1fr); } .secchart { position: static; } }
   .secsplit .card { margin-bottom: 0; }
+  /* Secteurs (23/12/2026, demande de l'utilisateur) : Classement 30 %, graphique 70 % ; toutes les colonnes, défilement horizontal, Symbole / nom figé à gauche */
+  @media (min-width: 1001px) {
+    #secSplit:not(.folded) { grid-template-columns: minmax(340px, 30%) minmax(0, 1fr); }
+    #secSplit .seclist { container: seclist / inline-size; }
+    #secSplit .seccol { position: sticky; top: 8px; }      /* liste plus longue que le graphique (beaucoup de groupes neufs) : il reste à l'écran */
+  }
+  @container seclist (max-width: 620px) {
+    .secact .acard { padding-top: 4px; padding-bottom: 4px; } .secact .agrid { gap: 5px; }
+  }
   .sechead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 4px; }
   .secmeta { color: var(--muted); font-size: 12px; margin-left: auto; }
   .secnote { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
@@ -195,11 +204,17 @@
   /* frise temporelle (Industries TI65 > 1) : glisser la souris ou le doigt = cases, flux et carte à cette séance ; clic / lâcher = « Stats du » */
   /* frise : séparateur entre le contexte (cases, au-dessus) et ce qui en découle ; la phase du jour en titre */
   .secfrise { margin: 0 0 var(--blk); padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .secfrise .frh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 8px; }
+  /* menu Période (23/12/2026, demande de l'utilisateur) : toujours en haut à droite, à toute largeur ; seul le texte de gauche passe à la ligne */
+  .secfrise .frh { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 8px; }
+  .secfrise .frl { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-top: 5px; }
+  .secfrise .frr { flex: none; display: flex; align-items: center; gap: 8px; }
   .secfrise .frph { font-size: 15px; } .secfrise .frph b { font-weight: 700; } .secfrise .frph .note { color: var(--muted); font-size: 12.5px; }
   .secfrise .frph i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 8px; }
   .secfrise .frst { font-size: 12.5px; color: var(--muted); } .secfrise .frst b { color: var(--text); }
   .secfrise .seckpinote { margin-left: auto; }
+  /* menu « Période » (23/12/2026) : 12 derniers mois, année en cours, années archivées */
+  .secper { font: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; min-height: 32px; cursor: pointer; }
+  .secper:focus-visible { outline: 2px solid var(--up); outline-offset: 1px; }
   #secPhLeg { font-size: 11px; gap: 2px 10px; margin-top: 6px; } #friseCv { width: 100%; height: 48px; display: block; cursor: ew-resize; touch-action: pan-y; }   /* bande des phases seule (27/10/2026) */
   /* flux par secteur (toucher la case Rotation) : d'où part et où arrive l'argent, au sens des industries qui franchissent 1 */
   /* carte de rotation : repliable, repliée par défaut (refonte du 27/10/2026 : description seulement, tests 13-14 ; config [sectors.rrg] folded) */
@@ -244,6 +259,7 @@
   .secrep .rdt .rpn { font-weight: 400; color: var(--muted); }
   /* bouton « Masquer Biotech » à côté du sélecteur (22/12/2026) : masque d'un clic toutes les courbes de la famille (rep_mute_families) */
   .secrep .rfam { border: 1px solid var(--border); background: none; color: var(--muted); font: inherit; font-size: 12.5px; border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+  .secrep .ahead .rfam { margin-left: auto; } @media (pointer: coarse) { .secrep .rfam { min-height: 36px; } }
   .secrep .rfam:hover { color: var(--text); } .secrep .rfam.on { color: var(--text); border-style: dashed; }
   .secrep .rheat { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 8px; }
   .secrep .rheat .asec .ahot { padding: 0; min-height: 26px; }
@@ -513,13 +529,11 @@
   #secTable .grpgo:hover, #secInfo .grpgo:hover { text-decoration-color: currentColor; } .ldstar { color: var(--warn); font-size: 12px; }
   .etat.ldr { background: var(--panel2); color: var(--text); }
   #secTable.act td.c-g21, #secTable.act td.c-hi20 { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  @media (max-width: 1400px) { #secTable.act .c-cap, #secTable.act .c-spark { display: none; } }
   /* Breakouts 9M du Classement (27/10/2026) : mêmes largeurs que Leaders actifs ; montants à droite */
   #secTable.bo th.c-sym { width: 74px; } #secTable.bo th.c-grp { width: auto; } #secTable.bo th.c-dv { width: 84px; }
   #secTable.bo th.c-pbo { width: 62px; } #secTable.bo th.c-bvol { width: 84px; }
   #secTable.bo td.c-dv, #secTable.bo td.c-pbo, #secTable.bo td.c-bvol { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   #secTable.bo td.c-bvol .tsub { display: block; font-size: 11px; color: var(--muted); }
-  @media (max-width: 1400px) { #secTable.bo .c-spark, #secTable.bo .c-adr { display: none; } }
   #secRows tr.rkmore td { text-align: left; padding: 8px; } #secRows tr.rkmore button { border: 1px solid var(--border); background: var(--panel2); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; }   /* pas « tr.more » : la classe « more » est la feuille « Plus » du mobile (position fixe) */
   .secflow { padding: 10px 12px; margin: 0; }
   .secflow h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; } .secflow h4 span { color: var(--muted); font-weight: 400; }
@@ -583,6 +597,21 @@
   .secadr input { width: 64px; padding: 3px 6px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font-size: 12.5px; }
   .secadr .copybtn { margin-left: auto; }
   #secTable th.c-adr { width: 70px; }
+  @media (min-width: 641px) {
+    #secScroll { overflow-x: scroll; overscroll-behavior-x: contain; }
+    #secScroll::-webkit-scrollbar { width: 10px; height: 12px; } #secScroll::-webkit-scrollbar-track { background: var(--panel2); }   /* barre toujours visible (macOS la cache sinon) */
+    #secScroll::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 6px; border: 2px solid var(--panel2); } #secScroll::-webkit-scrollbar-corner { background: var(--panel2); }
+    #secSplit #secTable { table-layout: auto; width: max-content; min-width: 100%; }
+    #secSplit #secTable th { white-space: nowrap; width: auto; }
+    #secSplit #secTable td.sym { min-width: 84px; max-width: 104px; } #secSplit #secTable:not(.act):not(.bo) td.sym { min-width: 150px; max-width: 170px; }
+    #secSplit #secTable td.grp { min-width: 120px; max-width: 380px; } #secSplit #secTable td.dev { min-width: 104px; }
+    #secSplit #secTable th.c-sym, #secSplit #secTable td.sym { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--border), -3px 0 0 var(--panel); }
+    #secSplit #secTable th.c-sym { z-index: 5; }
+    #secSplit #secTable td.sym { background: var(--panel); }
+    #secSplit #secTable tbody tr:nth-child(even) td.sym { background: color-mix(in srgb, var(--grid) 40%, var(--panel)); }
+    #secSplit #secTable tbody tr:hover td.sym { background: var(--grid); }
+    #secSplit #secTable tbody tr.sel td.sym { background: color-mix(in srgb, var(--up) 22%, var(--panel)); }
+  }
   .secsort { display: none; }                         /* « Classer par » : mobile seulement (colonnes Δ et % > 1 masquées), voir @media 640 px */
   .secsort .slbl { align-self: center; flex: none; font-size: 12px; color: var(--muted); }
   .secsort button .arr { color: inherit; margin-left: 3px; }
@@ -973,6 +1002,7 @@
   .navitem .hint { margin-left: auto; font-size: 12px; color: var(--faint); }
   .navsep { height: 1px; background: var(--border); margin: 6px 4px; }
   @media (max-width: 1000px) { header { gap: 10px; } .fresh .fv, .fresh .fw { display: none; } }
+  @media (min-width: 641px) { header { flex-wrap: wrap; } }   /* le bandeau de séance passe à la ligne au lieu d'élargir la page (« en séance · provisoire ») */
 
   /* ---- mobile : graphique d'abord, barre d'onglets en bas, réglages en feuille */
   @media (max-width: 640px) {
@@ -1080,7 +1110,7 @@
     .rtab th { padding: 3px 2px; } .rtmob { display: inline; }
     .rtab td.rtn { white-space: normal; } .rtab .rtn small { display: block; font-size: 11px; color: var(--muted); } .rtseg { margin-left: 0; }
     .secfrise { padding: 12px; } #friseCv { height: 44px; } #secPhLeg { display: none; }   /* mobile : nom de la phase au toucher (étiquette de la frise) */
-    #view-sec { --blk: 12px; } .secfrise .seckpinote { margin-left: 0; } .secact .acard { min-height: 44px; }
+    #view-sec { --blk: 12px; } .secfrise .seckpinote { margin-left: 0; } .secfrise .secper { min-height: 44px; font-size: 16px; } .secact .acard { min-height: 44px; }
     .secfind { width: 100%; } .secfind input { font-size: 16px; }   /* 16 px : pas de zoom automatique d'iOS au toucher */
     /* récap : ticker et boutons sur une ligne, nom dessous ; en-tête sur une ligne */
     .secsrch .srh .srn { order: 9; flex-basis: 100%; } .secsrch .srh .srtag { order: 8; }
@@ -1196,7 +1226,7 @@
          séparateur net (titre de la phase, séance, bande) entre le contexte et ce qui en découle ; les blocs dessous se replient -->
     <div class="kpis secstrip" id="secKpis" role="group" aria-label="Résumé de la séance (vue TradingView)" hidden></div>
     <div class="secfrise" id="secFrise" hidden>
-      <div class="frh"><span class="frph" id="frisePh"></span><span class="seckpinote" id="secKpiNote"></span><span class="tipbtn mini" role="button" tabindex="0" data-tip="act:ctx" aria-label="Explication : frise des phases" aria-expanded="false"><svg class="i"><use href="#i-info"/></svg></span></div>
+      <div class="frh"><div class="frl"><span class="frph" id="frisePh"></span><span class="seckpinote" id="secKpiNote"></span></div><div class="frr"><select id="secPer" class="secper"></select><span class="tipbtn mini" role="button" tabindex="0" data-tip="act:ctx" aria-label="Explication : frise des phases" aria-expanded="false"><svg class="i"><use href="#i-info"/></svg></span></div></div>
       <canvas id="friseCv" aria-label="Frise des phases de marché : survoler ou glisser pour remonter le temps"></canvas><div class="legend phleg" id="secPhLeg" hidden></div></div>
     <div class="srchbar" id="secSrchBar" hidden>   <!-- barre de recherche sous la frise (03/11/2026) -->
       <form class="secfind" id="secFind" role="search" autocomplete="off"><svg class="i"><use href="#i-search"/></svg><input id="secFindIn" type="search" spellcheck="false" autocapitalize="characters" enterkeyhint="search" aria-autocomplete="list" aria-controls="secFindList"><div class="sfl" id="secFindList" role="listbox" hidden></div></form></div>
@@ -2091,6 +2121,12 @@
     vp.to = N - 1 + Math.round(span * rightPad);
   }
 
+  function frameAt(d) {                                 // séance choisie plus ancienne que la fin : placée à [sectors.period] chart_at % de la largeur, même échelle (23/12/2026)
+    const N = ALLT.length; if (!d || !N || d >= ALLT[N - 1] || d < ALLT[0]) return;
+    let i = N - 1; while (i > 0 && ALLT[i] > d) i--;
+    const w = vp.to - vp.from, to = Math.min(vp.to, i + w * (1 - PERC.chart_at / 100)); vp.from = to - w; vp.to = to;
+  }
+
   function clampViewport() {
     const N = ALLT.length; if (!N) return;
     const span = Math.min(Math.max(vp.to - vp.from, MIN_SPAN), (N + 1) * 1.25);
@@ -2749,6 +2785,7 @@
   // est redessiné. Déjà présent (tests, ancien chargeur) : utilisé tel quel.
   const indOk = () => window.INDUSTRIES && Array.isArray(window.INDUSTRIES.sectors) ? window.INDUSTRIES : null;
   let IND = indOk(), indState = IND ? 'ok' : 'idle';   // idle | loading | ok | absent
+  let LIVE = IND;                                    // données du jour ; IND = celles de la période choisie dans Secteurs (perSync)
   const indWaiters = new Set();
   function indLoad(after) {
     if (indState === 'ok' || indState === 'absent') return;
@@ -2759,7 +2796,7 @@
     const el = document.createElement('script');
     el.src = 'industries_data.js' + (m ? '?v=' + m[1] : '');
     const done = () => {
-      IND = indOk(); indState = IND ? 'ok' : 'absent';
+      LIVE = IND = indOk(); indState = IND ? 'ok' : 'absent';
       if (!IND && secView === 'tv') secView = 'etf';    // fichier absent : retour à la vue ETF (bascule désactivée), comme avant
       const w = [...indWaiters]; indWaiters.clear(); w.forEach(fn => fn());
     };
@@ -2780,6 +2817,86 @@
   const escA = t => String(t ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');   // attribut
   const escH = t => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');                           // texte
   const capFmt = v => v == null ? '—' : v >= 1e12 ? nf(v / 1e12, 1) + ' T' : v >= 1e9 ? nf(v / 1e9, 1) + ' Md' : nf(v / 1e6, 0) + ' M';
+
+  // --- période de l'onglet Secteurs (menu au-dessus de la frise, demande du 23/12/2026) : 12 derniers mois, année en cours
+  // (données du jour) ou année passée (archives/<année>.js, chargé quand on la choisit). La période suit la séance choisie : une
+  // date hors de la période affichée fait passer à celle qui la contient. Les autres onglets lisent toujours les données du jour.
+  const PERC = CFG.sectors.period, PER_RECENT = '12m';
+  const yOpt = d => LIVE && d.slice(0, 4) !== LIVE.asof.slice(0, 4) ? { year: 'numeric' } : {};   // date d'une autre année que la séance du jour : année écrite
+  let per = PER_RECENT;
+  const perState = {}, perView = new Map();             // état des archives : loading | absent ; vues dérivées par période
+  const perArch = p => PERC.archives.includes(+p);
+  const perFile = y => (window.SECTEURS_ANNEES || {})[y] || null;
+  function perOptions() {                               // valeurs du menu : 12 mois, années des données du jour (complètes ou en cours), archives
+    if (!LIVE) return [PER_RECENT];
+    const last = +LIVE.asof.slice(0, 4), ys = new Set(PERC.archives);
+    for (let y = last; y >= +LIVE.dates[0].slice(0, 4); y--) if (y === last || LIVE.dates[0] < y + '-01-01') ys.add(y);
+    return [PER_RECENT, ...[...ys].sort((a, b) => b - a).map(String)];
+  }
+  const perLabel = p => p === PER_RECENT ? PERC.recent : p;
+  function perRange(p) {                                // [première, dernière] date de la période
+    if (p !== PER_RECENT) return [p + '-01-01', p + '-12-31'];
+    const D = LIVE ? LIVE.dates : []; return D.length ? [D[Math.max(0, D.length - PERC.recent_sessions)], '9999-12-31'] : ['', '9999-12-31'];
+  }
+  const perHas = (p, d) => { const [a, b] = perRange(p); return d >= a && d <= b; };
+  function perData(p) {                                 // données de la période ; null = archive pas encore chargée ou introuvable
+    if (perArch(p)) return perFile(p);
+    if (p === PER_RECENT || !LIVE || !LIVE.leaders) return LIVE;
+    const v = perView.get(p); if (v && v.src === LIVE) return v.data;   // année en cours : leaders (Évolution) limités à l'année
+    const L = LIVE.leaders, i = LIVE.dates.findIndex(d => d >= p + '-01-01'), at = Math.max(L.start, i);
+    const data = i < 0 ? LIVE : { ...LIVE, leaders: { start: at, days: L.days.slice(at - L.start) } };
+    perView.set(p, { src: LIVE, data }); return data;
+  }
+  function perLoad(p) {
+    if (perState[p]) return;
+    perState[p] = 'loading';
+    const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null;
+    const el = document.createElement('script'), done = () => { if (perFile(p)) delete perState[p]; else perState[p] = 'absent'; if (tab === 'sec') renderSectors(); };
+    el.src = `${PERC.folder}/${p}.js` + (m ? '?v=' + m[1] : ''); el.onload = done; el.onerror = done;
+    (document.head || document.body).appendChild(el);
+  }
+  function indSet(D) {                                  // change les données lues par l'onglet : tout ce qui est mémorisé par séance ou par clé repart à zéro
+    if (!D || IND === D) return;
+    IND = D; [tvMemo, repMemo, nineMemo, mapMemo, thHomeMemo, secCache].forEach(m => m.clear());
+    tkRanksMemo = null; secBuiltKey = ''; secCtx.sym = null; tkCtx.sym = null;
+  }
+  function perSync() {                                  // période et données accordées à la séance choisie (appelé à chaque rendu de l'onglet)
+    if (!LIVE) return;
+    const d = pinned || LIVE.asof;
+    if (!perHas(per, d)) per = perOptions().find(p => perHas(p, d)) || PER_RECENT;
+    const D = perData(per); if (!D) perLoad(per);
+    indSet(D || LIVE);
+  }
+  const inArch = () => !!(IND && IND.year);               // l'onglet lit une année archivée
+  const inPast = () => inArch() || !!(IND && pinned && tab === 'sec' && actEnd() < IND.dates.length - 1);   // onglet Secteurs sur une séance passée, toutes périodes
+  const refEnd = () => inPast() ? actEnd() : IND.dates.length - 1;   // séance des rangs, fiches et résumés : la dernière, ou celle choisie dans l'année archivée
+  function archCut(arr) {                              // année archivée : graphique arrêté à la séance choisie (relecture sans voir la suite ; ‹ › avance séance par séance)
+    const ref = inArch() ? IND.dates[refEnd()] : '', a = ref && arr ? arr.filter(b => b.d <= ref) : arr;
+    return a && a.length ? { arr: a, ref } : { arr, ref: '' };
+  }
+  function archStock(sym, indName) {                    // TI65 et rang d'une action à la séance choisie (l'index Tickers est celui du jour) ; vide tant que son fichier manque
+    const I = IND.industries.find(i => i.k === indName), F = I && window.TV_STOCKS && window.TV_STOCKS[I.f], no = { ti: null, tiPrev: null, rankInd: null, adr: null };
+    if (!F) return no;
+    const d = IND.dates[refEnd()]; let k = F.dates.length - 1; while (k > 0 && F.dates[k] > d) k--;
+    const x = F.rows.find(q => q[0] === sym); if (!x) return no;
+    const ti = secScore(x[3], k), all = F.rows.map(q => secScore(q[3], k)).filter(v => v != null);
+    return { ...no, c: x[3][k], ti, tiPrev: k ? secScore(x[3], k - 1) : null, rankInd: ti == null ? null : 1 + all.filter(v => v > ti).length };
+  }
+  const perWait = () => perArch(per) && !perFile(per) ? perState[per] || 'loading' : null;
+  function perPick(p) {                                 // choix dans le menu : séance choisie gardée si elle est dans la période, sinon la dernière de la période
+    if (!perOptions().includes(p)) return;
+    per = p; if (perState[p] === 'absent') delete perState[p];   // échec réseau : rechoisir l'année relance le chargement
+    if (perHas(p, pinned || LIVE.asof)) { renderSectors(); return; }
+    if (!perArch(p)) { goToday(); return; }
+    const [a, b] = perRange(p), S = sbDates().filter(d => d >= a && d <= b);
+    if (S.length) showDate(S[S.length - 1]);
+  }
+  function renderPer() {
+    const el = $('secPer'), O = perOptions(), h = O.map(p => `<option value="${escA(p)}"${p === per ? ' selected' : ''}>${escH(perLabel(p))}</option>`).join('');
+    el.setAttribute('aria-label', PERC.label);
+    if (el._o !== h) { el._o = h; el.innerHTML = h; } el.value = per;
+    el.title = perArch(per) ? tpl(PERC.note, { y: per }) : PERC.label;
+  }
 
   // --- liste affichée : ETF, ou niveau courant de la vue TradingView : secteurs → industries (toutes, rang global, filtre
   //     par secteur) → actions d'une industrie. Navigation mémorisée : {lvl: sec | ind | stk, sec: secteur filtré | 'all', ind}
@@ -2835,7 +2952,8 @@
     // du classement du jour ; ?v= de la page (bouton « Actualiser ») en plus
     const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null;
     const el = document.createElement('script');
-    el.src = `${TIC.folder}/${encodeURIComponent(ind.f)}.js?v=${IND.asof.replace(/-/g, '')}${IND.prov ? 'p' : ''}${m ? m[1] : ''}`;
+    // année archivée : f = « <année>/<groupe> », dossier de [sectors.period] ; sinon dossier des groupes du jour
+    el.src = `${ind.f.includes('/') ? PERC.folder : TIC.folder}/${ind.f.split('/').map(encodeURIComponent).join('/')}.js?v=${IND.asof.replace(/-/g, '')}${IND.prov ? 'p' : ''}${m ? m[1] : ''}`;
     const wake = () => { const w = tvWaiters.get(ind.f) || new Set(); tvWaiters.delete(ind.f); w.forEach(fn => fn()); };
     el.onload = () => { tvLoading.delete(ind.f); if (!(window.TV_STOCKS && window.TV_STOCKS[ind.f])) tvFailed.add(ind.f); wake(); };
     el.onerror = () => { tvLoading.delete(ind.f); tvFailed.add(ind.f); wake(); };
@@ -3168,7 +3286,7 @@
       return `<li>ratio ${W} j → ${escH(SKP.benchmark)} ${W} séances plus tard, en moyenne : sous ${thr(SKP.rotation_ratio[0])} <b>${m(z[0])}</b> · entre les deux ${m(z[1])} · à partir de ${thr(SKP.rotation_ratio[1])} <b>${m(z[2])}</b></li>`;
     };
     if (kind === 'act' && key === 'ctx') return ['Frise des phases', `<p>Une couleur par séance : la phase de marché de l'onglet MM (règles : bulle de la légende). En titre, la phase de la séance affichée, depuis combien de séances, et ses setups recommandés (détail au survol).</p>
-      <p><b>Survoler ou glisser sur la frise</b> : toute la page passe à cette séance (cases, groupes actifs) ; un clic la fixe dans « Stats du ». <b>Toucher une case</b> : raccourci vers la liste correspondante.</p>`];
+      <p><b>Survoler ou glisser sur la frise</b> : toute la page passe à cette séance (cases, groupes actifs) ; un clic la fixe dans « Stats du ». Le menu <b>Période</b> choisit ce que la frise montre : 12 derniers mois, année en cours ou année passée ; toute la page suit. Une date choisie dans « Stats du » hors de la période change la période. <b>Toucher une case</b> : raccourci vers la liste correspondante.</p>`];
     if (kind === 'act' && key === 'rep') return [AC.rep_label, `<p>Les ${escH(AC.leaders_label)} (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances dans un groupe neuf ou chaud), comptés par groupe, chacun une fois : dans son groupe s'il est neuf ou chaud, sinon dans son thème suivi. Barre = nombre de leaders actifs ; à droite, le nombre et la part du total ; les ${AC.rep_top} groupes les plus fournis, les autres en une ligne.</p><p>Toucher un groupe : toutes ses actions dans la liste (★ = leaders) ; à nouveau : retour aux leaders actifs.</p><p><b>${escH(AC.rep_chart_label)}</b> (dessous, pleine largeur) : nombre de leaders actifs de chaque groupe, séance par séance, sur les ${CFG.industries.leaders.list_sessions} dernières séances (12 mois), courbes lissées sur ${AC.rep_chart_smooth} séances. Sélecteur : tous les groupes chauds et neufs de la séance choisie, ou les neufs, ou les chauds, ou les ${AC.rep_filter_top} premières barres, ou les groupes de la recherche ; les groupes de la recherche (en orange) et le groupe choisi restent toujours tracés. En couleur : les ${AC.rep_chart_groups} premiers, la recherche et le groupe choisi (couleur fixe par groupe, la même que sa barre) ; les autres en gris. Légende : la pastille masque ou réaffiche la courbe ; « Masquer ${escH((AC.rep_mute_families || []).map(f => f.label).join(' / ') || 'famille')} » masque d'un clic toutes les courbes de la famille (les groupes restent séparés ailleurs) ; le nom ouvre le groupe dans le Classement (toutes ses actions, ★ = leaders). Survoler (ici ou le graphique de l'action) : la courbe la plus proche ressort avec sa valeur ; toucher : la séance devient celle de « Stats du ». Échelle calée sur les courbes visibles.</p><p><b>Frise des phases</b> (sous les courbes) : la phase de marché de chaque séance, mêmes couleurs que la frise du haut ; sous le graphique, la date et la phase de la séance survolée. Glisser dessus (souris ou doigt) : parcourir les séances ; doigt levé ou clic : la séance devient celle de « Stats du ».</p><p><b>${escH(AC.rep_heat_label)}</b> (replié par défaut) : une ligne par groupe qui a eu au moins un leader actif sur la fenêtre, une colonne par séance, plus foncé = plus de leaders actifs ; survol : le détail ; toucher une case : sa séance ; toucher un nom : le groupe dans le Classement.</p><p>Tickers de la barre de recherche : leur industrie et leurs thèmes ressortent (barres, cartes, courbes). Composition des groupes d'aujourd'hui appliquée à tout l'historique.</p><p>Instantané, pas un signal : la concentration par secteur n'a pas montré d'avance stable (test hors dépôt du 21/12/2026, 2019-2026).</p>`];
     if (kind === 'act') return ['Groupes actifs', `<p>Industries TradingView et thèmes suivis (config/themes.toml) <b>neufs</b> ou <b>chauds</b> à la séance des cases ; le nombre = leaders du groupe (actions à +${CFG.industries.leaders.gain_pct} % sur ${CFG.industries.leaders.sessions} séances).</p>
       <p><b>Neuf</b> : ${escH(AC.neuf_tip)}</p><p><b>Chaud</b> : règle de l'onglet Tickers (top ${CFG.tickers.hot_top_pct} % du ${TIN}, seuil des industries, ${TIN} &gt; 1, au moins ${CFG.tickers.hot_min_breadth} % des actions au-dessus de 1).</p>
@@ -3438,15 +3556,15 @@
   }
   function repPick(S, e0) {                            // { top : [{ key, k, s, c, lk, on }], raw, ser lissées }
     const j0 = Math.max(0, Math.min(S.n - 1, e0 - S.L0)), LK = linkKeys(), lks = LK ? [...LK.keys].sort() : [];
-    const sel = tvNav.lvl === 'act' && actMem ? actMem : null, mk = [j0, lks.join(','), repFil, sel].join('|');
+    const sel = tvNav.lvl === 'act' && actMem ? actMem : null, mk = [j0, lks.join(','), repFil, sel, [...repFamOff].join(',')].join('|');
     if (S.pick.has(mk)) return S.pick.get(mk);
-    const rows = S.per[j0] ? S.per[j0].rows : [], A = actData();
+    const rows = S.per[j0] ? S.per[j0].rows.filter(r => !repHid(r.k)) : [], A = actData();
     // chauds / neufs : TOUS les groupes de cet état à la séance (22/12/2026), même sans leader actif ce jour-là ; classés par
     // leaders actifs de la séance puis cumul de la fenêtre ; Top N : les N premières barres
     const st = repStates(S.L0 + j0), nAt = new Map(rows.map(r => [r.key, r.n])), cum = k => (S.sum.get(k) || { s: 0 }).s;
     const byN = (a, b) => (nAt.get(b) || 0) - (nAt.get(a) || 0) || cum(b) - cum(a) || (a < b ? -1 : 1);
     const keys = (repFil === 'top' ? rows.slice(0, AC.rep_filter_top).map(r => r.key) : repFil === 'lk' ? []
-      : [...st.keys()].filter(k => repFil === 'all' || st.get(k) === repFil).sort(byN));
+      : [...st.keys()].filter(k => !repHid(k.slice(2)) && (repFil === 'all' || st.get(k) === repFil)).sort(byN));
     lks.concat(sel ? [sel] : []).forEach(k => { if (!keys.includes(k) && A && A.G.some(g => g.key === k)) keys.push(k); });
     const colored = [...new Set(lks.filter(k => keys.includes(k)).concat(sel ? [sel] : [], keys.slice(0, AC.rep_chart_groups)))];
     const col = repColors(S, colored), M = repCells(S);   // recherche et sélection d'abord : elles gardent leur couleur
@@ -3462,11 +3580,11 @@
     const S = repSeries(); if (!S || S.n < 2) return '';
     const P = repPick(S, e), Ds = IND.dates, je = e - S.L0, inW = je >= 0 && je < S.n, LK = linkKeys(), rows = S.per[Math.max(0, Math.min(S.n - 1, je))];
     const fd = i => fmtDate(Ds[i], { day: 'numeric', month: 'short', year: '2-digit' });
-    const ST = [...repStates(S.L0 + Math.max(0, Math.min(S.n - 1, je))).values()], nOf = f => f === 'all' ? ST.length : ST.filter(x => x === f).length;
+    const ST = [...repStates(S.L0 + Math.max(0, Math.min(S.n - 1, je)))].filter(([k]) => !repHid(k.slice(2))).map(x => x[1]), nOf = f => f === 'all' ? ST.length : ST.filter(x => x === f).length;
     const L = AC.rep_filter_labels, fil = [['all', L[0]], ['neuf', L[1]], ['chaud', L[2]], ['top', tpl(L[3], { n: AC.rep_filter_top })]].map(([k, l]) => [k, k === 'top' ? l : `${l} ${nOf(k)}`]).concat(LK ? [['lk', L[4]]] : []);
     const seg = `<span class="seg sm rfil" role="group" aria-label="Courbes affichées">${fil.map(([k, l]) => `<button type="button" data-repfil="${k}" aria-pressed="${repFil === k}"${repFil === k ? ' class="on"' : ''}>${escH(l)}</button>`).join('')}</span>`;
     const hd = `<div class="asec"><button type="button" class="ahot" data-repchfold="1" aria-expanded="${repChOpen}"><span class="car">${repChOpen ? '▾' : '▸'}</span><b>${escH(AC.rep_chart_label)}</b></button>` +
-      (repChOpen ? seg + repFams(S, P).map(f => `<button type="button" class="rfam${f.off ? ' on' : ''}" data-repfam="${f.i}" aria-pressed="${f.off}" title="${escA((f.off ? 'Réafficher' : 'Masquer') + ' d\'un clic les ' + f.n + ' courbe' + (f.n > 1 ? 's' : '') + ' ' + f.label)}">${f.off ? 'Afficher' : 'Masquer'} ${escH(f.label)} ${f.n}</button>`).join('') : '') + '</div>';
+      (repChOpen ? seg : '') + '</div>';
     if (!repChOpen) return `<div class="repch">${hd}</div>`;
     const vis = P.top.map((t, i) => i).filter(i => !repMute.has(P.top[i].key)), any = vis.length > 0;
     const vals = vis.flatMap(i => P.ser[i]).filter(v => v != null), mx = Math.max(2, Math.ceil(Math.max(0, ...vals)));
@@ -3499,14 +3617,10 @@
       `<div class="rcx"><span>${escH(fd(S.L0))}</span><span class="rdt">${inW ? repDt(e) : ''}</span><span>${escH(fd(S.L0 + S.n - 1))}</span></div>` : `<div class="note">Aucune courbe pour ce choix à cette séance.</div>`) +
       `<div class="rleg">${leg}</div></div>`;
   }
-  // familles masquables d'un clic (rep_mute_families, 22/12/2026) : toutes les clés de la fenêtre dont le nom correspond ; « masquée » =
-  // toutes ses courbes présentes masquées ; le bouton n'apparaît que si la famille a une courbe à cette séance
+  // familles masquables d'un clic (rep_mute_families, 22/12/2026) : depuis le 23/12/2026, bouton toujours présent en tête du bloc ; masque
+  // la famille dans les barres, les courbes et « Tous les groupes », à toute séance et toute période (repFamOff, choix mémorisé)
   const repFamRx = (AC.rep_mute_families || []).map(f => ({ label: f.label, rx: new RegExp(f.match, 'i') }));
-  function repFamKeys(S, i) { return [...S.sum.values()].filter(t => repFamRx[i].rx.test(t.k)).map(t => t.key); }
-  function repFams(S, P) {
-    return repFamRx.map((f, i) => { const ks = P.top.filter(t => f.rx.test(t.k)).map(t => t.key);
-      return { i, label: f.label, n: ks.length, off: ks.length > 0 && ks.every(k => repMute.has(k)) }; }).filter(f => f.n);
-  }
+  const repHid = k => repFamRx.some(f => repFamOff.has(f.label) && f.rx.test(k));
   function repHit(ev, j) {                             // courbe la plus proche du pointeur à la séance j (index dans repPick), null sinon
     const v = ev.target && ev.target.closest && ev.target.closest('.repch .rcv'), S = repSer; if (!v || !S || !S.chMx || typeof v.getBoundingClientRect !== 'function') return null;
     const r = v.getBoundingClientRect(), y = (ev.clientY - r.top) / r.height * 120, val = (120 - 2 - y) / (120 - 8) * S.chMx, P = repPick(S, actEnd());
@@ -3573,7 +3687,7 @@
     const S = repSeries(); if (!S || S.n < 2) return '';
     const je = Math.max(0, Math.min(S.n - 1, e - S.L0)), M = repCells(S), LK = linkKeys(), A = actData();
     const lkd = r => !!(LK && LK.keys.has(r.key));     // groupes de la recherche en tête
-    const rows = [...M.values()].sort((a, b) => lkd(b) - lkd(a) || b.n[je] - a.n[je] || S.sum.get(b.key).s - S.sum.get(a.key).s || (a.k < b.k ? -1 : 1));
+    const rows = [...M.values()].filter(r => !repHid(r.k)).sort((a, b) => lkd(b) - lkd(a) || b.n[je] - a.n[je] || S.sum.get(b.key).s - S.sum.get(a.key).s || (a.k < b.k ? -1 : 1));
     const hd = `<div class="asec"><button type="button" class="ahot" data-heatfold="1" aria-expanded="${heatOpen}"><span class="car">${heatOpen ? '▾' : '▸'}</span><b>${escH(AC.rep_heat_label)}</b></button>` +
       (heatOpen ? `<span class="note">${rows.length} groupes avec au moins un leader actif sur ${S.n} séances · plus foncé = plus de leaders actifs (au plus foncé dès ${AC.rep_heat_cap}) · classés par la séance choisie${LK ? ', recherche en tête' : ''} · survol : le détail</span>` : '') + '</div>';
     if (!heatOpen) return `<div class="rheat">${hd}</div>`;
@@ -3594,13 +3708,14 @@
     const box = $('secRep'); if (!box) return;
     const R = IND && secView === 'tv' ? repAt(e) : null; box.hidden = !R || !R.n; if (box.hidden) { box.innerHTML = ''; return; }
     const head = `<div class="ahead">${dragH('rep')}<button type="button" class="foldh" data-repfold="1" aria-expanded="${repOpen}"><span class="car">${repOpen ? '▾' : '▸'}</span><b>${escH(AC.rep_label)}</b></button>` +
-      `<span class="fsum">· ${secTag()}${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })} · ${R.n} leaders actifs · ${R.g} groupes</span>${tipI('act:rep', AC.rep_label)}</div>`;
+      `<span class="fsum">· ${secTag()}${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })} · ${R.n} leaders actifs · ${R.g} groupes</span>${tipI('act:rep', AC.rep_label)}` +
+      (repOpen ? repFamRx.map((f, i) => { const off = repFamOff.has(f.label); return `<button type="button" class="rfam${off ? ' on' : ''}" data-repfam="${i}" aria-pressed="${off}" title="${escA(tpl(off ? AC.rep_mute_show_tip : AC.rep_mute_hide_tip, { f: f.label }))}">${off ? 'Afficher' : 'Masquer'} ${escH(f.label)}</button>`; }).join('') : '') + '</div>';
     box.classList.toggle('folded', !repOpen);
     box.innerHTML = head + (repOpen ? `<div class="repcols">${repBars(e)}</div>${repHeat(e)}` : '');
   }
   function repBars(e) {                                // barres en tête de Leaders actifs : rep_top groupes, le reste en une ligne
     const R = repAt(e); if (!R || !R.n) return '';
-    const LK = linkKeys(), top = R.rows.slice(0, AC.rep_top), rest = R.rows.slice(AC.rep_top), mx = top[0].n;
+    const LK = linkKeys(), seen = R.rows.filter(r => !repHid(r.k)), hid = R.rows.filter(r => repHid(r.k)), top = seen.slice(0, AC.rep_top), rest = seen.slice(AC.rep_top), mx = top.length ? top[0].n : 1;
     // couleur de la courbe d'« Évolution » reprise sur la barre du groupe (22/12/2026 : repérer plus vite) ; sans courbe : gris
     const S = repSeries(), PK = S && S.n >= 2 ? repPick(S, e) : null, colOf = new Map(PK ? PK.top.filter(t => t.c).map(t => [t.key, t.c]) : []);
     const pc = n => Math.round(100 * n / R.n);
@@ -3612,8 +3727,9 @@
     };
     const others = rest.length ? `<div class="rrow ro${LK && rest.some(r => LK.keys.has(r.key)) ? ' lk' : ''}"><span class="rn">${escH(tpl(AC.rep_others, { g: rest.length, n: rest.reduce((s, r) => s + r.n, 0) }))}</span>` +
       `<span class="rv">${pc(rest.reduce((s, r) => s + r.n, 0))} %</span></div>` : '';
+    const hn = hid.reduce((s, r) => s + r.n, 0), masked = hid.length ? `<div class="rrow ro"><span class="rn">${escH(tpl(AC.rep_mute_line, { f: [...repFamOff].join(', '), g: hid.length, n: hn }))}</span><span class="rv">${pc(hn)} %</span></div>` : '';
     return `<div class="arep">${LK ? `<div class="asec"><span class="lknote">${escH(LK.s)} (recherche) : groupes en surbrillance</span></div>` : ''}` +
-      `<div class="rgrid">${top.map(row).join('')}${others}</div>` +
+      `<div class="rgrid">${top.map(row).join('')}${others}${masked}</div>` +
       `${repChart(e)}</div>`;
   }
   // 9M par groupe (31/10/2026) : titres d'une industrie (actions retenues) ou d'un thème suivi présents dans les listes 9M des
@@ -3776,6 +3892,10 @@
   let repChOpen = foldGet('repch'), neufOpen = foldGet('neuf'), repOpen = foldGet('rep'), heatOpen = store.get('mm.fold.heat') === '0';   // carte de chaleur repliée par défaut
   let repFil = ['all', 'neuf', 'chaud', 'top', 'lk'].includes(store.get('mm.repfil')) ? store.get('mm.repfil') : 'all';   // courbes d'« Évolution » (22/12/2026)
   const repMute = new Set((store.get('mm.repmute') || '').split('\n').filter(Boolean));   // graphique « Évolution » et Neufs dépliés (choix mémorisés, 22/12/2026)   // les cases ne se replient pas : point d'ancrage (27/10/2026)
+  const repFamOff = new Set((store.get('mm.repfam') || '').split('\n').filter(Boolean));     // familles masquées dans tout le bloc Répartition
+  if (store.get('mm.repfam') == null) repFamRx.forEach(f => {                                // ancien bouton : courbes de la famille masquées une à une
+    const ks = [...repMute].filter(k => f.rx.test(k.slice(2))); if (ks.length > 1) { repFamOff.add(f.label); ks.forEach(k => repMute.delete(k)); }
+  });
   // ordre des blocs sous la frise (exception au gel du 27/10/2026) : choisi par glisser-déposer, mémorisé (mm.secorder) ; par
   // défaut, celui du HTML. Depuis le 03/11/2026, « Ce matin » et la carte de rotation se déplacent aussi (demande de l'utilisateur) ;
   // cases et frise restent en tête (point d'ancrage).
@@ -3991,9 +4111,13 @@
   // en une carte : les 9M à bougie forte pas étendus de la liste du jour (EP d'abord, puis ceux d'un groupe en convergence), et les
   // groupes de la première zone de la phase. Information : le croisement EP × groupe n'est pas testé à part
   const NW = CFG.sectors.now;
+  let nowDay = null;                                    // séance de la ligne « 9M à regarder » (repère du graphique)
   function renderSecNow(e) {
     const box = $('secNow'); if (!box) return;
-    const L = boNow && boNow.items ? boNow.items.filter(r => r.lane === 0) : [], Z = zoneAt(e);
+    const Z = zoneAt(e), own = !boNow && nineBo(e) ? IND.nine.days[e - IND.nine.start] : null;   // séance sans liste TradingView : historique 9M maison (23/12/2026)
+    const cvOf = x => { const o = (Z || []).find(z => z.m && z.m.t.includes(x)); return o ? { cv: [o.x.g.k], cz: o.cl === 'rev' && !o.th && o.px < MP.board.low_rank ? 'lo' : o.cl } : {}; };
+    const L = boNow && boNow.items ? boNow.items.filter(r => r.lane === 0) : own ? own.filter(([, , q]) => (q & 1) && !(q & 2)).map(([x, , q]) => ({ s: x, ep: !!(q & 4), ...cvOf(x) })) : [];
+    nowDay = boNow && boNow.d ? boNow.d : own ? IND.dates[e] : null;
     box.hidden = !IND || (!L.length && !(Z && Z.length)); if (box.hidden) return;
     const rk = r => (r.ep ? 0 : 2) + (r.cv ? 0 : 1);
     const T = L.slice().sort((a, b) => rk(a) - rk(b)), shown = T.slice(0, NW.max), more = T.length - shown.length;
@@ -4005,15 +4129,15 @@
     const first = Z ? secs.find(z => Z.some(o => zk(o) === z)) : null;
     const G = first ? Z.filter(o => zk(o) === first).sort((a, b) => (b.m ? b.m.n : 0) - (a.m ? a.m.n : 0) || b.py - a.py) : [];
     const ZL = { lo: `${MP.zones.reveil} ${MP.board.low_label}`, rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
-    const day = boNow && boNow.d ? fmtDate(boNow.d, { day: 'numeric', month: 'short' }) : '';
+    const day = nowDay ? fmtDate(nowDay, { day: 'numeric', month: 'short', ...yOpt(nowDay) }) : '';
     box.innerHTML = `<div class="nowh">${dragH('now')}<b>${escH(NW.label)}</b>${tipI('now', NW.label)}</div>` +
-      `<div class="nowl"><span class="nowk">${escH(tpl(NW.tickers, { d: day }).replace(' ()', ''))}</span>${shown.length ? shown.map(tk).join('') + (more ? `<span class="note">+${more}</span>` : '') : `<span class="note">${escH(NW.none)}</span>`}</div>` +
+      `<div class="nowl"><span class="nowk">${escH(tpl(NW.tickers, { d: day }).replace(' ()', ''))}</span>${shown.length ? shown.map(tk).join('') + (more ? `<span class="note">+${more}</span>` : '') : `<span class="note">${escH(NW.none)}</span>`}${own ? ` <span class="note">· ${escH(SKP.tiles_text.bo9_own)}</span>` : ''}</div>` +
       (G.length ? `<div class="nowl"><span class="nowk">${escH(tpl(NW.groups, { z: ZL[first] }))}</span>${G.slice(0, NW.groups_max).map(o => `<button type="button" class="nowg z-${first}" data-nowg="${escA(o.x.g.key)}">` +
         `<i></i>${escH(o.x.g.k)} <b>${o.m ? o.m.n : 0}</b></button>`).join('')}${G.length > NW.groups_max ? `<span class="note">+${G.length - NW.groups_max}</span>` : ''}</div>` : '');
   }
   $('secNow').addEventListener('click', e => {
     const b = e.target.closest('[data-pop],[data-nowg]'); if (!b) return;
-    if (b.dataset.pop != null) { openPop(b.dataset.pop, boNow && boNow.d, popListAt(b, $('secNow'))); return; }
+    if (b.dataset.pop != null) { openPop(b.dataset.pop, nowDay, popListAt(b, $('secNow'))); return; }
     zoneShow(b.dataset.nowg);
   });
   function zoneShow(key) {                             // un groupe ouvert dans la grille Convergence des 9M (« Ce matin », fenêtre graphique)
@@ -4557,7 +4681,7 @@
     }).join('');
     // titre de la frise : phase de la séance (survol compris), depuis combien de séances, setups recommandés (détail au survol) ;
     // consignes (glisser, toucher) dans la bulle ⓘ
-    note.textContent = (dHover ? 'Survol : ' : pinned ? 'Séance choisie : ' : 'Séance du ') + fmtDate(Ds[e], { weekday: 'short', day: 'numeric', month: 'short' });
+    note.textContent = (dHover ? 'Survol : ' : pinned ? 'Séance choisie : ' : 'Séance du ') + fmtDate(Ds[e], { weekday: 'short', day: 'numeric', month: 'short', ...yOpt(Ds[e]) });
     const pi = phaseIdx(Ds[e]), P = pi >= 0 ? PHASES[pi] : null, ph = P ? PHK[P.k] : null;
     let run = 0; if (P) for (let j = pi; j >= 0 && PHASES[j].k === P.k; j--) run++;
     $('frisePh').innerHTML = ph ? `<span><i style="background:${escA(ph.color)}"></i><b>${escH(ph.name)}</b> <span class="note">depuis ${run} séance${run > 1 ? 's' : ''}</span></span>` +
@@ -4599,28 +4723,33 @@
     const cv = $('friseCv'); if (!cv) return; const W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
     const dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr;
     const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    const Ds = IND.dates, i0 = Math.max(0, Ds.findIndex(d => PHI.has(d))); if (!PHASES.length || Ds.length - i0 < 2) { friseG = null; return; }
-    const P = 4, B = 14, yt = 2, yb = H - B, n = Ds.length - i0;
+    const Ds = IND.dates, [pa, pb] = perRange(per), i0 = Math.max(0, Ds.findIndex(d => d >= pa && PHI.has(d)));   // séances de la période choisie
+    let i1 = Ds.length - 1; while (i1 > 0 && Ds[i1] > pb) i1--;
+    if (!PHASES.length || i1 < i0) { friseG = null; return; }
+    const P = 4, B = 14, yt = 2, yb = H - B, n = i1 - i0 + 1;
     const X = i => P + (i - i0) / (n - 1) * (W - 2 * P), bw = (W - 2 * P) / Math.max(1, n - 1);
-    friseG = { i0, n, P, W };
+    friseG = { i0, i1, n, P, W };
     g.fillStyle = css('--panel2'); g.fillRect(P, yt, W - 2 * P, yb - yt);
-    for (let i = i0; i < Ds.length; i++) { const k = PHI.get(Ds[i]); if (k == null) continue; g.fillStyle = PHK[PHASES[k].k].color; g.fillRect(Math.floor(X(i) - bw / 2), yt, Math.ceil(bw) + 0.5, yb - yt); }
+    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue; g.fillStyle = PHK[PHASES[k].k].color; g.fillRect(Math.floor(X(i) - bw / 2), yt, Math.ceil(bw) + 0.5, yb - yt); }
     g.strokeStyle = css('--bg'); g.globalAlpha = .45; g.lineWidth = 1;   // repères de mois, fins, sur la bande
-    for (let i = i0 + 1; i < Ds.length; i++) if (Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) { g.beginPath(); g.moveTo(Math.round(X(i)) + .5, yt); g.lineTo(Math.round(X(i)) + .5, yb); g.stroke(); }
+    for (let i = i0 + 1; i <= i1; i++) if (Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) { g.beginPath(); g.moveTo(Math.round(X(i)) + .5, yt); g.lineTo(Math.round(X(i)) + .5, yb); g.stroke(); }
     g.globalAlpha = 1;
-    const x = X(Math.max(e, i0));                      // repère de la séance (survol : couleur du réticule ; sinon : séance de « Stats du »)
+    const x = X(Math.min(i1, Math.max(e, i0)));                      // repère de la séance (survol : couleur du réticule ; sinon : séance de « Stats du »)
     g.strokeStyle = css('--text'); g.lineWidth = 3; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.strokeStyle = css(hovering ? '--ccross' : '--up'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.font = '10.5px -apple-system, "Segoe UI", sans-serif'; g.fillStyle = css('--faint'); g.textBaseline = 'bottom';
-    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short' })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name : ''}`;
+    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name : ''}`;
     const lw = g.measureText(lbl).width, lx = Math.max(P + lw / 2, Math.min(W - P - lw / 2, x));
-    const d0 = fmtDate(Ds[i0], { day: 'numeric', month: 'short' }), d1 = fmtDate(Ds[Ds.length - 1], { day: 'numeric', month: 'short' });
-    if (lx - lw / 2 > P + g.measureText(d0).width + 8) { g.textAlign = 'left'; g.fillText(d0, P, H); }
-    if (lx + lw / 2 < W - P - g.measureText(d1).width - 8) { g.textAlign = 'right'; g.fillText(d1, W - P, H); }
+    // mois sous la bande (un sur trois si la place manque), sauf sous l'étiquette de la séance
+    const ms = []; for (let i = i0; i <= i1; i++) if (i === i0 || Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) ms.push(i);
+    const step = (W - 2 * P) / Math.max(1, ms.length) < 44 ? 3 : 1; let xr = -1e9; g.textAlign = 'left';
+    ms.forEach((i, j) => { const t = fmtDate(Ds[i], { month: 'short' }), mx = X(i), mw = g.measureText(t).width;
+      if (j % step || mx < xr + 6 || mx + mw > W - P || (mx + mw > lx - lw / 2 - 8 && mx < lx + lw / 2 + 8)) return; g.fillText(t, mx, H); xr = mx + mw; });
     g.textAlign = 'center'; g.fillStyle = css('--text'); g.fillText(lbl, lx, H);
   }
+  $('secPer').addEventListener('change', e => perPick(e.target.value));
   const friseDate = ev => { if (!friseG || !IND) return null; const r = $('friseCv').getBoundingClientRect(), f = (ev.clientX - r.left - friseG.P) / (friseG.W - 2 * friseG.P);
-    return IND.dates[Math.max(friseG.i0, Math.min(IND.dates.length - 1, Math.round(friseG.i0 + f * (friseG.n - 1))))]; };
+    return IND.dates[Math.max(friseG.i0, Math.min(friseG.i1, Math.round(friseG.i0 + f * (friseG.n - 1))))]; };
   let friseDrag = false;
   $('friseCv').addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' && !friseDrag) return; const d = friseDate(ev); if (d) renderSecKpis(d); });
   $('friseCv').addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') renderSecKpis(); });
@@ -5071,13 +5200,15 @@
   const SEA = CFG.sectors.seance;
   const secTag = () => { const q = secSeance(); return !q || !(q.late || q.prov) ? '' : `<span class="sectag">${escH(tpl(q.late ? SEA.late_tag : SEA.prov_tag, q.short))}</span> · `; };
   function renderSecWarn() {
+    const w = secView === 'tv' && LIVE ? perWait() : null;   // année en cours de chargement ou introuvable
+    if (w) { const el = $('secWarn'); el.hidden = false; el.classList.toggle('late', w === 'absent'); el.innerHTML = escH(tpl(w === 'absent' ? PERC.failed : PERC.loading, { y: per })); return; }
     const q = secSeance(), el = $('secWarn'), on = !!q && (q.late || q.prov); el.hidden = !on; if (!on) { el.innerHTML = ''; return; }
     el.classList.toggle('late', q.late);
     el.innerHTML = q.late ? `<b>⚠ ${escH(tpl(SEA.late, q.long))}</b> · ${escH(tpl(SEA.late_more, q.long))}. ${escH(q.want === INTRA_D ? SEA.late_open : SEA.late_wait)}`
       : `<b>${escH(tpl(SEA.prov, q.long))}</b> · ${escH(SEA.prov_more)}`;
   }
   function renderSectors() {
-    renderSecWarn();
+    perSync(); renderPer(); renderSecWarn();
     const body = $('secRows');
     if (secView !== 'tv' || tvNav.lvl !== 'ind') skEntries = false;   // filtre « entrées » propre au niveau industries
     renderSecView();
@@ -5312,8 +5443,7 @@
     if (b.dataset.heatfold != null) { heatOpen = !heatOpen; foldSet('heat', heatOpen); renderSecKpis(); return; }
     if (b.dataset.repfil != null) { repFil = b.dataset.repfil; store.set('mm.repfil', repFil); renderSecKpis(); return; }
     if (b.dataset.repmute != null) { const k = b.dataset.repmute; if (repMute.has(k)) repMute.delete(k); else repMute.add(k); store.set('mm.repmute', [...repMute].join('\n')); renderSecKpis(); return; }
-    if (b.dataset.repfam != null) { const S = repSeries(), i = +b.dataset.repfam, ks = S ? repFamKeys(S, i) : [], off = !!S && (repFams(S, repPick(S, actEnd())).find(f => f.i === i) || {}).off;
-      ks.forEach(k => off ? repMute.delete(k) : repMute.add(k)); store.set('mm.repmute', [...repMute].join('\n')); renderSecKpis(); return; }
+    if (b.dataset.repfam != null) { const l = repFamRx[+b.dataset.repfam].label; repFamOff.has(l) ? repFamOff.delete(l) : repFamOff.add(l); store.set('mm.repfam', [...repFamOff].join('\n')); renderSecKpis(); return; }
     if (b.dataset.repunmute != null) { repMute.clear(); store.set('mm.repmute', ''); renderSecKpis(); return; }
     if (b.dataset.repchfold != null) { repChOpen = !repChOpen; foldSet('repch', repChOpen); renderSecKpis(); return; }
     if (b.dataset.neuffold != null) { neufOpen = !neufOpen; foldSet('neuf', neufOpen); renderSecKpis(); return; }
@@ -5451,8 +5581,9 @@
   }
   function secLoad() {                                   // lie les barres de l'élément sélectionné au contexte ; fenêtre : préréglage ou mêmes dates
     const D = secD, x = D && D.items.find(s => s.s === secSel); if (!x) return;
-    const arr = secBarsFor(D, x), id = D.key + '|' + x.s, changed = secCtx.sym !== id;
+    const cut = archCut(secBarsFor(D, x)), arr = cut.arr, ses = pinned || '', id = D.key + '|' + x.s + '|' + ses, changed = secCtx.sym !== id, moved = secCtx.ses !== ses;
     inCtx(secCtx, () => {
+      const span0 = secCtx.sym && range == null && ALLT.length ? vp.to - vp.from : null;   // zoom choisi à la main
       let keep = null;
       if (changed && secCtx.sym && range == null && ALLT.length) {
         const N = ALLT.length, span = vp.to - vp.from;
@@ -5462,17 +5593,20 @@
       bars = new Map(arr.map(b => [b.d, b]));
       ALLT = arr.map(b => b.d);
       if (changed) {
-        if (keep) {
+        if (cut.ref || moved || !keep) {                 // autre séance (ou premier affichage) : cadré sur elle ; année archivée : la fenêtre finit à cette séance
+          presetViewport(range || '6M'); if (span0) vp.from = vp.to - span0;
+          if (range !== 'Tout') frameAt(ses);
+        } else {
           const N = ALLT.length;
           let i0 = ALLT.findIndex(d => d >= keep.from); if (i0 < 0) i0 = 0;
           let i1 = N - 1; while (i1 > i0 && ALLT[i1] > keep.to) i1--;
           vp.from = i0 - 0.5; vp.to = i1 + keep.pad * (i1 - i0);
-        } else presetViewport(range || '6M');
+        }
         clampViewport();
       }
       applyViewport();
     });
-    secCtx.sym = id;
+    secCtx.sym = id; secCtx.ses = ses;
   }
   function secHeader() {
     const D = secD, row = secRows.find(r => r.x.s === secSel); if (!row) return;
@@ -5507,7 +5641,7 @@
     const card = $('secCard'), isStk = D.kind === 'stk' || D.kind === 'act' || D.kind === 'bo';  // action : fiche standard (même contenu que Tickers et Post-market)
     if (card.hidden === isStk) { card.hidden = !isStk; fitSecLayout(); }
     if (isStk) {
-      const last = secCtx.bars.size ? [...secCtx.bars.values()].pop() : null;
+      const bs = [...secCtx.bars.values()], last = (pinned && bs.filter(b => b.d <= pinned).pop()) || bs.pop() || null;   // clôture de la séance choisie
       const sr = secRows.find(q => q.x === x);         // ADR de la fiche = celui de la colonne (séance du classement)
       const F = stdFiche(x.s, { close: last ? last.c : null, chg: last ? last.chg : null, adr: sr ? sr.adr : null, from: 'sec', after: () => { if (tab === 'sec') secHeader(); } });
       $('secFacts').innerHTML = F.facts; $('secLinks').innerHTML = F.links;
@@ -5657,8 +5791,8 @@
   // classements du jour des secteurs et industries (même calcul que la vue TradingView) : {rank, score, prev, delta, brd, n, sp, heat}
   let tkRanksMemo = null;
   function tkRanks() {
-    if (tkRanksMemo || !IND) return tkRanksMemo;
-    const end = IND.dates.length - 1, d = TI.delta;
+    if (!IND) return tkRanksMemo; const end = refEnd(), d = TI.delta;
+    if (tkRanksMemo && tkRanksMemo.end === end) return tkRanksMemo;
     const rank = (items, at) => {
       const r = items.filter(x => x.n >= TIC.min_members).map(x => [x.k, secScore(x.c, at)]).filter(x => x[1] != null)
         .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
@@ -5679,7 +5813,7 @@
       r.heat = r.rank != null && r.rank <= hotMax && r.score > 1 && r.brd != null && r.brd >= TKC.hot_min_breadth ? 'hot'
         : r.score > 1 && r.delta != null && r.delta >= TKC.emerging_min_delta ? 'emerging' : '';
     }
-    tkRanksMemo = { sec, ind, hotMax };
+    tkRanksMemo = { end, sec, ind, hotMax };
     return tkRanksMemo;
   }
   const HEAT = { hot: 'chaud', emerging: 'émergent' };
@@ -5706,7 +5840,7 @@
     const old = sh && sh.date && (Date.parse(IND ? IND.asof : sh.at) - Date.parse(sh.date)) / 864e5 > TKC.short_stale_days;
     const bm = tkBoMap();
     return { s: c.s, n: c.n, c: c.c, cap: c.cap, dv: bm ? bm.get(c.s) ?? bm.get(sym) ?? null : null, flt: (sh && sh.flt) || c.flt, kept: !!c.kept, ti: c.ti, tiPrev: c.ti_prev, rankInd: c.rank_ind, adr: c.adr == null ? null : c.adr, ga: !!c.ga,
-             secName, indName, sec: R ? R.sec.map.get(secName) : null, ind: R ? R.ind.map.get(indName) : null, sh, old };
+             secName, indName, sec: R ? R.sec.map.get(secName) : null, ind: R ? R.ind.map.get(indName) : null, sh, old, ...(inPast() ? archStock(c.s, indName) : {}) };
   }
   const TK_DEFS = {
     sym:  { label: 'Ticker', k: 'sym', dir: 1, left: true },
@@ -5886,7 +6020,7 @@
   // list : tickers de la liste d'où vient le titre (ordre affiché) → ‹ › et flèches du clavier passent de l'un à l'autre sans
   // fermer la fenêtre (03/11/2026, demande de l'utilisateur), avec la même durée affichée (popSpan)
   function openPop(sym, mark, list) {
-    popFrom = document.activeElement; popMark = mark || null; popSpan = null; $('tkPop').hidden = false; document.body.classList.add('popopen');
+    popFrom = document.activeElement; popMark = mark || (tab === 'sec' && IND && (inArch() || pinned) ? IND.dates[actEnd()] : null); popSpan = null; $('tkPop').hidden = false; document.body.classList.add('popopen');
     popList = Array.isArray(list) && list.length > 1 && list.includes(sym) ? list : null;
     popShow(sym); if ($('popX').focus) $('popX').focus();
   }
@@ -5922,13 +6056,15 @@
     const r = tkRow(popSym); if (!r) { $('popSub').textContent = TPC.not_found; return; }
     const S = tkStock(r, popLoad); if (S.wait) return;
     $('popSub').textContent = [r.n, r.indName + grpTxt(r), tvSecLabel(r.secName), themesOf(popSym).length ? `${ETC.label} : ${themesOf(popSym).join(', ')}` : ''].filter(Boolean).join(' · ') + (S.none ? ' · ' + TPC.no_chart : '');
-    const arr = S.none ? null : secBarsFor(S.D, S.x);
+    const arr = S.none ? null : archCut(secBarsFor(S.D, S.x)).arr;
     $('popTr').innerHTML = popTrend(r, arr);
     if (S.none) return;
     inCtx(popCtx, () => { bars = new Map(arr.map(b => [b.d, b])); ALLT = arr.map(b => b.d); });
     popCtx.sym = popSym; popPreset();
   }
-  function popPreset() { inCtx(popCtx, () => { presetViewport(TPC.range); if (popSpan) vp.from = vp.to - popSpan; clampViewport(); }); popRedraw(); }   // config : [ticker_popup] range
+  function popPreset() { inCtx(popCtx, () => { presetViewport(TPC.range); if (popSpan) vp.from = vp.to - popSpan;
+    frameAt(popMark);
+    clampViewport(); }); popRedraw(); }   // config : [ticker_popup] range
   function popRedraw() { if (popSym && popCtx.sym) inCtx(popCtx, () => { applyViewport(); drawPrice(cvPop); popOverlay(); }); }
   function popOverlay() {                                // légende : OHLC (séance survolée, sinon dernière) et marque 9M
     const d = hover >= 0 ? T[hover] : popMark && bars.get(popMark) ? popMark : null, b = (d && bars.get(d)) || [...bars.values()].pop();
@@ -5958,7 +6094,13 @@
   const TPT = TPC.trend;
   function popTrend(r, arr) {
     if (!IND) return '';
-    const R = tkRanks(), e = IND.dates.length - 1, it = (k, v) => `<span><span class="k">${escH(k)}</span>${v}</span>`;
+    const e = refEnd();
+    if (inPast()) {                                     // séance passée : tout s'arrête à la séance choisie ; fichier du groupe demandé si besoin
+      if (arr) arr = arr.filter(b => b.d <= IND.dates[e]);
+      const I = r.kept && IND.industries.find(i => i.k === r.indName);
+      if (I && !(window.TV_STOCKS && window.TV_STOCKS[I.f]) && !tvFailed.has(I.f)) tvLoad(I, renderSrch);
+    }
+    const R = tkRanks(), it = (k, v) => `<span><span class="k">${escH(k)}</span>${v}</span>`;
     const rk = (x, t) => x && x.rank != null ? `rang <b>${x.rank}</b>/${t}` : 'sans rang';
     const dv = r.ti == null ? null : (r.ti - 1) * 100, last = arr && arr.length ? arr[arr.length - 1] : null;
     const sens = r.ti != null && r.tiPrev != null ? (r.ti > r.tiPrev ? ' ↗' : r.ti < r.tiPrev ? ' ↘' : '') : '';
@@ -6855,6 +6997,7 @@
     closeMenu(); tip.style.display = 'none';
     if ((t === 'sec' || t === 'tk' || t === 'pm') && indState === 'idle')     // première ouverture : industries_data.js, puis l'onglet redessiné
       indLoad(() => { if (tab === 'sec') renderSectors(); else if (tab === 'tk') renderTickers(); else if (tab === 'pm') renderPM(); });
+    if (t !== 'sec') indSet(LIVE);                      // hors de Secteurs : toujours les données du jour
     if (t === 'sec') renderSectors();
     else if (t === 'pm') renderPM();
     else if (t === 'tk') renderTickers();
@@ -6887,7 +7030,7 @@
   function selectRange(k) {
     range = k;
     [...$('ranges').children].forEach(c => { c.className = c.textContent === k ? 'on' : ''; });
-    withTabCtx(() => { presetViewport(k); clampViewport(); });
+    withTabCtx(() => { presetViewport(k); if (tab === 'sec' && k !== 'Tout') frameAt(pinned); clampViewport(); });
     render();
   }
 

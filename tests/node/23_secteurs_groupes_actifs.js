@@ -154,10 +154,11 @@ const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]
 { const lg=legOf(A.$('secRep')._h).slice(0,2), rx='^('+lg.map(l=>l.k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')( \\(thème\\))?$', lsM={'mm.secview':'tv','mm.repfil':ls['mm.repfil']||'all'};
   const MF=boot(lsM,{after:files+'MM_CONFIG.sectors.actifs.rep_mute_families=[{label:"Famille test",match:'+JSON.stringify(rx)+'}];'});tab(MF);
   const h0=MF.$('secRep')._h, p0=(h0.match(/<path data-i=/g)||[]).length, btn=(h0.match(/<button type="button" class="rfam[^"]*" data-repfam="0"[^>]*>([^<]*)</)||[])[1];
-  MF.L.secRep.click({target:{closest:()=>({dataset:{repfam:'0'}})}}); const m1=lsM['mm.repmute']||'', h1=MF.$('secRep')._h, p1=(h1.match(/<path data-i=/g)||[]).length;
+  MF.L.secRep.click({target:{closest:()=>({dataset:{repfam:'0'}})}}); const m1=lsM['mm.repfam']||'', h1=MF.$('secRep')._h, p1=(h1.match(/<path data-i=/g)||[]).length;
   MF.L.secRep.click({target:{closest:()=>({dataset:{repfam:'0'}})}}); const h2=MF.$('secRep')._h;
-  ok('« Masquer Famille test » : un clic masque toutes ses courbes (mémorisé), un second les réaffiche',lg.length===2&&btn==='Masquer Famille test 2'&&p1===p0-2&&m1.split('\n').length>=2
-    &&/data-repfam="0" aria-pressed="true"[^>]*>Afficher Famille test 2</.test(h1)&&(h2.match(/<path data-i=/g)||[]).length===p0&&!lsM['mm.repmute'],(btn||'aucun bouton')+' · '+p0+' → '+p1+' courbes'); }
+  const bars=h=>h.slice(h.indexOf('class="rgrid"'),h.indexOf('class="repch"')), inB=h=>lg.filter(l=>bars(h).includes('</span>'+l.k+'</span>')).length;
+  ok('« Masquer Famille test » : bouton en tête du bloc ; un clic masque barres et courbes (mémorisé), un second les réaffiche',lg.length===2&&btn==='Masquer Famille test'&&h0.indexOf('data-repfam')<h0.indexOf('class="rgrid"')&&p1===p0-2&&m1==='Famille test'&&inB(h0)>0&&inB(h1)===0&&/Famille test masqué · \d+ groupes?/.test(h1)&&inB(h2)===inB(h0)
+    &&/data-repfam="0" aria-pressed="true"[^>]*>Afficher Famille test</.test(h1)&&(h2.match(/<path data-i=/g)||[]).length===p0&&!lsM['mm.repfam'],(btn||'aucun bouton')+' · '+p0+' → '+p1+' courbes'); }
 // carte de chaleur : repliée par défaut ; dépliée : une ligne par groupe qui a eu au moins un leader actif sur la fenêtre
 { const h0=A.$('secRep')._h; repClick(A,{heatfold:'1'}); const h1=A.$('secRep')._h, nR=(h1.match(/class="hrow/g)||[]).length;
   ok('carte « Tous les groupes » repliée par défaut, dépliée : une ligne par groupe, la séance marquée',/data-heatfold="1" aria-expanded="false"/.test(h0)&&!/class="hrow/.test(h0)&&nR>=barsOf(h1).length&&/class="hmk"/.test(h1)&&ls['mm.fold.heat']==='0',nR+' lignes');

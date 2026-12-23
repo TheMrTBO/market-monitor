@@ -14,9 +14,22 @@
 # d'avril, surchauffe de mai) et caler leurs seuils sur notre univers. Le plan gratuit remonte à 2 ans : rester sous ~500.
 # Rattrapage : ~300 séances, 100 par passage (3 à 4 passages du matin). Les agrégats restent dans breadth_data.js.
 sessions = 490
-keep = 500
+keep = 760             # 23/12/2026 : 500 → 760 (≈ 3 ans) : les séances déjà téléchargées de 2025 ne sont plus effacées (Polygon gratuit ne
+                       # remonte qu'à 2 ans : une séance effacée est perdue) ; ne télécharge rien de plus
 rate = 5               # appels par minute (plan gratuit Polygon / Massive)
 max_downloads = 100    # séances téléchargées au plus par passage (≈ 20 min) : un passage tient toujours avant le suivant
+
+[archive]
+batch = 150             # tickers par requête groupée Yahoo
+min_share = 0.5         # séance retenue si au moins cette part des titres y est cotée (écarte un jour férié rempli par quelques titres)
+max_missing = 0.25      # lot refusé au-delà de cette part de titres sans cours (Yahoo limité) ; 0,02 à 0,13 le 23/12/2026 (titres pas encore cotés)
+jump_alert = 4          # saut de clôture signalé (× ou ÷) : regroupement oublié à ajouter à split_fixes, ou vrai mouvement
+# archives annuelles de l'onglet Secteurs (archive_secteurs.py) : regroupements d'actions que Yahoo n'a pas répercutés sur ses cours.
+# from / to : séances mal ajustées, bornes comprises ; factor : cours × factor, volume ÷ factor. Vus le 23/12/2026 (sauts > ×4)
+split_fixes = [
+  { s = "DEC", from = "2000-01-01", to = "2023-12-04", factor = 20 },   # 1 pour 20
+  { s = "TECX", from = "2024-06-21", to = "2024-06-21", factor = 12 },  # 1 pour 12, une seule séance oubliée
+]
 
 [stockbee]
 # Market Monitor de Stockbee (fetch_stockbee.py) : Google Sheet publié, un onglet par année (même disposition de colonnes).
