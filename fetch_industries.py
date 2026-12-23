@@ -69,7 +69,22 @@ def scan_tradingview():
                            {"left": "exchange", "operation": "in_range", "right": u["exchanges"]}]})
     if len(raw) >= u["scan_limit"]:              # liste peut-être tronquée : composition fausse, on garde l'ancienne
         sys.exit(f"TradingView : {len(raw)} lignes = limite scan_limit atteinte (config/industries.toml) ; fichiers non modifiés.")
-    return [dict(zip(TV_COLS, item["d"])) for item in raw]
+    return [dict(zip(TV_COLS, item["d"])) for item in raw] + scan_adrs(scan)
+
+
+def scan_adrs(scan, u=CFG["universe"]):
+    """Lignes des ADR choisis ([universe] adrs), au sous-type des actions retenues : traités ensuite comme elles (mêmes seuils)."""
+    if not u["adrs"]:
+        return []
+    raw = scan({"columns": TV_COLS, "markets": [u["market"]], "range": [0, u["scan_limit"]],
+                "filter": [{"left": "type", "operation": "equal", "right": u["adr_type"]},
+                           {"left": "exchange", "operation": "in_range", "right": u["exchanges"]},
+                           {"left": "name", "operation": "in_range", "right": u["adrs"]}]})
+    rows = [{**dict(zip(TV_COLS, item["d"])), "subtype": u["subtype"]} for item in raw]
+    missing = sorted(set(u["adrs"]) - {r["name"] for r in rows})
+    if missing:                                  # radié, renommé ou devenu action ordinaire : liste à corriger, le reste continue
+        print(f"::warning::ADR de config/industries.toml introuvables sur TradingView : {', '.join(missing)}")
+    return rows
 
 
 def series(dates, history, universe, splits):
@@ -553,6 +568,7 @@ def main():
         universe = set(json.loads(fd.UNIVERSE_FILE.read_text())["tickers"])
     except (OSError, ValueError, KeyError):
         sys.exit("Univers introuvable (cache/universe.json) : lance python fetch_history.py.")
+    universe |= set(CFG["universe"]["adrs"])       # l'univers Polygon ne contient que les actions ordinaires (CS)
     splits = fh.load_splits_file()
     if args.soir:
         got = add_evening(dates, history, universe, splits)

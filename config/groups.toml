@@ -22,6 +22,7 @@
 # le déchiffrement quantique) : LAES (sortie de Semis mobile / RF), ARQQ, BTQ, QNC. Choix par activité ; en Bourse, LAES suit
 # surtout le panier quantique (corrélation hors S&P 0,55-0,64 avec IONQ/RGTI/QBTS, 0,07 avec PANW, 09/2025-10/2026).
 # Le thème « Quantique » de themes.toml reste inchangé.
+# 23/12/2026 (demande de l'utilisateur) : CMPS → Biotechnology, IQMX → Quantique : ADR choisis (config/industries.toml [universe] adrs).
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -182,7 +183,7 @@ words = 'dry bulk|drybulk'
 "Biotech neurologie / psychiatrie" = ["ACAD", "ANNX", "ANRO", "AXSM", "BHVN", "DNLI", "LBRX", "LTGO", "MPLT", "OVID", "PRAX", "PRTA", "RAPP", "XENE"]
 "Biotech oncologie" = ["AGEN", "AKTS", "ALLO", "AURA", "CADL", "CBIO", "CCCC", "CGEM", "CGON", "COGT", "CRVS", "CTMX", "DRTS", "ELVN", "ERAS", "EXEL", "IBRX", "IDYA", "IMMX", "IMNM", "IMTX", "INBX", "INCY", "IOVA", "JANX", "KURA", "MNPR", "NUVB", "NVCT", "OBX", "ORIC", "PBYI", "PRLD", "RCUS", "REPL", "RVMD", "SLS", "SNDX", "TNGX", "TYRA", "URGN", "VSTM", "XNCR", "ZYME"]
 "Biotech plateformes / outils / redevances" = ["ABCL", "ABSI", "DNA", "GENB", "HALO", "IAM", "LGND", "OABI", "PGEN", "RLAY", "RPRX", "RXRX", "YDES"]
-"Biotechnology" = ["ADMA", "ADRX", "ALMS", "APMD", "ARVN", "ASND", "ASPE", "ATTO", "AUPH", "AVBP", "AVLN", "BBTX", "BCAX", "BLSM", "COAG", "CORT", "CRMD", "CTNM", "DFTX", "DMAC", "DMRA", "DRUG", "EIKN", "ENTX", "EPRX", "ETRA", "FENC", "FTH", "GALT", "GHRS", "GLUE", "GYRE", "HRMY", "INDP", "INSM", "INVA", "IRON", "JAZZ", "KRSA", "KYMR", "LYCA", "MANE", "MDXG", "MNKD", "NRIX", "OBIO", "OLMA", "OMER", "PBLS", "PHAT", "PHVS", "PTGX", "PVLA", "REGN", "RLMD", "ROIV", "RZLT", "SABS", "SANA", "SEPN", "SGP", "SMMT", "SPRY", "SPTX", "SRZN", "STTK", "SVRA", "SYRE", "TECX", "TRVI", "TTRX", "VCEL", "VOGX", "VRTX"]
+"Biotechnology" = ["ADMA", "ADRX", "ALMS", "APMD", "ARVN", "ASND", "ASPE", "ATTO", "AUPH", "AVBP", "AVLN", "BBTX", "BCAX", "BLSM", "CMPS", "COAG", "CORT", "CRMD", "CTNM", "DFTX", "DMAC", "DMRA", "DRUG", "EIKN", "ENTX", "EPRX", "ETRA", "FENC", "FTH", "GALT", "GHRS", "GLUE", "GYRE", "HRMY", "INDP", "INSM", "INVA", "IRON", "JAZZ", "KRSA", "KYMR", "LYCA", "MANE", "MDXG", "MNKD", "NRIX", "OBIO", "OLMA", "OMER", "PBLS", "PHAT", "PHVS", "PTGX", "PVLA", "REGN", "RLMD", "ROIV", "RZLT", "SABS", "SANA", "SEPN", "SGP", "SMMT", "SPRY", "SPTX", "SRZN", "STTK", "SVRA", "SYRE", "TECX", "TRVI", "TTRX", "VCEL", "VOGX", "VRTX"]
 "Bois / papier" = ["BCC", "CLW", "SLVM", "SSD", "UFPI", "WFG"]
 "Boissons alcoolisées" = ["BF.A", "BF.B", "MGPI", "SAM", "STZ", "TAP"]
 "Broadcasting" = ["FUBO", "GTN", "IHRT", "NMAX", "NXST", "SBGI"]
@@ -292,7 +293,7 @@ words = 'dry bulk|drybulk'
 "Production d'énergie sur site (turbines, piles)" = ["BE", "BLDP", "BW", "EROC", "FCEL", "GNRC", "HYLN", "INIO", "PLUG", "PSIX"]
 "Publishing" = ["NYT", "SCHL", "TDAY", "WLY"]
 "Pétroliers (tankers)" = ["ASC", "CMBT", "DHT", "ECO", "FRO", "HAFN", "INSW", "NAT", "SFL", "STNG", "TEN", "TK", "TNK", "TRMD"]
-"Quantique" = ["HQ", "INFQ", "IONQ", "PSQL", "QBTS", "QNT", "QUBT", "RGTI", "XNDU"]
+"Quantique" = ["HQ", "INFQ", "IONQ", "IQMX", "PSQL", "QBTS", "QNT", "QUBT", "RGTI", "XNDU"]
 "Railroads" = ["CNI", "CP", "CSX", "GBX", "NSC", "TRN", "UNP", "WAB"]
 "Real Estate - Development" = ["FOR", "FPH", "HHH", "JOE", "SKYH"]
 "Real Estate Services" = ["AGNT", "CBRE", "CIGI", "COMP", "CSGP", "CWK", "FRPH", "FSV", "JLL", "MMI", "NMRK", "OPEN", "REAX", "RMR", "SWRD"]
