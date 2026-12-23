@@ -49,6 +49,10 @@ def kept_members(path=None):
 def download(year, tickers):
     """{ticker: {date: (o, h, l, c, v)}} de Yahoo, recul compris. Reprenable : un lot déjà téléchargé n'est pas redemandé."""
     import yfinance as yf
+    from yfinance.data import YfData
+    # un titre pas encore coté cette année-là répond par une erreur : yfinance basculait alors toutes les requêtes suivantes vers la page
+    # de consentement de Yahoo, et le lot revenait vide (23/12/2026). On reste sur l'accès simple : ni consentement, ni bascule.
+    YfData()._set_cookie_strategy = lambda *a, **k: None
     start, end = date(year, 1, 1) - timedelta(days=int(WARMUP * 1.6)), date(year + 1, 1, 1)
     folder = CACHE / str(year)
     folder.mkdir(parents=True, exist_ok=True)
@@ -91,6 +95,15 @@ def jumps(raw, limit=None):
         days = sorted(rows)
         out += [(t, b, round(r, 2)) for a, b in zip(days, days[1:]) for r in [rows[b][3] / rows[a][3]] if r > limit or r < 1 / limit]
     return out
+
+
+def drop_sessions(raw, drops=None):
+    """Retire les séances fausses de Yahoo (config/sources.toml [archive] drop)."""
+    for x in ARC["drop"] if drops is None else drops:
+        rows = raw.get(x["s"]) or {}
+        for d in [d for d in rows if x["from"] <= d <= x["to"]]:
+            del rows[d]
+    return raw
 
 
 def fix_splits(raw, fixes=None):
@@ -166,7 +179,7 @@ def main(argv):
         sys.exit("Usage : python archive_secteurs.py <année terminée> [<année> …]")
     members = kept_members()
     for y in years:
-        raw = fix_splits(download(y, sorted(m["s"] for m in members)))
+        raw = fix_splits(drop_sessions(download(y, sorted(m["s"] for m in members))))
         for t, d, r in jumps(raw):
             print(f"  saut à vérifier : {t} {d} ×{r}")
         payload, files = build(y, members, raw)

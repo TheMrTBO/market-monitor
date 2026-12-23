@@ -427,7 +427,7 @@ label = "Période"
 recent = "12 derniers mois"
 recent_sessions = 252         # séances de « 12 derniers mois » (= industries.leaders.list_sessions)
 folder = "archives"
-archives = [2025, 2024]
+archives = [2025, 2024, 2023]
 loading = "Chargement de {y}…"
 failed = "Données {y} introuvables : la page montre les données du jour. Rechoisir l'année dans le menu pour réessayer."
 chart_at = 70                 # séance passée : place sur le graphique, en % de la largeur (le reste montre la suite)

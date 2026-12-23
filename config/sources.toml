@@ -28,7 +28,13 @@ min_share = 0.5         # séance retenue si au moins cette part des titres y es
 max_missing = 0.25      # lot refusé au-delà de cette part de titres sans cours (Yahoo limité) ; 0,02 à 0,13 le 23/12/2026 (titres pas encore cotés)
 jump_alert = 4          # saut de clôture signalé (× ou ÷) : regroupement oublié à ajouter à split_fixes, ou vrai mouvement
 # archives annuelles de l'onglet Secteurs (archive_secteurs.py) : regroupements d'actions que Yahoo n'a pas répercutés sur ses cours.
-# from / to : séances mal ajustées, bornes comprises ; factor : cours × factor, volume ÷ factor. Vus le 23/12/2026 (sauts > ×4)
+# drop : séances retirées, cours sans échange ni rapport avec la vraie cotation (vus le 23/12/2026, sans volume, à 5-7 fois du prix réel)
+drop = [
+  { s = "ENLT", from = "2000-01-01", to = "2023-02-09" },   # avant l'introduction au Nasdaq du 10/02/2023
+  { s = "SEZL", from = "2000-01-01", to = "2023-09-13" },   # avant la cotation américaine
+  { s = "SUPN", from = "2022-11-23", to = "2022-11-25" },   # deux séances à 3,13 entre 19,64 et 21,03
+]
+# split_fixes, from / to : séances mal ajustées, bornes comprises ; factor : cours × factor, volume ÷ factor. Vus le 23/12/2026 (sauts > ×4)
 split_fixes = [
   { s = "DEC", from = "2000-01-01", to = "2023-12-04", factor = 20 },   # 1 pour 20
   { s = "TECX", from = "2024-06-21", to = "2024-06-21", factor = 12 },  # 1 pour 12, une seule séance oubliée

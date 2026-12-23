@@ -371,8 +371,9 @@ def check():
     ar = load("sources").get("archive", {})
     num = lambda k: isinstance(ar.get(k), (int, float)) and ar[k]
     if not (num("batch") >= 1 and 0 < num("min_share") <= 1 and 0 < num("max_missing") < 1 and num("jump_alert") > 1
+            and all({"s", "from", "to"} <= set(x) and x["from"] <= x["to"] for x in ar.get("drop", []))
             and all({"s", "from", "to", "factor"} <= set(x) and x["from"] <= x["to"] and x["factor"] > 0 for x in ar.get("split_fixes", []))):
-        errors.append("sources.archive : batch ≥ 1, 0 < min_share ≤ 1, 0 < max_missing < 1, jump_alert > 1, split_fixes = s, from ≤ to, factor > 0")
+        errors.append("sources.archive : batch ≥ 1, 0 < min_share ≤ 1, 0 < max_missing < 1, jump_alert > 1, drop = s, from ≤ to, split_fixes = s, from ≤ to, factor > 0")
     hist = load("sources").get("history", {})
     if not (isinstance(hist.get("sessions"), int) and hist["sessions"] <= hist.get("keep", 0) and hist.get("rate", 0) > 0
             and isinstance(hist.get("max_downloads"), int) and hist["max_downloads"] >= 0):
