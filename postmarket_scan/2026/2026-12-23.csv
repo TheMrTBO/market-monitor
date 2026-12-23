@@ -9,3 +9,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-23,2026-12-23T22:07:31+00:00,false,NASDAQ:JBIO,JBIO,"Jade Biosciences, Inc.",Health Technology,Biotechnology,16.89,1.62,17.89,5.92,145368,0.16,1149928642,59862184,
 2026-12-23,2026-12-23T22:07:31+00:00,false,NASDAQ:WYFI,WYFI,"WhiteFiber, Inc.",Technology Services,Data Processing Services,9.17,3.27,8.4279,-8.09,260376,0.13,402155227,10958050,
 2026-12-23,2026-12-23T22:07:31+00:00,false,NYSE:MP,MP,MP Materials Corp Class A,Non-Energy Minerals,Other Metals/Minerals,40.08,-1.84,38.26,-4.54,1905141,0.28,7278681740,144958089,
+2026-12-23,2026-12-23T22:13:30+00:00,false,NASDAQ:JBIO,JBIO,"Jade Biosciences, Inc.",Health Technology,Biotechnology,16.89,1.62,17.89,5.92,145368,0.16,1149928642,59862184,
+2026-12-23,2026-12-23T22:13:30+00:00,false,NASDAQ:USAR,USAR,"USA Rare Earth, Inc. Class A",Producer Manufacturing,Metal Fabrication,5.82,4.3,5.55,-4.64,6908907,0.37,2094285272,215357444,
+2026-12-23,2026-12-23T22:13:30+00:00,false,NASDAQ:WYFI,WYFI,"WhiteFiber, Inc.",Technology Services,Data Processing Services,9.17,3.27,8.51,-7.2,265469,0.13,402155227,10958050,
+2026-12-23,2026-12-23T22:13:30+00:00,false,NYSE:MP,MP,MP Materials Corp Class A,Non-Energy Minerals,Other Metals/Minerals,40.08,-1.84,38.045,-5.08,1981196,0.29,7278681740,144958089,
