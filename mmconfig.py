@@ -80,7 +80,7 @@ def front_config():
         "colors": d["colors"], "chart_nine": d["chart_nine"], "ticker_popup": d["ticker_popup"],
         "etf_themes": {**{k: load("etf_themes")[k] for k in ("label", "tip", "row_label", "row_max")}, "file": step("etf_themes")["output"]},
         "sectors": {"groups": d["sectors"]["groups"], "views": d["sectors"]["views"], "group_tips": d["sectors"]["group_tips"],
-                    "kpis": d["sectors"]["kpis"], "rrg": d["sectors"]["rrg"], "actifs": d["sectors"]["actifs"], "map": d["sectors"]["map"], "now": d["sectors"]["now"], "seance": d["sectors"]["seance"],
+                    "kpis": d["sectors"]["kpis"], "rrg": d["sectors"]["rrg"], "actifs": d["sectors"]["actifs"], "map": d["sectors"]["map"], "now": d["sectors"]["now"], "seance": d["sectors"]["seance"], "period": d["sectors"]["period"],
                     "breakouts": load("sources")["tv_breadth"]["breakouts"],
                     "labels": {e["symbol"]: e["label"] for e in sectors()}},
         "groups": {k: load("groups")["auto"][k] for k in ("mark", "tip")},
@@ -352,6 +352,24 @@ def check():
         errors.append("display.ti65.spark : la miniature des indices demande spark + long − 1 séances ≤ industries.output.sessions")
     if ti.get("spark", 0) + ti["long"] - 1 > ind["output"]["stock_sessions"]:
         errors.append("display.ti65.spark : la miniature des actions demande spark + long − 1 séances ≤ industries.output.stock_sessions")
+    pr = load("display")["sectors"].get("period", {})
+    if not (all(isinstance(pr.get(k), str) and pr[k] for k in ("label", "recent", "folder", "loading", "failed", "note"))
+            and isinstance(pr.get("recent_sessions"), int) and 2 <= pr["recent_sessions"] <= ind["output"]["sessions"]
+            and isinstance(pr.get("chart_at"), int) and 10 <= pr["chart_at"] <= 100
+            and isinstance(pr.get("archives"), list) and all(isinstance(y, int) for y in pr["archives"])
+            and pr["archives"] == sorted(set(pr["archives"]), reverse=True)):
+        errors.append("display.sectors.period : textes non vides, 2 ≤ recent_sessions ≤ industries.output.sessions, 10 ≤ chart_at ≤ 100, archives = années décroissantes sans doublon")
+    else:
+        absent = [y for y in pr["archives"] if not (CONFIG.parent / pr["folder"] / f"{y}.js").is_file()]
+        if absent:
+            errors.append(f"display.sectors.period : archive absente pour {absent} (python archive_secteurs.py <année>)")
+        if pr["folder"] not in load("storage")["site"]["dirs"]:
+            errors.append("display.sectors.period : dossier absent de storage.site.dirs (non publié)")
+    ar = load("sources").get("archive", {})
+    num = lambda k: isinstance(ar.get(k), (int, float)) and ar[k]
+    if not (num("batch") >= 1 and 0 < num("min_share") <= 1 and 0 < num("max_missing") < 1 and num("jump_alert") > 1
+            and all({"s", "from", "to", "factor"} <= set(x) and x["from"] <= x["to"] and x["factor"] > 0 for x in ar.get("split_fixes", []))):
+        errors.append("sources.archive : batch ≥ 1, 0 < min_share ≤ 1, 0 < max_missing < 1, jump_alert > 1, split_fixes = s, from ≤ to, factor > 0")
     hist = load("sources").get("history", {})
     if not (isinstance(hist.get("sessions"), int) and hist["sessions"] <= hist.get("keep", 0) and hist.get("rate", 0) > 0
             and isinstance(hist.get("max_downloads"), int) and hist["max_downloads"] >= 0):

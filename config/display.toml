@@ -419,6 +419,20 @@ default_view_in = "all"       # vue dans un secteur ou une industrie (peu de mem
 folded = true
 shown = true                  # retirée le 27/10/2026 (aucune avance mesurée, tests 13-14), remise le 03/11/2026 à la demande de l'utilisateur, en fin d'onglet ; false = la retirer
 
+[sectors.period]
+# Menu « Période » de la frise des phases (demande de l'utilisateur du 23/12/2026). 12 mois et année en cours : industries_data.js.
+# archives : années passées, un fichier par année (<folder>/<année>.js, chargé quand on la choisit) et ses cours par action
+# (<folder>/<année>/<groupe>.js, à la demande), écrits par archive_secteurs.py. Ajouter une année : la générer, puis la lister ici.
+label = "Période"
+recent = "12 derniers mois"
+recent_sessions = 252         # séances de « 12 derniers mois » (= industries.leaders.list_sessions)
+folder = "archives"
+archives = [2025, 2024]
+loading = "Chargement de {y}…"
+failed = "Données {y} introuvables : la page montre les données du jour. Rechoisir l'année dans le menu pour réessayer."
+chart_at = 70                 # séance passée : place sur le graphique, en % de la largeur (le reste montre la suite, sauf année archivée)
+note = "Année {y} : actions et groupes d'aujourd'hui appliqués à l'époque (sociétés disparues depuis absentes), cours Yahoo. Fiches : capitalisation, flottant et short interest actuels."
+
 [sectors.seance]
 # Séance réellement affichée dans l'onglet Secteurs (demande de l'utilisateur du 22/12/2026 : le jour choisi pouvait montrer les
 # données de la veille sans le dire). Bandeau en tête de l'onglet, rappel dans la Répartition et le Classement.
@@ -476,9 +490,13 @@ rep_filter_labels = ["Chauds + neufs", "Neufs", "Chauds", "Top {n}", "Recherche"
 rep_heat_label = "Tous les groupes"   # carte de chaleur sous « Évolution » (22/12/2026) : une ligne par groupe, une colonne par séance
 rep_heat_color = "#2a78d6"            # teinte de la carte de chaleur (plus foncé = plus de leaders actifs)
 rep_heat_cap = 8                      # à partir de ce nombre de leaders actifs, case au plus foncé (échelle log en dessous)
-# familles masquables d'un clic dans « Évolution » (22/12/2026, demande de l'utilisateur) : bouton « Masquer {label} » sous les courbes ;
+# familles masquables d'un clic (22/12/2026) : bouton « Masquer {label} » toujours en tête du bloc (23/12/2026, demande de l'utilisateur) ; barres,
+# courbes et « Tous les groupes » ; les parts restent celles du total ;
 # match = expression régulière sur le nom du groupe (sans casse) ; les groupes restent séparés partout ailleurs
 rep_mute_families = [{ label = "Biotech", match = "^biotech" }]
+rep_mute_hide_tip = "Masquer les groupes {f} dans les barres, les courbes et « Tous les groupes »"
+rep_mute_show_tip = "Réafficher les groupes {f}"
+rep_mute_line = "{f} masqué · {g} groupes · {n} leaders actifs"
 rep_colors = ["#2a78d6", "#d65db1", "#1f9d55", "#c9455b", "#8a63d2", "#1aa3a3", "#9bbf3a", "#7b8cff", "#9c6b4e"]   # couleur fixe par groupe (place tirée de sa clé, 22/12/2026) ; reprises sur les barres de répartition (22/12/2026) ; pas d'orange : réservé à la surbrillance de la recherche (--hl)
 label = "Leaders actifs"       # bloc (« Groupes actifs » jusqu'au 02/11/2026 : section Réveil en double avec Convergence des 9M, retirée)
 leaders_label = "Leaders actifs"
