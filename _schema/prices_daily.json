@@ -1,6 +1,6 @@
 {
   "name": "prices_daily",
-  "description": "Bougies journalières QQQ, IWM (Yahoo) et BTC (Coinbase)",
+  "description": "Bougies journalières QQQ, IWM (Yahoo, prices_data.js) et BTC (Coinbase, btc_data.js)",
   "primary_key": [
     "symbol",
     "session_date"

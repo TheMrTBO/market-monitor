@@ -14,7 +14,7 @@ Lecture rapide : `duckdb -c "select * from read_csv_auto('prices_daily/*/*.csv')
 | `stockbee_daily` | session_date | month | Breadth Stockbee (Market Monitor), une ligne par séance |
 | `breadth_own_daily` | session_date | month | Calcul maison du breadth (clôtures Polygon / Massive) |
 | `tv_breadth_daily` | session_date | month | Breadth relevé sur le screener TradingView : T2108 et ±4 % TC2000 (aucun historique chez TradingView : un relevé par séance depuis le 19/10/2026 ; ±4 % depuis le 20/10/2026) |
-| `prices_daily` | symbol, session_date | month | Bougies journalières QQQ, IWM (Yahoo) et BTC (Coinbase) |
+| `prices_daily` | symbol, session_date | month | Bougies journalières QQQ, IWM (Yahoo, prices_data.js) et BTC (Coinbase, btc_data.js) |
 | `sectors_daily` | symbol, session_date | month | Bougies journalières des ETF de config/sectors.toml (Yahoo) |
 | `vix_daily` | session_date | month | VIX (CBOE) |
 | `postmarket_scan` | session_date, taken_at, ticker | day | Chaque relevé du scan post-market (toutes les 15 min) : ce que montrait le scan à l'heure du relevé ; la liste finale d'une séance = son dernier relevé |
