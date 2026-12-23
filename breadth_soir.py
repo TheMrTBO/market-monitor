@@ -31,14 +31,16 @@ class Stale(Exception):
     """Le cache Polygon ou le relevé TradingView ne permettent pas de calculer la séance."""
 
 
-def snapshot(items):
+def snapshot(items, adrs=()):
     """{ticker: (clôture, volume, clôture de la veille, ouverture, plus haut, plus bas)} des actions ordinaires du relevé (mêmes
-    règles que le T2108) ; les trois dernières servent aux bougies de l'onglet Secteurs (fetch_industries.py --soir)."""
-    from fetch_tv_breadth import SCAN_COLS, common
+    règles que le T2108) ; les trois dernières servent aux bougies de l'onglet Secteurs (fetch_industries.py --soir),
+    qui demande aussi ses ADR choisis (adrs)."""
+    from fetch_tv_breadth import CFG as TV, SCAN_COLS, common, extra
     out = {}
     for d in items:
         r = dict(zip(SCAN_COLS, d))
-        if common(r) and None not in (r.get("name"), r.get("close"), r.get("close[1]"), r.get("volume")) and r["close[1]"] > 0:
+        adr = r.get("name") in adrs and extra(r) and r.get("exchange") in (None, *TV["exchanges"])
+        if (common(r) or adr) and None not in (r.get("name"), r.get("close"), r.get("close[1]"), r.get("volume")) and r["close[1]"] > 0:
             out[r["name"]] = (r["close"], r["volume"], r["close[1]"], r.get("open"), r.get("high"), r.get("low"))
     return out
 

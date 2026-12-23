@@ -129,7 +129,8 @@ Après toute modification : `python mmconfig.py --js --check` puis `bash tests/r
   `fetch_industries.py` ci-dessus.
 - **Suivre un ADR dans Secteurs et Tickers** (23/12/2026 ; les autres ADR restent exclus) : ajouter son ticker à `config/industries.toml
   [universe] adrs` **et** à un groupe de `config/groups.toml` (`--check` le vérifie) → `--js --check` → tests. Il passe les mêmes seuils que
-  les actions (`fetch_industries.scan_adrs`) ; il apparaît à la séance suivante. Le breadth maison ne change pas (actions ordinaires seules).
+  les actions (`fetch_industries.scan_adrs`) ; il apparaît au passage suivant du robot (`add_new_adrs`), et la séance provisoire du soir le garde
+  (`breadth_soir.snapshot(adrs)`). Le breadth maison ne change pas (actions ordinaires seules).
 - **Classer une action / valider un groupe provisoire** : ajouter son ticker à un groupe de `config/groups.toml [groups]` (un seul
   groupe ; nouveau groupe = nouvelle clé) → `--js --check` → tests ; recalcul complet au passage suivant. Liste des provisoires
   retenus : colonnes `kept` = 1 et `ga` = 1 de `tickers_data.js`.
