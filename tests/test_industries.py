@@ -280,6 +280,16 @@ check("scanner : seuls les ADR choisis sont demandés, puis traités comme des a
       and [(r["name"], r["subtype"]) for r in rows] == [("AAA", u["subtype"]), (adr_name, u["subtype"])]
       and [r["name"] for r in fi.universe_rows(rows)] == ["AAA", adr_name])
 check("scanner : liste d'ADR vide, aucune requête", fi.scan_adrs(None, {**u, "adrs": []}) == [])
+ask = []
+def new_scan(payload):
+    ask.append(payload["filter"][2]["right"])
+    return [{"d": [t, t, "NYSE", "", "Tech", "Soft", 1e9]} for t in ask[-1]]
+def mute(payload):
+    raise RuntimeError("TradingView injoignable")
+got = fi.add_new_adrs([{"name": adr_name}], new_scan)
+check("composition reprise : seuls les ADR nouveaux de la liste sont demandés et ajoutés",
+      ask == [u["adrs"][1:]] and {r["name"] for r in got} == set(u["adrs"]) and fi.add_new_adrs(got, mute) is got)
+check("composition reprise : TradingView muet, composition inchangée", fi.add_new_adrs([{"name": adr_name}], mute) == [{"name": adr_name}])
 fake.scan = lambda payload: [{"d": ["T%d" % i, "", "NYSE", "common", "S", "I", 1e9]} for i in range(u["scan_limit"])]
 try:
     fi.scan_tradingview(); truncated = False
@@ -316,7 +326,8 @@ def soir_test():
         tmp = Path(tmp)
         keep = {(m, k): getattr(m, k) for m, k in ((fi, "OUT"), (fi, "TICKERS_OUT"), (fi, "FOLDER"), (fi, "DESCRIPTIONS"), (fi, "scan_tradingview"),
                 (tb, "OUT"), (tb, "screener"), (tb, "measure"), (fd, "UNIVERSE_FILE"), (fh, "load_history"), (fh, "load_splits_file"))}
-        argv = sys.argv
+        argv, all_adrs = sys.argv, fi.CFG["universe"]["adrs"]
+        fi.CFG["universe"]["adrs"] = [adr_name]
         try:
             fi.OUT, fi.TICKERS_OUT, fi.FOLDER, fi.DESCRIPTIONS = tmp / "industries_data.js", tmp / "tickers_data.js", tmp / "industries", tmp / "x.json"
             tb.OUT, fd.UNIVERSE_FILE = tmp / "tv.js", tmp / "u.json"
@@ -325,7 +336,8 @@ def soir_test():
             fh.load_history, fh.load_splits_file = lambda: (list(cached), {x: hist[x] for x in cached}), lambda: {}
             prev = hist[ds[-2]]
             tb.screener = lambda: [[{"name": t, "close": r[0], "volume": r[1], "open": r[2], "high": r[3], "low": r[4], "close[1]": prev[t][0],
-                                     "subtype": tb.CFG["subtype"], "type": tb.CFG["type"], "exchange": tb.CFG["exchanges"][0]}.get(k) for k in tb.SCAN_COLS]
+                                     "subtype": "" if t == adr_name else tb.CFG["subtype"], "type": "dr" if t == adr_name else tb.CFG["type"],
+                                     "exchange": tb.CFG["exchanges"][0]}.get(k) for k in tb.SCAN_COLS]
                                    for t, r in hist[D].items()]
             tb.measure = lambda items, now: (D, (50, 30, 1, 1))
             tb.write_js([[D, 41.0, 5000, 7, 3]], None, tb.OUT)
@@ -339,6 +351,9 @@ def soir_test():
             run("--soir")
             ev = read()
             stocks = {p.name: p.read_text() for p in fi.FOLDER.glob("*.js")}
+            tk_ev = json.loads(fi.TICKERS_OUT.read_text().split("=", 1)[1].strip().rstrip(";"))
+            check("soir : ADR choisi retenu, avec la clôture du jour", any(
+                r[0] == adr_name and r[fi.TK_COLS.index("kept")] == 1 and r[fi.TK_COLS.index("c")] == hist[D][adr_name][0] for r in tk_ev["rows"]))
             check("soir : séance du jour, marquée provisoire, plus rien à calculer", ev["asof"] == D and ev.get("prov") is True and not fi.needed())
             before = fi.OUT.read_text()
             run()
@@ -358,6 +373,7 @@ def soir_test():
             run("--soir")
             check("soir : cache pas à la veille, rien n'est écrit", fi.OUT.read_text() == before)
         finally:
+            fi.CFG["universe"]["adrs"] = all_adrs
             sys.argv = argv
             for (m, k), v in keep.items():
                 setattr(m, k, v)

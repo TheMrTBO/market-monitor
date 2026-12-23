@@ -72,6 +72,22 @@ def scan_tradingview():
     return [dict(zip(TV_COLS, item["d"])) for item in raw] + scan_adrs(scan)
 
 
+def add_new_adrs(rows, scan=None):
+    """Composition reprise d'une séance déjà publiée + ADR ajoutés depuis à la liste : visibles au passage suivant, sans attendre
+    la prochaine séance. Rien à ajouter : aucune requête. TradingView muet : composition inchangée."""
+    u, known = CFG["universe"], {r["name"] for r in rows}
+    new = [t for t in u["adrs"] if t not in known]
+    if not new:
+        return rows
+    try:
+        if scan is None:
+            from fetch_postmarket import scan
+        return rows + scan_adrs(scan, {**u, "adrs": new})
+    except RuntimeError as e:
+        print(f"::warning::ADR {', '.join(new)} non ajoutés : {e}")
+        return rows
+
+
 def scan_adrs(scan, u=CFG["universe"]):
     """Lignes des ADR choisis ([universe] adrs), au sous-type des actions retenues : traités ensuite comme elles (mêmes seuils)."""
     if not u["adrs"]:
@@ -540,7 +556,7 @@ def add_evening(dates, history, universe, splits):
         print(f"Secteurs du soir : séance {day} déjà publiée.")
         return None
     try:
-        today, today_splits = bs.merge(day, bs.snapshot(items), dates, history, universe)
+        today, today_splits = bs.merge(day, bs.snapshot(items, CFG["universe"]["adrs"]), dates, history, universe)
     except bs.Stale as e:
         print(f"::warning::Secteurs du soir impossible : {e}. La séance attendra le calcul Polygon de la nuit.")
         return None
@@ -581,6 +597,7 @@ def main():
         sys.exit(f"Historique insuffisant : {len(dates)} séances en cache (minimum {need}). Lance python fetch_history.py.")
     close, vol, ohlc = series(dates, history, universe, splits)
     tv, scan, fallback = composition(dates[-1], *((None, None) if args.rescan else published_universe()))
+    tv = add_new_adrs(tv)
     tv = regroup(tv, load_descriptions())          # groupes de config/groups.toml à la place des industries TradingView
     members = select(tv, close, vol)
     payload, files = compute(dates, close, vol, members, ohlc=ohlc)
