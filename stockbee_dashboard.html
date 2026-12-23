@@ -1589,8 +1589,10 @@
   // ?v=<horodatage>, ce qui force le navigateur à retélécharger les données les plus récentes.
   (function () {
     var m = location.search.match(/[?&]v=(\d+)/), q = m ? '?v=' + m[1] : '';
+    // empreinte de config_data.js, écrite par build_site.py à la publication : une page neuve ne lit jamais une ancienne configuration en cache
+    var cfgHash = '';
     ['config_data.js', 'stockbee_data.js', 'breadth_data.js', 'tv_breadth_data.js', 'prices_data.js', 'btc_data.js', 'vix_data.js', 'sectors_data.js', 'postmarket_data.js', 'status_data.js', 'etf_themes_data.js', 'intraday_data.js'].forEach(function (f) {
-      document.write('<script src="' + f + q + '"><\/script>');
+      document.write('<script src="' + f + (f === 'config_data.js' && cfgHash ? (q ? q + '&' : '?') + 'h=' + cfgHash : q) + '"><\/script>');
     });
   })();
 </script>
@@ -2870,7 +2872,7 @@
   const inArch = () => !!(IND && IND.year);               // l'onglet lit une année archivée
   const inPast = () => inArch() || !!(IND && pinned && tab === 'sec' && actEnd() < IND.dates.length - 1);   // onglet Secteurs sur une séance passée, toutes périodes
   const refEnd = () => inPast() ? actEnd() : IND.dates.length - 1;   // séance des rangs, fiches et résumés : la dernière, ou celle choisie dans l'année archivée
-  function archCut(arr) {                              // année archivée : graphique arrêté à la séance choisie (relecture sans voir la suite ; ‹ › avance séance par séance)
+  function archCut(arr) {                              // année archivée : barres jusqu'à la séance choisie (résumé de tendance de la fenêtre ; les graphiques, eux, montrent la suite)
     const ref = inArch() ? IND.dates[refEnd()] : '', a = ref && arr ? arr.filter(b => b.d <= ref) : arr;
     return a && a.length ? { arr: a, ref } : { arr, ref: '' };
   }
@@ -2951,9 +2953,9 @@
     // version = séance des données (le fichier ne change qu'avec elle) : jamais un fichier de la veille en cache à côté
     // du classement du jour ; ?v= de la page (bouton « Actualiser ») en plus
     const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null;
-    const el = document.createElement('script');
+    const el = document.createElement('script'), V = ind.f.includes('/') ? IND : LIVE;
     // année archivée : f = « <année>/<groupe> », dossier de [sectors.period] ; sinon dossier des groupes du jour
-    el.src = `${ind.f.includes('/') ? PERC.folder : TIC.folder}/${ind.f.split('/').map(encodeURIComponent).join('/')}.js?v=${IND.asof.replace(/-/g, '')}${IND.prov ? 'p' : ''}${m ? m[1] : ''}`;
+    el.src = `${ind.f.includes('/') ? PERC.folder : TIC.folder}/${ind.f.split('/').map(encodeURIComponent).join('/')}.js?v=${V.asof.replace(/-/g, '')}${V.prov ? 'p' : ''}${m ? m[1] : ''}`;
     const wake = () => { const w = tvWaiters.get(ind.f) || new Set(); tvWaiters.delete(ind.f); w.forEach(fn => fn()); };
     el.onload = () => { tvLoading.delete(ind.f); if (!(window.TV_STOCKS && window.TV_STOCKS[ind.f])) tvFailed.add(ind.f); wake(); };
     el.onerror = () => { tvLoading.delete(ind.f); tvFailed.add(ind.f); wake(); };
@@ -5579,9 +5581,34 @@
     }
     return secCache.get(key);
   }
+  // année archivée : la suite vient de l'année d'après (archive suivante, sinon données du jour), collée à la dernière séance commune
+  // et remise à son échelle (indice de groupe : autre base ; action : split depuis). Demande de l'utilisateur du 23/12/2026.
+  function secNext(D, x, after) {                        // {D, x} prolongés ; inchangés si rien à ajouter ou fichier pas encore là (after rappelé à son arrivée)
+    const same = { D, x }; if (!inArch() || D.kind === 'etf') return same;
+    const ny = String(+IND.year + 1), N = perArch(ny) ? perFile(ny) : LIVE;
+    let nd = null, nx = null, vu = 1;
+    if (D.kind === 'sec' || D.kind === 'ind') {
+      if (!N) { perLoad(ny); return same; }
+      const q = (D.kind === 'sec' ? N.sectors : N.industries).find(i => i.k === x.s); if (q) { nd = N.dates; nx = { c: q.c, b: q.b }; }
+    } else {
+      const I = x.ind || D.ind || IND.industries.find(i => i.k === x.indName); if (!I) return same;
+      const J = perArch(ny) ? { f: ny + '/' + I.f.split('/').pop() } : LIVE.industries.find(i => i.k === I.k); if (!J) return same;
+      const F = window.TV_STOCKS && window.TV_STOCKS[J.f];
+      if (!F) { if (!tvFailed.has(J.f)) tvLoad(J, after); return same; }
+      const row = F.rows.find(r => r[0] === x.s); if (row) { nd = F.dates; nx = { c: row[3], v: row[4], op: row[5], h: row[6], l: row[7] }; vu = F.vu || 1; }
+    }
+    if (!nx) return same;
+    const at = new Map(D.dates.map((d, i) => [d, i])); let j = nd.length - 1;
+    while (j >= 0 && !(nx.c[j] && at.has(nd[j]) && x.c[at.get(nd[j])])) j--;
+    if (j < 0) return same;                              // aucune séance commune : pas de raccord sûr
+    const e = at.get(nd[j]), f = x.c[e] / nx.c[j], s = Math.abs(f - 1) > PERC.join_tolerance ? f : 1, g = vu / (D.vu || 1) / s;
+    const join = (a, b, m) => a ? a.slice(0, e + 1).concat(nd.slice(j + 1).map((_, i) => b && b[j + 1 + i] != null ? b[j + 1 + i] * m : null)) : a;
+    return { D: { ...D, key: D.key + '|suite' + ny, dates: D.dates.slice(0, e + 1).concat(nd.slice(j + 1)) },
+             x: { ...x, c: join(x.c, nx.c, s), v: join(x.v, nx.v, g), op: join(x.op, nx.op, s), h: join(x.h, nx.h, s), l: join(x.l, nx.l, s), b: join(x.b, nx.b, 1) } };
+  }
   function secLoad() {                                   // lie les barres de l'élément sélectionné au contexte ; fenêtre : préréglage ou mêmes dates
     const D = secD, x = D && D.items.find(s => s.s === secSel); if (!x) return;
-    const cut = archCut(secBarsFor(D, x)), arr = cut.arr, ses = pinned || '', id = D.key + '|' + x.s + '|' + ses, changed = secCtx.sym !== id, moved = secCtx.ses !== ses;
+    const S = secNext(D, x, renderSectors), arr = secBarsFor(S.D, S.x), ses = pinned || '', id = S.D.key + '|' + x.s + '|' + ses, changed = secCtx.sym !== id, moved = secCtx.ses !== ses;
     inCtx(secCtx, () => {
       const span0 = secCtx.sym && range == null && ALLT.length ? vp.to - vp.from : null;   // zoom choisi à la main
       let keep = null;
@@ -5593,7 +5620,7 @@
       bars = new Map(arr.map(b => [b.d, b]));
       ALLT = arr.map(b => b.d);
       if (changed) {
-        if (cut.ref || moved || !keep) {                 // autre séance (ou premier affichage) : cadré sur elle ; année archivée : la fenêtre finit à cette séance
+        if (moved || !keep) {                            // autre séance (ou premier affichage) : cadré sur elle
           presetViewport(range || '6M'); if (span0) vp.from = vp.to - span0;
           if (range !== 'Tout') frameAt(ses);
         } else {
@@ -5998,7 +6025,7 @@
     if (!F) { if (!tvFailed.has(I.f)) { tvLoad(I, after); return { wait: true }; } return { none: true }; }
     const row = F.rows.find(x => x[0] === r.s); if (!row) return { none: true };
     const [s, n, cap, c, v, o, h, l] = row;
-    return { D: { kind: 'stk', key: 'stk|' + I.k, dates: F.dates, vu: F.vu || 1 }, x: { s, n, c, v, ...(o ? { op: o, h, l } : {}) } };
+    return { D: { kind: 'stk', key: 'stk|' + I.k, dates: F.dates, vu: F.vu || 1, ind: I }, x: { s, n, c, v, ...(o ? { op: o, h, l } : {}) } };
   }
   function tkLoadChart(r) {
     const S = r ? tkStock(r) : { none: true }, arr = S.D ? secBarsFor(S.D, S.x) : [];
@@ -6056,8 +6083,8 @@
     const r = tkRow(popSym); if (!r) { $('popSub').textContent = TPC.not_found; return; }
     const S = tkStock(r, popLoad); if (S.wait) return;
     $('popSub').textContent = [r.n, r.indName + grpTxt(r), tvSecLabel(r.secName), themesOf(popSym).length ? `${ETC.label} : ${themesOf(popSym).join(', ')}` : ''].filter(Boolean).join(' · ') + (S.none ? ' · ' + TPC.no_chart : '');
-    const arr = S.none ? null : archCut(secBarsFor(S.D, S.x)).arr;
-    $('popTr').innerHTML = popTrend(r, arr);
+    const X = S.none ? null : secNext(S.D, S.x, popLoad), arr = X && secBarsFor(X.D, X.x);
+    $('popTr').innerHTML = popTrend(r, archCut(arr).arr);
     if (S.none) return;
     inCtx(popCtx, () => { bars = new Map(arr.map(b => [b.d, b])); ALLT = arr.map(b => b.d); });
     popCtx.sym = popSym; popPreset();

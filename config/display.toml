@@ -430,7 +430,8 @@ folder = "archives"
 archives = [2025, 2024]
 loading = "Chargement de {y}…"
 failed = "Données {y} introuvables : la page montre les données du jour. Rechoisir l'année dans le menu pour réessayer."
-chart_at = 70                 # séance passée : place sur le graphique, en % de la largeur (le reste montre la suite, sauf année archivée)
+chart_at = 70                 # séance passée : place sur le graphique, en % de la largeur (le reste montre la suite)
+join_tolerance = 0.005        # suite d'une année archivée : cours de l'année d'après remis à l'échelle si la séance commune diffère de plus de 0,5 % (split)
 note = "Année {y} : actions et groupes d'aujourd'hui appliqués à l'époque (sociétés disparues depuis absentes), cours Yahoo. Fiches : capitalisation, flottant et short interest actuels."
 
 [sectors.seance]

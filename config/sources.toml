@@ -19,6 +19,9 @@ keep = 760             # 23/12/2026 : 500 → 760 (≈ 3 ans) : les séances dé
 rate = 5               # appels par minute (plan gratuit Polygon / Massive)
 max_downloads = 100    # séances téléchargées au plus par passage (≈ 20 min) : un passage tient toujours avant le suivant
 
+[yahoo]
+hole_tolerance = 0.005  # séance oubliée par Yahoo mais déjà publiée (22/12/2026) : gardée si la clôture commune d'avant diffère d'au plus 0,5 % (pas de split)
+
 [archive]
 batch = 150             # tickers par requête groupée Yahoo
 min_share = 0.5         # séance retenue si au moins cette part des titres y est cotée (écarte un jour férié rempli par quelques titres)

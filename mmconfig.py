@@ -356,15 +356,18 @@ def check():
     if not (all(isinstance(pr.get(k), str) and pr[k] for k in ("label", "recent", "folder", "loading", "failed", "note"))
             and isinstance(pr.get("recent_sessions"), int) and 2 <= pr["recent_sessions"] <= ind["output"]["sessions"]
             and isinstance(pr.get("chart_at"), int) and 10 <= pr["chart_at"] <= 100
+            and isinstance(pr.get("join_tolerance"), float) and 0 < pr["join_tolerance"] <= 0.05
             and isinstance(pr.get("archives"), list) and all(isinstance(y, int) for y in pr["archives"])
             and pr["archives"] == sorted(set(pr["archives"]), reverse=True)):
-        errors.append("display.sectors.period : textes non vides, 2 ≤ recent_sessions ≤ industries.output.sessions, 10 ≤ chart_at ≤ 100, archives = années décroissantes sans doublon")
+        errors.append("display.sectors.period : textes non vides, 2 ≤ recent_sessions ≤ industries.output.sessions, 10 ≤ chart_at ≤ 100, 0 < join_tolerance ≤ 0,05, archives = années décroissantes sans doublon")
     else:
         absent = [y for y in pr["archives"] if not (CONFIG.parent / pr["folder"] / f"{y}.js").is_file()]
         if absent:
             errors.append(f"display.sectors.period : archive absente pour {absent} (python archive_secteurs.py <année>)")
         if pr["folder"] not in load("storage")["site"]["dirs"]:
             errors.append("display.sectors.period : dossier absent de storage.site.dirs (non publié)")
+    if not 0 < load("sources").get("yahoo", {}).get("hole_tolerance", 0) <= 0.05:
+        errors.append("sources.yahoo.hole_tolerance : entre 0 et 0,05")
     ar = load("sources").get("archive", {})
     num = lambda k: isinstance(ar.get(k), (int, float)) and ar[k]
     if not (num("batch") >= 1 and 0 < num("min_share") <= 1 and 0 < num("max_missing") < 1 and num("jump_alert") > 1

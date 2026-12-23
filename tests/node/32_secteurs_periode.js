@@ -113,6 +113,16 @@ pick(A,'12m');ok('12 derniers mois : dernière séance, bandeau retiré',A.$('dP
   const t=(A.$('secTitle').textContent||'').split(' ·')[0], F=A.sb.TV_STOCKS[I.f], x=F.rows.find(q=>q[0]===t), k=F.dates.indexOf(d0);
   const f=strip(A.$('secFacts')._h).replace(/\s/g,''), v=x?x[3][k].toFixed(2).replace('.',','):null;
   ok('12 derniers mois, séance passée : clôture de cette séance dans la fiche',v!=null&&x[3][k]!==x[3][x[3].length-1]&&f.includes('Clôture'+v),t+' '+v+' | '+f.slice(0,40)); }
+// la suite après la séance choisie : dernière séance de l'archive la plus ancienne, prolongée par l'année d'après sans saut
+{ const C=boot({'mm.secview':'tv','mm.secrefonte':'1','mm.tvnav':JSON.stringify({lvl:'ind',sec:'all',ind:null})},{tiles:false});
+  tab(C,'sec'); pick(C,Y2); arrive(C,new RegExp('^'+P.folder+'/'+Y2+'\\.js')); const ny=String(+Y2+1), O=C.sb.SECTEURS_ANNEES[Y2];
+  const g=O.industries.filter(x=>x.n>=CFG.industries.min_members)[0].k; C.L.secRows.click({target:{closest:sel=>sel==='[data-open]'?{dataset:{open:g}}:null}});
+  arrive(C,new RegExp('^'+P.folder+'/'+Y2+'/')); const want=scripts(C).filter(x=>x.src.startsWith(P.folder+'/'+ny+'/')).pop();
+  ok('dernière séance de l\'année : fichier de l\'année suivante demandé',C.$('dPick').value===O.asof&&!!want,want&&want.src);
+  const right=()=>(C.R.secCanvas||[]).filter(r=>r[1]>900*(P.chart_at+3)/100&&r[1]<840&&r[3]<30).length;   // bougies et volumes à droite de la séance choisie
+  C.R.secCanvas=[]; date(C,O.dates[O.dates.length-2]); date(C,O.asof); C.R.secCanvas=[]; C.L.secRows.click({target:{closest:()=>null}}); const n0=right();
+  C.R.secCanvas=[]; arrive(C,new RegExp('^'+P.folder+'/'+ny+'/')); const n1=right();
+  ok('suite reçue : bougies dessinées après la séance choisie, qui ne change pas',C.$('dPick').value===O.asof&&n1>=20&&n0===0,n0+' puis '+n1); }
 // première séance d'une nouvelle année (dernière séance renommée) : menu à jour, frise d'une bande, rien ne casse
 { const ny=String(+cur+1), d=ny+'-01-04', B=boot({'mm.secview':'tv','mm.secrefonte':'1','mm.tvnav':JSON.stringify({lvl:'ind',sec:'all',ind:null})},{tiles:false,
     after:`{const D='${d}',I=INDUSTRIES,R=STOCKBEE.rows,o=I.asof,i=R.findIndex(r=>r[0]===o||r.date===o);I.dates[I.dates.length-1]=D;I.asof=D;if(i>=0){if(Array.isArray(R[i]))R[i][0]=D;else R[i].date=D;}}`});

@@ -38,6 +38,8 @@ echo "--- test Python : vue TradingView de l'onglet Secteurs (indices, filtres, 
 python3 tests/test_industries.py || fail=1
 echo "--- test Python : années passées de l'onglet Secteurs (archives)"
 python3 tests/test_archive_secteurs.py || fail=1
+echo "--- test Python : séances oubliées par Yahoo (QQQ, IWM, ETF)"
+python3 tests/test_yahoo_trous.py || fail=1
 echo "--- test Python : short interest de l'onglet Tickers (lots, erreurs, controle)"
 python3 tests/test_short.py || fail=1
 echo "--- test Python : thèmes des actions d'après les ETF (N-PORT, rapprochement des tickers, contrôle)"
