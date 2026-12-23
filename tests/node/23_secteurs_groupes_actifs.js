@@ -119,7 +119,7 @@ actClick(A,{actfold:'1'});
 { const dayR=exp, cR={}; dayR.forEach(([sy,ii])=>{const ik='i:'+IND.industries[ii].k, th=act.find(g=>g.kind==='th'&&g.m.has(sy)), k=actKeys.has(ik)?IND.industries[ii].k:th.k; cR[k]=(cR[k]||0)+1;});
   const wantR=Object.entries(cR).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)), hR=A.$('secRep')._h, un=x=>x.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
   ok('barres : une pastille Neuf ou Chaud par groupe',(hR.match(/<span class="rn"><span class="etat (neuf|chaud)">(Neuf|Chaud)<\/span>/g)||[]).length===Math.min(AC.rep_top,wantR.length));
-  const gotR=[...hR.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span><span class="rv">(\d+)</g)].map(m=>[un(m[1]),+m[2]]);
+  const gotR=[...hR.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb"[^>]*><\/span><\/span>(?:<span class="rvo[^"]*">[^<]*<\/span>)<span class="rv">(\d+)</g)].map(m=>[un(m[1]),+m[2]]);
   const restR=wantR.slice(AC.rep_top);
   ok('répartition des leaders actifs (pastille Neuf / Chaud sur chaque barre) : les '+AC.rep_top+' groupes les plus fournis, nombres = recalcul, le reste en une ligne',dayR.length>0&&gotR.length===Math.min(AC.rep_top,wantR.length)&&gotR.every((r,i)=>r[0]===wantR[i][0]&&r[1]===wantR[i][1])
     &&(!restR.length||strip(hR).includes(restR.length+' autres groupes · '+restR.reduce((s,r)=>s+r[1],0)+' leaders actifs'))&&strip(hR).includes(dayR.length+' leaders actifs · '+wantR.length+' groupes'),gotR.slice(0,3).join(' | ')+' · '+dayR.length+' leaders actifs'); }
@@ -128,7 +128,11 @@ actClick(A,{actfold:'1'});
 const repClick=(A,ds)=>A.L.secRep.click({target:{closest:()=>({dataset:ds})}});
 const unH=x=>x.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"'), noTh=x=>x.replace(/ \(thème\)$/,'');
 const legOf=h=>[...(h.split('class="repch"')[1]||'').matchAll(/<i style="background:([^"]+)"><\/i><span class="rlb">([^<]*?) <b class="rlv">(\d*)<\/b>/g)].map(m=>({k:noTh(unH(m[2])),c:m[1],n:m[3]===''?null:+m[3]}));
-const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb" style="([^"]*)"><\/span><\/span><span class="rv">(\d+)</g)].map(m=>({k:noTh(unH(m[1])),c:(m[2].match(/background:([^;]+)/)||[])[1]||null,n:+m[3]}));
+// volume en dollars relatif à côté de chaque barre (23/12/2026) : rv du groupe ÷ marché, en gras dès rep_vol_hot, « — » pour un thème
+{ const h=A.$('secRep')._h, v=[...h.matchAll(/class="rrow [^"]*" data-actg="([^"]+)".*?<span class="rvo( hot)?">([^<]*)<\/span>/g)].map(m=>[unH(m[1]),!!m[2],m[3]]), e=IND.dates.length-1;
+  const want=k=>{ const g=k.startsWith('i:')&&IND.industries.find(x=>'i:'+x.k===k), a=g&&g.rv&&g.rv[e], m=IND.stocks.rv[e]; return a!=null&&a!==false&&m?Math.round(10*a/m)/10:null; };
+  ok('barres : volume en dollars relatif du groupe (÷ marché), gras dès ×'+AC.rep_vol_hot,v.length>0&&v.every(([k,hot,t])=>{const w=want(k);return w==null?t==='—'&&!hot:t===AC.rep_vol_label.replace('{x}',w.toFixed(1).replace('.',','))&&hot===(w>=AC.rep_vol_hot);}),v.slice(0,3).map(x=>x[0]+' '+x[2]).join(' | ')); }
+const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]*<\/span>)?([^<]*)<\/span><span class="rt"><span class="rb" style="([^"]*)"><\/span><\/span>(?:<span class="rvo[^"]*">[^<]*<\/span>)<span class="rv">(\d+)</g)].map(m=>({k:noTh(unH(m[1])),c:(m[2].match(/background:([^;]+)/)||[])[1]||null,n:+m[3]}));
 { const hC=A.$('secRep')._h, chC=(hC.split('class="repch"')[1]||''), paths=(chC.match(/<path data-i="\d+" d="M/g)||[]).length, legC=legOf(hC), barsC=barsOf(hC);
   ok('bloc Répartition à part : barres puis « Évolution », poignée de déplacement, Leaders actifs sans barres',A.$('secRep').hidden===false&&/data-drag="rep"/.test(hC)&&hC.indexOf('class="rgrid"')<hC.indexOf('class="repch"')&&!/class="rgrid"/.test(A.$('secAct')._h));
   ok('évolution, « Chauds + neufs » : une courbe par groupe chaud ou neuf de la séance ('+actKeys.size+'), classées par leaders actifs',legC.length===actKeys.size&&paths===legC.length
@@ -146,6 +150,12 @@ const barsOf=h=>[...h.matchAll(/<span class="rn">(?:<span class="etat[^"]*">[^<]
   repClick(A,{repfil:'neuf'}); const ln=legOf(A.$('secRep')._h); repClick(A,{repfil:'chaud'}); const lc=legOf(A.$('secRep')._h); repClick(A,{repfil:'top'}); const lt=legOf(A.$('secRep')._h);
   ok('sélecteur : Neufs ('+nN+'), Chauds ('+(actKeys.size-nN)+'), Top '+AC.rep_filter_top+' (les premières barres) ; choix mémorisé',ln.length===nN&&lc.length===actKeys.size-nN&&lt.length===nB&&ls['mm.repfil']==='top',ln.length+' · '+lc.length+' · '+lt.length);
   repClick(A,{repfil:'all'}); }
+// clic sur une courbe (23/12/2026) : son groupe dans le Classement ; en haut du graphique, loin des courbes, ou sur la frise : la séance seule
+{ const at=(y,ph)=>{ const v={getBoundingClientRect:()=>({left:0,top:0,width:600,height:120}),dataset:{}}; A.L.secRep.click({clientX:600,clientY:y,target:{closest:s=>s==='button'?null:s.includes('.rheat')?null:s==='.repch .rcv'?(ph?null:v):s.includes('.repch')?v:null}}); return (A.$('secRep')._h.match(/class="rlg[^"]* on"><button type="button" class="rmu" data-repmute="([^"]+)"/)||[])[1]||null; };
+  const fr=at(60,true), hit=[]; for(let y=117;y>=8&&!hit.length;y-=3){ const k=at(y); if(k)hit.push(k); }
+  const RG=rows(A);
+  ok('clic sur une courbe : toutes les actions de son groupe dans le Classement ; frise : la séance seule',fr===null&&hit.length===1&&RG.length>0&&/toutes ses actions ✕/.test(A.$('secChips')._h),fr+' · '+hit[0]+' : '+RG.length+' actions');
+  A.L.secChips.click({target:{closest:()=>({dataset:{actg:''}})}}); }
 // masquer une courbe : clic sur son nom ou son trait → courbe retirée, nom barré, « Tout réafficher »
 { const k0=(A.$('secRep')._h.match(/data-repmute="([^"]+)"/)||[])[1], p0=(A.$('secRep')._h.match(/<path data-i=/g)||[]).length; repClick(A,{repmute:k0}); const h1=A.$('secRep')._h;
   ok('clic sur le nom dans la légende : courbe masquée (mémorisé), nom toujours là, « Tout réafficher »',/data-repmute="[^"]+"[^>]*><i [^>]*><\/i><span class="rlb">/.test(h1)&&(h1.match(/<path data-i=/g)||[]).length===p0-1&&/class="rlg[^"]* mu"/.test(h1)&&/data-repunmute="1"/.test(h1)&&(ls['mm.repmute']||'').split('\n').includes(k0),k0);

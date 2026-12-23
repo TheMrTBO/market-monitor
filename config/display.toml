@@ -479,6 +479,12 @@ trend_sessions = 5            # ligne « Sur N s » : groupes chauds, neufs et l
 rep_top = 10                  # barres en tête de Leaders actifs : les rep_top premiers groupes, le reste en une ligne
 rep_tile_top = 3              # case « Leaders par groupe » : groupes nommés à droite (et segments de la barre empilée)
 rep_label = "Répartition des leaders actifs"
+# volume en dollars relatif à côté de chaque barre (23/12/2026, demande de l'utilisateur) : industries.toml [volume], rapporté au marché.
+# Information : amplitude dans les deux sens, pas de direction ; lien avec les leaders 0,06 à hausse égale (test hors dépôt, 2023-2025)
+rep_vol_hot = 2               # en gras à partir de ce multiple
+rep_vol_label = "Vol $ ×{x}"
+rep_vol_tip = "volume en dollars ×{x} ({s} séances ÷ {l}, rapporté au marché)"
+rep_vol_none = "pas de volume calculé pour un thème suivi"
 rep_others = "{g} autres groupes · {n} leaders actifs"
 # graphique d'évolution sous les barres (21/12/2026, demande de l'utilisateur) : leaders actifs par groupe, séance par séance, sur
 # toute la fenêtre des leaders (industries.leaders.list_sessions) ; courbes = les rep_chart_groups premiers groupes des barres à la
@@ -492,6 +498,7 @@ rep_leg_show = "Réafficher la courbe de {g}"
 rep_leg_open = "{g} : toutes ses actions dans le Classement (★ = leaders)"
 rep_leg_back = "{g} : retour aux leaders actifs"
 rep_leg_note = "légende : toucher un nom masque ou réaffiche sa courbe, › ouvre le groupe dans le Classement"
+rep_curve_hint = "clic : ouvrir le groupe à cette séance"   # survol d'une courbe (23/12/2026)
 rep_filter_top = 10                   # sélecteur d'« Évolution » (22/12/2026) : « Top N » = les N premiers groupes des barres
 rep_filter_labels = ["Chauds + neufs", "Neufs", "Chauds", "Top {n}", "Recherche"]
 rep_heat_label = "Tous les groupes"   # carte de chaleur sous « Évolution » (22/12/2026) : une ligne par groupe, une colonne par séance

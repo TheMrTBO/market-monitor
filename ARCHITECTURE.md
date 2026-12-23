@@ -383,14 +383,14 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
      (réfutée : −0,2 % sur 65 épisodes 2008-2025) retirées ; restent leaders, Copier, « Sur N s », neufs, chauds repliés (`actHot`).
      La case mène à Convergence des 9M (`SK_ACT.t9`).
   6 bis. **Répartition des leaders actifs** (22/12/2026, bloc à part pleine largeur `#secRep`, `renderSecRep`, clé `rep` de `SEC_BLK`,
-     au-dessus du Classement par défaut ; les barres ne sont plus dans `#secAct`) : barres (`repBars`), puis « Évolution » pleine
+     au-dessus du Classement par défaut ; les barres ne sont plus dans `#secAct`) : barres (`repBars`, avec le volume en dollars relatif du groupe : `repVol`, `rv` ÷ marché, gras dès `rep_vol_hot`), puis « Évolution » pleine
      largeur (`repChart`) avec un sélecteur `repFil` (`mm.repfil` : tous les groupes chauds + neufs de la séance, neufs, chauds,
      `rep_filter_top` premières barres, recherche ; `repStates` = `actAt(e).active`) ; groupes de la recherche et groupe choisi toujours
      tracés ; en couleur les `rep_chart_groups` premiers, la recherche et le groupe choisi (`repColorMap` / `repColors`), le reste en gris ;
      légende : nom ou pastille = masquer la courbe (`repMute`, `mm.repmute`), › = le groupe dans le Classement ; « Masquer Biotech » (`rep_mute_families`,
      expression sur le nom du groupe) : bouton toujours en tête du bloc depuis le 23/12/2026, masque la famille dans les barres (une
      ligne donne ce qui est masqué ; parts toujours sur le total), les courbes et « Tous les groupes » (`repFamOff` / `repHid`, `mm.repfam`) ; nom = le groupe dans le Classement (`goMem`, ★) ; survol = courbe
-     la plus proche en avant (`repHit` / `repHi`) ; échelle sur les courbes visibles ; sous les courbes, frise des phases de marché
+     la plus proche en avant (`repHit` / `repHi`), clic dessus = sa séance et son groupe dans le Classement (loin des courbes : la séance seule) ; échelle sur les courbes visibles ; sous les courbes, frise des phases de marché
      (`.rph`, `phaseKeyAt`, couleurs `PHK`, mêmes séances ; date + phase sous le graphique, `repDt`) : survol ou glisser au doigt
      (`repDrag`) = aperçu, doigt levé ou clic = séance de « Stats du ». Puis carte de chaleur « Tous les groupes »
      (`repHeat`, `repCells`, repliée par défaut, `mm.fold.heat` ; `rep_heat_*`) : une ligne par groupe qui a eu un leader actif sur la
