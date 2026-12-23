@@ -106,7 +106,7 @@ jobs:
       - name: Annuler tout le passage si le contrôle n'est pas allé au bout
         if: steps.validate.outcome == 'failure' && steps.validate.outputs.handled != 'true'
         run: |
-          git checkout -- stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
+          git checkout -- stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js btc_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
           git checkout -- tv_breadth_data.js 2>/dev/null || rm -f tv_breadth_data.js   # T2108 TradingView (ajouté le 20/10/2026)
           # fichiers générés (non versionnés) : retour à la copie d'avant update_all.py (cache ou site publié), fichiers
           # nouveaux retirés ; aucune copie (premier passage sans cache ni site) : le produit invalide est retiré
@@ -128,7 +128,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
+          git add stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js btc_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
           if [ -f tv_breadth_data.js ]; then git add tv_breadth_data.js; fi                 # T2108 TradingView
           if git diff --cached --quiet; then
             echo "Aucun changement de données."

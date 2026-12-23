@@ -1559,7 +1559,7 @@
   // ?v=<horodatage>, ce qui force le navigateur à retélécharger les données les plus récentes.
   (function () {
     var m = location.search.match(/[?&]v=(\d+)/), q = m ? '?v=' + m[1] : '';
-    ['config_data.js', 'stockbee_data.js', 'breadth_data.js', 'tv_breadth_data.js', 'prices_data.js', 'vix_data.js', 'sectors_data.js', 'postmarket_data.js', 'status_data.js', 'etf_themes_data.js', 'intraday_data.js'].forEach(function (f) {
+    ['config_data.js', 'stockbee_data.js', 'breadth_data.js', 'tv_breadth_data.js', 'prices_data.js', 'btc_data.js', 'vix_data.js', 'sectors_data.js', 'postmarket_data.js', 'status_data.js', 'etf_themes_data.js', 'intraday_data.js'].forEach(function (f) {
       document.write('<script src="' + f + q + '"><\/script>');
     });
   })();
@@ -1577,6 +1577,8 @@
   const CFG = window.MM_CONFIG;
 
   // ------------------------------------------------------------------ données
+  // BTC : fichier à part (btc_data.js, Coinbase) ; absent, les autres graphiques restent affichés
+  if (Array.isArray(window.BTC) && window.BTC.length) window.PRICES.BTC = window.BTC;
   const COL = Object.fromEntries(STOCKBEE.columns.map((c, i) => [c, i]));
   const SB = new Map(STOCKBEE.rows.map(r => [r[0], r]));       // date -> ligne Stockbee
   const sb = (d, k) => { const r = SB.get(d); return r ? r[COL[k]] : null; };

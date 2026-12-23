@@ -30,7 +30,7 @@ function boot(ls,opts={}){
     requestAnimationFrame:f=>{f();return 1;},cancelAnimationFrame(){},addEventListener(){},
     getComputedStyle:()=>({getPropertyValue:k=>({'--cup':'#f6e24b','--cdown':'#cf5148','--cbg':'#000000','--cgrid':'#1c1c1c','--ctext':'#9aa0a6','--ccross':'#d6d6d6'})[k]||'#000'}),setTimeout,clearTimeout,console};
   sb.window=sb;vm.createContext(sb);
-  for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
+  for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","btc_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   if(opts.after)vm.runInContext(opts.after,sb);
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
@@ -214,14 +214,14 @@ ok('bulle de la carte « % > 1 »',/largeur/.test(tip(D,'secbrd')));
 // 6) retour aux ETF, absence du fichier TradingView
 view(A,'etf');
 ok('retour ETF : 55 lignes, pas de pastilles TradingView',rows(A).length===A.sb.SECTORS.symbols.length&&A.$('secChips').hidden===true);
-const E=boot({'mm.secview':'tv'},{files:['config_data.js','stockbee_data.js','prices_data.js','vix_data.js','sectors_data.js']}); tab(E);
+const E=boot({'mm.secview':'tv'},{files:['config_data.js','stockbee_data.js','prices_data.js','btc_data.js','vix_data.js','sectors_data.js']}); tab(E);
 // industries_data.js chargé à la demande (plus au démarrage) : le fichier est demandé à l'ouverture de l'onglet ; il manque → échec
 const scrE=E.document.body.children.find(c=>c.src&&/^industries_data\.js/.test(c.src));
 ok('industries_data.js demandé à l\'ouverture de l\'onglet Secteurs (pas au démarrage)',!!scrE,scrE&&scrE.src);
 if(scrE)scrE.onerror();
 ok('sans fichier TradingView : bascule désactivée, vue ETF',/data-v="tv"[^>]*disabled/.test(E.$('secView')._h)&&rows(E).length===E.sb.SECTORS.symbols.length);
 // chargement à la demande : au démarrage (MM), pas d'industries_data.js ; ouverture de Secteurs → demandé, chargé, vue TradingView
-const Fb=boot({'mm.secview':'tv'},{files:['config_data.js','stockbee_data.js','prices_data.js','vix_data.js','sectors_data.js','tickers_data.js']});
+const Fb=boot({'mm.secview':'tv'},{files:['config_data.js','stockbee_data.js','prices_data.js','btc_data.js','vix_data.js','sectors_data.js','tickers_data.js']});
 const reqI=X=>X.document.body.children.find(c=>c.src&&/^industries_data\.js/.test(c.src));
 ok('démarrage sur le MM : industries_data.js non chargé',!reqI(Fb)&&!Fb.sb.INDUSTRIES);
 tab(Fb);

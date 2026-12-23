@@ -29,7 +29,7 @@ function boot(ls){
     requestAnimationFrame:f=>{f();return 1;},cancelAnimationFrame(){},addEventListener(){},innerHeight:800,innerWidth:1200,scrollBy(){},
     getComputedStyle:()=>({getPropertyValue:()=>'#000'}),setTimeout,clearTimeout,console};
   sb.window=sb;vm.createContext(sb);
-  for(const f of ["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"])vm.runInContext(fs.readFileSync(f,'utf8'),sb);
+  for(const f of ["config_data.js","stockbee_data.js","prices_data.js","btc_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"])vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   const IND0=JSON.parse(fs.readFileSync('industries_data.js','utf8').replace(/^window\.INDUSTRIES = /,'').replace(/;\s*$/,''));
   vm.runInContext(`window.TV_BREADTH={columns:['date','t2108','n','up4','down4'],rows:[],bo_columns:['ticker','pct','volume','vol_ratio'],breakouts:{'${IND0.dates[IND0.dates.length-1]}':[['ZZZ',4.1,9e6,1.1]]}};`,sb);
   vm.runInContext(main,sb);

@@ -51,6 +51,10 @@ def prices(data):
     return {"prices_daily": rows}
 
 
+def btc(data):
+    return prices({"BTC": data})
+
+
 def sectors(data):
     dates = data["dates"]
     rows = []
@@ -106,6 +110,7 @@ SOURCES = {
     "breadth_data.js": breadth_own,
     "tv_breadth_data.js": tv_breadth,
     "prices_data.js": prices,
+    "btc_data.js": btc,                 # après prices_data.js : même jeu prices_daily
     "sectors_data.js": sectors,
     "vix_data.js": vix,
     "postmarket_data.js": postmarket,

@@ -20,6 +20,8 @@ echo "--- test Python : annulation des donnees invalides"
 python3 tests/test_update_rollback.py || fail=1
 echo "--- test Python : panne d'une source isolée avant publication (dépôt Git temporaire)"
 python3 tests/test_publish_guard.py || fail=1
+echo "--- test Python : BTC à part de QQQ / IWM (Coinbase et Yahoo simulés)"
+python3 tests/test_btc.py || fail=1
 echo "--- test Python : onglets Stockbee, passage d'année (2027, 2028…)"
 python3 tests/test_stockbee_annees.py || fail=1
 echo "--- test Python : calcul maison du breadth, historique et controle croise"
