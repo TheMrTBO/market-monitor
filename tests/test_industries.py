@@ -261,13 +261,25 @@ with tempfile.TemporaryDirectory() as tmp:
 import types
 seen = {}
 fake = types.ModuleType("fetch_postmarket")
-fake.scan = lambda payload: seen.setdefault("p", payload) and [{"d": ["AAA", "Alpha", "NYSE", "common", "Tech", "Soft", 1e9]}]
+is_adr = lambda payload: payload["filter"][0]["right"] == fi.CFG["universe"]["adr_type"]
+adr_name = fi.CFG["universe"]["adrs"][0]
+def fake_scan(payload):
+    if is_adr(payload):
+        seen["adr"] = payload
+        return [{"d": [adr_name, "Certificat", "NASDAQ", "", "Tech", "Soft", 1e9]}]
+    return seen.setdefault("p", payload) and [{"d": ["AAA", "Alpha", "NYSE", "common", "Tech", "Soft", 1e9]}]
+fake.scan = fake_scan
 sys.modules["fetch_postmarket"] = fake
 u = fi.CFG["universe"]
 rows = fi.scan_tradingview()
 check("scanner : marché, type, bourses et limite lus dans config/industries.toml",
       seen["p"]["markets"] == [u["market"]] and seen["p"]["range"] == [0, u["scan_limit"]]
       and seen["p"]["filter"][0]["right"] == u["type"] and seen["p"]["filter"][1]["right"] == u["exchanges"] and rows[0]["name"] == "AAA")
+check("scanner : seuls les ADR choisis sont demandés, puis traités comme des actions ordinaires",
+      seen["adr"]["filter"][2] == {"left": "name", "operation": "in_range", "right": u["adrs"]}
+      and [(r["name"], r["subtype"]) for r in rows] == [("AAA", u["subtype"]), (adr_name, u["subtype"])]
+      and [r["name"] for r in fi.universe_rows(rows)] == ["AAA", adr_name])
+check("scanner : liste d'ADR vide, aucune requête", fi.scan_adrs(None, {**u, "adrs": []}) == [])
 fake.scan = lambda payload: [{"d": ["T%d" % i, "", "NYSE", "common", "S", "I", 1e9]} for i in range(u["scan_limit"])]
 try:
     fi.scan_tradingview(); truncated = False
@@ -290,7 +302,7 @@ def soir_test():
         if d0.weekday() < 5:
             ds.append(d0.isoformat())
         d0 += timedelta(days=1)
-    names = [f"S{i:02d}" for i in range(30)]
+    names = [f"S{i:02d}" for i in range(29)] + [adr_name]   # l'ADR n'est pas dans l'univers Polygon (u.json)
     hist, px = {x: {} for x in ds}, {t: 20.0 for t in names}
     for x in ds:
         for i, t in enumerate(names):
@@ -308,7 +320,7 @@ def soir_test():
         try:
             fi.OUT, fi.TICKERS_OUT, fi.FOLDER, fi.DESCRIPTIONS = tmp / "industries_data.js", tmp / "tickers_data.js", tmp / "industries", tmp / "x.json"
             tb.OUT, fd.UNIVERSE_FILE = tmp / "tv.js", tmp / "u.json"
-            fd.UNIVERSE_FILE.write_text(json.dumps({"tickers": names}))
+            fd.UNIVERSE_FILE.write_text(json.dumps({"tickers": names[:-1]}))
             fi.scan_tradingview = lambda: comp_rows
             fh.load_history, fh.load_splits_file = lambda: (list(cached), {x: hist[x] for x in cached}), lambda: {}
             prev = hist[ds[-2]]
@@ -320,6 +332,9 @@ def soir_test():
             run = lambda *a: (setattr(sys, "argv", ["x", *a]), fi.main())
             read = lambda: json.loads(fi.OUT.read_text().split("=", 1)[1].strip().rstrip(";"))
             run()
+            check("ADR choisi : retenu sans être dans l'univers Polygon",
+                  any(r[0] == adr_name and r[fi.TK_COLS.index("kept")] == 1
+                      for r in json.loads(fi.TICKERS_OUT.read_text().split("=", 1)[1].strip().rstrip(";"))["rows"]))
             check("soir : séance de la veille publiée, calcul nécessaire", read()["asof"] == ds[-2] and fi.needed())
             run("--soir")
             ev = read()

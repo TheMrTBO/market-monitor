@@ -400,6 +400,14 @@ def check():
     if not (u["min_price"] > 0 and u["min_avg_volume"] >= 0 and u["avg_volume_sessions"] > 0 and u["min_market_cap"] >= 0
             and u["exchanges"] and u["subtype"]):
         errors.append("industries.universe : seuils positifs, bourses et sous-type attendus")
+    adrs = u.get("adrs")
+    if not (u.get("adr_type") and isinstance(adrs, list) and all(isinstance(t, str) and re.fullmatch(r"[A-Z][A-Z.]*", t) for t in adrs)
+            and len(set(adrs)) == len(adrs)):
+        errors.append("industries.universe : adr_type et adrs (tickers en majuscules, sans doublon) attendus")
+    else:
+        orphans = set(adrs) - {t for ts in load("groups").get("groups", {}).values() for t in ts}
+        if orphans:
+            errors.append(f"industries.universe.adrs : sans groupe dans groups.toml : {', '.join(sorted(orphans))}")
     if not (ix["base"] > 0 and 0 < ix["daily_return_clip"] and 1 <= ix["min_members"] <= ix["few_members"]):
         errors.append("industries.index : base > 0, plafond > 0 et 1 ≤ min_members ≤ few_members attendus")
     if not (ind["output"]["stock_sessions"] > ti["long"] and re.fullmatch(r"[a-z0-9_-]+", ind["output"]["folder"])):
