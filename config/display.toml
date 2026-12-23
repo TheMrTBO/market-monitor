@@ -486,6 +486,12 @@ rep_others = "{g} autres groupes · {n} leaders actifs"
 rep_chart_groups = 6          # courbes : les rep_chart_groups premiers groupes des barres à la séance choisie, plus les groupes de la recherche (22/12/2026)
 rep_chart_smooth = 5          # courbes lissées sur cette moyenne de séances (1 = brut) ; la légende garde la valeur brute de la séance
 rep_chart_label = "Évolution"
+# légende d'« Évolution » : nom ou trait de couleur = masquer / réafficher la courbe (23/12/2026, demande de l'utilisateur) ; › = le groupe dans le Classement
+rep_leg_hide = "Masquer la courbe de {g}"
+rep_leg_show = "Réafficher la courbe de {g}"
+rep_leg_open = "{g} : toutes ses actions dans le Classement (★ = leaders)"
+rep_leg_back = "{g} : retour aux leaders actifs"
+rep_leg_note = "légende : toucher un nom masque ou réaffiche sa courbe, › ouvre le groupe dans le Classement"
 rep_filter_top = 10                   # sélecteur d'« Évolution » (22/12/2026) : « Top N » = les N premiers groupes des barres
 rep_filter_labels = ["Chauds + neufs", "Neufs", "Chauds", "Top {n}", "Recherche"]
 rep_heat_label = "Tous les groupes"   # carte de chaleur sous « Évolution » (22/12/2026) : une ligne par groupe, une colonne par séance

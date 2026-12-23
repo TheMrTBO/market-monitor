@@ -387,7 +387,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
      largeur (`repChart`) avec un sélecteur `repFil` (`mm.repfil` : tous les groupes chauds + neufs de la séance, neufs, chauds,
      `rep_filter_top` premières barres, recherche ; `repStates` = `actAt(e).active`) ; groupes de la recherche et groupe choisi toujours
      tracés ; en couleur les `rep_chart_groups` premiers, la recherche et le groupe choisi (`repColorMap` / `repColors`), le reste en gris ;
-     légende : pastille = masquer la courbe (`repMute`, `mm.repmute`) ; « Masquer Biotech » (`rep_mute_families`,
+     légende : nom ou pastille = masquer la courbe (`repMute`, `mm.repmute`), › = le groupe dans le Classement ; « Masquer Biotech » (`rep_mute_families`,
      expression sur le nom du groupe) : bouton toujours en tête du bloc depuis le 23/12/2026, masque la famille dans les barres (une
      ligne donne ce qui est masqué ; parts toujours sur le total), les courbes et « Tous les groupes » (`repFamOff` / `repHid`, `mm.repfam`) ; nom = le groupe dans le Classement (`goMem`, ★) ; survol = courbe
      la plus proche en avant (`repHit` / `repHi`) ; échelle sur les courbes visibles ; sous les courbes, frise des phases de marché
