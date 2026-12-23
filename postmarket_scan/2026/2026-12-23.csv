@@ -21,3 +21,8 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-23,2026-12-23T22:22:41+00:00,false,NASDAQ:USAR,USAR,"USA Rare Earth, Inc. Class A",Producer Manufacturing,Metal Fabrication,5.82,4.3,5.49,-5.67,7307903,0.39,2094285272,215357444,
 2026-12-23,2026-12-23T22:22:41+00:00,false,NASDAQ:WYFI,WYFI,"WhiteFiber, Inc.",Technology Services,Data Processing Services,9.17,3.27,8.4502,-7.85,274155,0.14,402155227,10958050,
 2026-12-23,2026-12-23T22:22:41+00:00,false,NYSE:MP,MP,MP Materials Corp Class A,Non-Energy Minerals,Other Metals/Minerals,40.08,-1.84,38.075,-5.0,2036931,0.3,7278681740,144958089,
+2026-12-23,2026-12-23T22:38:04+00:00,false,NASDAQ:CMRC,CMRC,"Commerce.com, Inc.",Technology Services,Packaged Software,3.25,-5.39,4.01,23.38,202664,0.26,286316412,73871080,
+2026-12-23,2026-12-23T22:38:04+00:00,false,NASDAQ:JBIO,JBIO,"Jade Biosciences, Inc.",Health Technology,Biotechnology,16.89,1.62,17.89,5.92,145368,0.16,1149928642,59862184,
+2026-12-23,2026-12-23T22:38:04+00:00,false,NASDAQ:USAR,USAR,"USA Rare Earth, Inc. Class A",Producer Manufacturing,Metal Fabrication,5.82,4.3,5.47,-6.01,7619405,0.41,2094285272,215357444,
+2026-12-23,2026-12-23T22:38:04+00:00,false,NASDAQ:WYFI,WYFI,"WhiteFiber, Inc.",Technology Services,Data Processing Services,9.17,3.27,8.4518,-7.83,288327,0.14,402155227,10958050,
+2026-12-23,2026-12-23T22:38:04+00:00,false,NYSE:MP,MP,MP Materials Corp Class A,Non-Energy Minerals,Other Metals/Minerals,40.08,-1.84,37.63,-6.11,2218858,0.33,7278681740,144958089,
