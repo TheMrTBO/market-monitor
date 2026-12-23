@@ -23,6 +23,12 @@
 # surtout le panier quantique (corrélation hors S&P 0,55-0,64 avec IONQ/RGTI/QBTS, 0,07 avec PANW, 09/2025-10/2026).
 # Le thème « Quantique » de themes.toml reste inchangé.
 # 23/12/2026 (demande de l'utilisateur) : CMPS → Biotechnology, IQMX → Quantique : ADR choisis (config/industries.toml [universe] adrs).
+# Même jour (demande de l'utilisateur) : groupes « Internet chinois » (12 ADR) et « VE chinois » (3 ADR), pas de groupe « Chine » unique :
+# corrélation moyenne entre titres, hors S&P 500, 09/2025-10/2026 : 0,35 et 0,49, contre 0,17 pour 50 ADR chinois. À part des groupes
+# américains : BABA 0,10 avec AMZN/EBAY/ETSY/MELI, 0,64 avec les plateformes ; VE chinois 0,09 avec TSLA.
+# Autres gros ADR chinois (≥ 3 Md$ ou ≥ 30 M$ échangés par jour) classés par métier, la corrélation ne servant que de contrôle (rappel de
+# l'utilisateur) : FUTU, TIGR → Courtage en ligne / crypto ; EDU, TAL → Education & Training Services ; HTHT, ATAT → Lodging ;
+# ZTO → Integrated Freight & Logistics ; GDS → Neocloud / data centers IA ; ZLAB → Biotechnology.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -183,7 +189,7 @@ words = 'dry bulk|drybulk'
 "Biotech neurologie / psychiatrie" = ["ACAD", "ANNX", "ANRO", "AXSM", "BHVN", "DNLI", "LBRX", "LTGO", "MPLT", "OVID", "PRAX", "PRTA", "RAPP", "XENE"]
 "Biotech oncologie" = ["AGEN", "AKTS", "ALLO", "AURA", "CADL", "CBIO", "CCCC", "CGEM", "CGON", "COGT", "CRVS", "CTMX", "DRTS", "ELVN", "ERAS", "EXEL", "IBRX", "IDYA", "IMMX", "IMNM", "IMTX", "INBX", "INCY", "IOVA", "JANX", "KURA", "MNPR", "NUVB", "NVCT", "OBX", "ORIC", "PBYI", "PRLD", "RCUS", "REPL", "RVMD", "SLS", "SNDX", "TNGX", "TYRA", "URGN", "VSTM", "XNCR", "ZYME"]
 "Biotech plateformes / outils / redevances" = ["ABCL", "ABSI", "DNA", "GENB", "HALO", "IAM", "LGND", "OABI", "PGEN", "RLAY", "RPRX", "RXRX", "YDES"]
-"Biotechnology" = ["ADMA", "ADRX", "ALMS", "APMD", "ARVN", "ASND", "ASPE", "ATTO", "AUPH", "AVBP", "AVLN", "BBTX", "BCAX", "BLSM", "CMPS", "COAG", "CORT", "CRMD", "CTNM", "DFTX", "DMAC", "DMRA", "DRUG", "EIKN", "ENTX", "EPRX", "ETRA", "FENC", "FTH", "GALT", "GHRS", "GLUE", "GYRE", "HRMY", "INDP", "INSM", "INVA", "IRON", "JAZZ", "KRSA", "KYMR", "LYCA", "MANE", "MDXG", "MNKD", "NRIX", "OBIO", "OLMA", "OMER", "PBLS", "PHAT", "PHVS", "PTGX", "PVLA", "REGN", "RLMD", "ROIV", "RZLT", "SABS", "SANA", "SEPN", "SGP", "SMMT", "SPRY", "SPTX", "SRZN", "STTK", "SVRA", "SYRE", "TECX", "TRVI", "TTRX", "VCEL", "VOGX", "VRTX"]
+"Biotechnology" = ["ADMA", "ADRX", "ALMS", "APMD", "ARVN", "ASND", "ASPE", "ATTO", "AUPH", "AVBP", "AVLN", "BBTX", "BCAX", "BLSM", "CMPS", "COAG", "CORT", "CRMD", "CTNM", "DFTX", "DMAC", "DMRA", "DRUG", "EIKN", "ENTX", "EPRX", "ETRA", "FENC", "FTH", "GALT", "GHRS", "GLUE", "GYRE", "HRMY", "INDP", "INSM", "INVA", "IRON", "JAZZ", "KRSA", "KYMR", "LYCA", "MANE", "MDXG", "MNKD", "NRIX", "OBIO", "OLMA", "OMER", "PBLS", "PHAT", "PHVS", "PTGX", "PVLA", "REGN", "RLMD", "ROIV", "RZLT", "SABS", "SANA", "SEPN", "SGP", "SMMT", "SPRY", "SPTX", "SRZN", "STTK", "SVRA", "SYRE", "TECX", "TRVI", "TTRX", "VCEL", "VOGX", "VRTX", "ZLAB"]
 "Bois / papier" = ["BCC", "CLW", "SLVM", "SSD", "UFPI", "WFG"]
 "Boissons alcoolisées" = ["BF.A", "BF.B", "MGPI", "SAM", "STZ", "TAP"]
 "Broadcasting" = ["FUBO", "GTN", "IHRT", "NMAX", "NXST", "SBGI"]
@@ -197,7 +203,7 @@ words = 'dry bulk|drybulk'
 "Conglomerates" = ["ACTG", "BBUC", "BOC", "CODI", "DLX", "FBYD", "HON", "MATW", "MMM", "NNBR", "OTTR", "TRC", "VMI"]
 "Construction électrique / data center" = ["AGX", "CTRI", "DY", "ECG", "EME", "FIX", "IESC", "LGN", "MTZ", "MYRG", "PRIM", "PWR", "STRL"]
 "Consulting Services" = ["CRAI", "EFX", "FCN", "HURN", "ICFI", "PPHC", "VRSK"]
-"Courtage en ligne / crypto" = ["BLSH", "BTGO", "BULL", "COIN", "CRCL", "ETOR", "FIGR", "FRHC", "GEMI", "HOOD", "IBKR", "SECZ", "SVIA", "WLTH"]
+"Courtage en ligne / crypto" = ["BLSH", "BTGO", "BULL", "COIN", "CRCL", "ETOR", "FIGR", "FRHC", "FUTU", "GEMI", "HOOD", "IBKR", "SECZ", "SVIA", "TIGR", "WLTH"]
 "Credit Services" = ["AGM", "ALLY", "ATLC", "AXP", "BFH", "CACC", "COF", "ECPG", "ENVA", "EZPW", "FCFS", "GDOT", "JCAP", "NAVI", "NNI", "OMF", "OPRT", "PRAA", "SLM", "SYF", "UPBD"]
 "CRO / services pharma" = ["CRL", "FTRE", "ICLR", "IQV", "MEDP", "SHC"]
 "Croisières" = ["CCL", "LIND", "NCLH", "RCL", "VIK"]
@@ -213,7 +219,7 @@ words = 'dry bulk|drybulk'
 "Drug Manufacturers - Specialty & Generic" = ["ACHV", "ALKS", "ALVO", "AMLX", "AMPH", "AMRX", "ANIP", "AQST", "BCRX", "BHC", "COLL", "EBS", "EOLS", "ETON", "HROW", "INDV", "IRWD", "KMDA", "KNSA", "LNTH", "LQDA", "NBIX", "PBH", "PCRX", "PRGO", "RGC", "SUPN", "TEVA", "UTHR", "VTRS", "XERS"]
 "Défense" = ["CDRE", "CW", "DRS", "GD", "HII", "KOPN", "LASR", "LHX", "LMT", "LYNX", "MRCY", "NOC", "NPK", "RGR", "RTX", "SWBI"]
 "Eau (équipements)" = ["AOS", "BMI", "ERII", "FELE", "MWA", "PNR", "VLTO", "WMS", "WTS", "XYL", "ZWS"]
-"Education & Training Services" = ["AFYA", "APEI", "COUR", "CVSA", "LAUR", "LINC", "LOPE", "LRN", "MH", "PRDO", "PXED", "STRA", "UTI"]
+"Education & Training Services" = ["AFYA", "APEI", "COUR", "CVSA", "EDU", "LAUR", "LINC", "LOPE", "LRN", "MH", "PRDO", "PXED", "STRA", "TAL", "UTI"]
 "Electrical Equipment & Parts" = ["ACCV"]
 "Electronic Components" = ["ALNT", "APH", "BELFA", "BELFB", "CTS", "DAKT", "KN", "LFUS", "MEI", "MTRN", "OLED", "OSIS", "RAL", "ROG", "TEL", "VSH"]
 "Electronics & Computer Distribution" = ["ARW", "AVT", "CLMB", "SCSC", "SNX"]
@@ -246,13 +252,14 @@ words = 'dry bulk|drybulk'
 "Insurance - Reinsurance" = ["EG", "GLRE", "HG", "RGA", "RNR", "SPNT"]
 "Insurance - Specialty" = ["AGO", "AMSF", "AXS", "EIG"]
 "Insurance Brokers" = ["AJG", "AON", "ARX", "BRO", "BWIN", "CRVL", "ERIE", "GSHD", "LIFE", "MRSH", "NP", "RYAN", "TREE", "TWFG", "WTW"]
-"Integrated Freight & Logistics" = ["CHRW", "CYRX", "EXPD", "FDX", "FDXF", "FWRD", "GXO", "HUBG", "JBHT", "LSTR", "PBI", "RLGT", "UPS"]
+"Integrated Freight & Logistics" = ["CHRW", "CYRX", "EXPD", "FDX", "FDXF", "FWRD", "GXO", "HUBG", "JBHT", "LSTR", "PBI", "RLGT", "UPS", "ZTO"]
+"Internet chinois" = ["BABA", "BEKE", "BIDU", "BILI", "BZ", "JD", "NTES", "PDD", "TCOM", "TME", "VIPS", "YMM"]
 "Internet Content & Information" = ["BMBL", "CARG", "CARS", "DJT", "EVER", "FVRR", "GOOG", "GOOGL", "GRND", "GRPN", "LIF", "MAX", "META", "MTCH", "NRDS", "NXDR", "PINS", "PPLI", "RDDT", "RUM", "SNAP", "SPOT", "STUB", "TBLA", "UPWK", "WBTN", "YELP", "Z", "ZG", "ZIP"]
 "Internet Retail" = ["AMZN", "CHWY", "CPNG", "EBAY", "ETSY", "GCT", "GLBE", "LQDT", "MELI", "PTRN", "QVCG", "RVLV", "SFIX", "W"]
 "Jeux vidéo" = ["PLTK", "RBLX", "TTWO", "U"]
 "Leisure" = ["AS", "CALY", "FNKO", "FUN", "GOLF", "HAS", "JAKK", "LTH", "MAT", "OSW", "PLNT", "PRKS", "PRSU", "PTON", "YETI"]
 "Lithium / terres rares / métaux critiques" = ["ALB", "ALM", "ALOY", "CRML", "EMAT", "LAC", "LAR", "LZM", "MP", "NB", "PPTA", "SGML", "SLI", "TMC", "UAMY", "USAR"]
-"Lodging" = ["CHH", "CVEO", "H", "HLT", "MAR", "WH"]
+"Lodging" = ["ATAT", "CHH", "CVEO", "H", "HLT", "HTHT", "MAR", "WH"]
 "Logiciel finance / banque" = ["ALKT", "BILL", "BL", "DFIN", "FICO", "NAVN", "NCNO", "QTWO", "SSNC", "VERX", "WK"]
 "Logiciel IA / données" = ["AI", "BBAI", "CRNC", "DDOG", "DT", "ESTC", "INOD", "MDB", "PATH", "PLTR", "RZLV", "SNOW", "SOUN", "TDC"]
 "Logiciel RH / paie" = ["ADP", "PAYC", "PAYX", "PCTY", "WDAY"]
@@ -268,7 +275,7 @@ words = 'dry bulk|drybulk'
 "Mineurs d'or" = ["AAUC", "AEM", "AGI", "ARIS", "AU", "AUGO", "AYA", "B", "BTG", "CDE", "CGAU", "CMCL", "CNL", "CTGO", "DC", "EGO", "EQX", "FSM", "GAU", "GOLD", "GORO", "HYMC", "IAG", "IAUX", "IDR", "ITRG", "KGC", "MAKO", "MUX", "NEM", "NFGC", "NG", "OGC", "OGG", "SA", "SIND", "SKE", "SSRM", "THM", "VGZ"]
 "Mortgage Finance" = ["BETR", "PFSI", "RITM", "RKT", "UWMC", "VEL", "WD"]
 "Mémoire / stockage" = ["MRAM", "MU", "NTAP", "P", "QMCO", "SNDK", "STX", "WDC"]
-"Neocloud / data centers IA" = ["APLD", "BRUN", "CHRN", "CIFR", "CORZ", "CRWV", "CSQR", "FRMI", "GLXY", "HUT", "IOND", "IREN", "KEEL", "NBIS", "NUAI", "SHAZ", "WULF", "WYFI"]
+"Neocloud / data centers IA" = ["APLD", "BRUN", "CHRN", "CIFR", "CORZ", "CRWV", "CSQR", "FRMI", "GDS", "GLXY", "HUT", "IOND", "IREN", "KEEL", "NBIS", "NUAI", "SHAZ", "WULF", "WYFI"]
 "Nucléaire (réacteurs, combustible)" = ["ASPI", "BWXT", "GFUZ", "IMSR", "LEU", "MIR", "NNE", "OKLO", "SMR", "STDN", "XE"]
 "Obésité / GLP-1" = ["ALT", "KLRA", "LLY", "MBX", "RYTM", "VKTX"]
 "Oil & Gas Drilling" = ["BORR", "HP", "NBR", "NE", "PDS", "PTEN", "RIG", "SDRL", "VAL"]
@@ -351,6 +358,7 @@ words = 'dry bulk|drybulk'
 "Vaccins / anti-infectieux" = ["ABUS", "ARCT", "ASMB", "AVIR", "ENTA", "MRNA", "NVAX", "PCVX", "VIR"]
 "Vraquiers (dry bulk)" = ["DSX", "GNK", "HSHP", "NMM", "PANL", "SB", "SBLK", "SHIP"]
 "VTC / livraison à la demande" = ["CART", "DASH", "GRAB", "LIME", "LYFT", "UBER", "VIA"]
+"VE chinois" = ["LI", "NIO", "XPEV"]
 "Véhicules autonomes / lidar" = ["AEVA", "AUR", "MBLY", "OUST"]
 "Véhicules électriques" = ["EVGO", "LCID", "RIVN", "TSLA", "VFS"]
 "Waste Management" = ["CLH", "CWST", "GFL", "NVRI", "OIO", "ONT", "RSG", "WCN", "WM"]
