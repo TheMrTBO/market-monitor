@@ -173,7 +173,8 @@ def regroup(tv_rows, descriptions=None, valid=None, rules=None, pct=GR["auto"]["
 
 
 def select(tv_rows, close, vol, cfg=CFG["universe"]):
-    """Actions retenues : [{s, n, sec, ind, cap}] (dernière clôture brute ≥ min_price, volume moyen, capitalisation, sous-type)."""
+    """Actions retenues : [{s, n, sec, ind, cap}] (dernière clôture brute ≥ min_price, volume moyen, capitalisation, sous-type).
+    Les titres de cfg["exempt"] échappent aux seuils de prix et de capitalisation, pas au volume moyen."""
     out = []
     m = cfg["avg_volume_sessions"]
     for r in tv_rows:
@@ -182,9 +183,9 @@ def select(tv_rows, close, vol, cfg=CFG["universe"]):
             continue
         last = close[t][-1]
         vs = [v for v in vol[t][-m:] if v is not None]
-        if last is None or last < cfg["min_price"] or not vs or sum(vs) / len(vs) < cfg["min_avg_volume"]:
+        if last is None or not vs or sum(vs) / len(vs) < cfg["min_avg_volume"]:
             continue
-        if (r.get("market_cap_basic") or 0) < cfg["min_market_cap"]:
+        if t not in cfg["exempt"] and (last < cfg["min_price"] or (r.get("market_cap_basic") or 0) < cfg["min_market_cap"]):
             continue
         out.append({"s": t, "n": r.get("description") or t, "sec": r["sector"], "ind": r["industry"], "cap": r.get("market_cap_basic")})
     return out

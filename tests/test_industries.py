@@ -73,6 +73,9 @@ close["SML"], vol["SML"] = [10.0] * n, [500_000] * n
 members = fi.select(tv, close, vol)
 kept = sorted(m["s"] for m in members)
 check("filtres : prix, volume moyen, capitalisation, sous-type", kept == ["AAA", "BBB", "CCC", "DDD", "JMP", "SPL"])
+exm = lambda names, **kw: sorted(m["s"] for m in fi.select(tv, close, vol, {**fi.CFG["universe"], "exempt": names, **kw}))
+check("exceptions : prix et capitalisation levés pour elles seules", exm(["PNY", "SML"]) == sorted(kept + ["PNY", "SML"]) and exm(["SML"]) == sorted(kept + ["SML"]))
+check("exceptions : volume moyen toujours exigé", exm(["PNY", "SML"], min_avg_volume=10**12) == [])
 
 idx = fi.build_index(["AAA", "BBB"], close, n)
 exp = 100.0
