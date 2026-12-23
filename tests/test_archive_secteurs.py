@@ -57,6 +57,8 @@ fx = ar.fix_splits({"A": {"2023-12-04": (1, 2, 0.5, 1, 200), "2023-12-05": (20, 
                    [{"s": "A", "from": "2000-01-01", "to": "2023-12-04", "factor": 20}, {"s": "Z", "from": "2000", "to": "2030", "factor": 2}])
 ok("regroupement oublié par Yahoo : cours et volume remis à l'échelle, séances suivantes intactes",
    fx["A"] == {"2023-12-04": (20, 40, 10, 20, 10), "2023-12-05": (20, 21, 19, 20, 10)})
+ok("séances fausses retirées, les autres gardées", ar.drop_sessions({"A": {"1": 1, "2": 2, "3": 3}}, [{"s": "A", "from": "1", "to": "2"}, {"s": "Z", "from": "1", "to": "2"}]) == {"A": {"3": 3}})
+
 
 def refused(part, rows):
     try:
