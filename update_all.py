@@ -8,7 +8,8 @@ Etapes (chacune est un script independant ; si une etape echoue, les anciennes d
   tv_breadth-> tv_breadth_data.js (T2108 du screener public TradingView, un releve par seance ; ne fait rien en seance ;
                                    aussi lance par .github/workflows/postmarket.yml, des la fin de seance)
   vix       -> vix_data.js        (fichier CSV public du CBOE)
-  prices    -> prices_data.js     (QQQ, IWM : Yahoo Finance ; BTC : Coinbase)
+  prices    -> prices_data.js     (QQQ, IWM : Yahoo Finance)
+  btc       -> btc_data.js        (BTC : Coinbase)
   sectors   -> sectors_data.js    (ETF sectoriels : Yahoo Finance)
   postmarket-> postmarket_data.js (scan post-market du screener public TradingView ; ne fait rien hors du post-market ;
                                    aussi lance seul toutes les 15 min le soir par .github/workflows/postmarket.yml)
@@ -47,7 +48,7 @@ def last_date(name, path):
         data = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
         if name == "stockbee":
             return data["rows"][-1][0]
-        if name == "vix":
+        if name in ("vix", "btc"):
             return data[-1][0]
         if name in ("breadth", "tv_breadth"):
             return data["rows"][-1][0] if data["rows"] else None

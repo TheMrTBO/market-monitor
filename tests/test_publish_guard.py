@@ -3,7 +3,7 @@
 
 Dans un dépôt Git temporaire, à une date figée (le lendemain de la dernière séance commitée), sans réseau :
   - passage normal : rien n'est annulé, statut inchangé ;
-  - BTC muet depuis des jours : prix rétablis et « en échec », VIX du jour publié ;
+  - BTC muet depuis des jours : lui seul rétabli et « en échec », QQQ / IWM et VIX du jour publiés ;
   - fichier corrompu, fichier absent du dépôt, fichiers générés invalides : seule la source concernée revient en arrière ;
   - Stockbee arrêté : le reste avance ; source à passage séparé trop ancienne : signalée, jamais annulée ;
   - update.yml : contrôle branché, annulation générale réservée au plantage du contrôle, statut compris.
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
-DATA = ["stockbee_data.js", "stockbee_market_monitor.csv", "breadth_data.js", "tv_breadth_data.js", "vix_data.js", "prices_data.js",
+DATA = ["stockbee_data.js", "stockbee_market_monitor.csv", "breadth_data.js", "tv_breadth_data.js", "vix_data.js", "prices_data.js", "btc_data.js",
         "sectors_data.js", "postmarket_data.js", "short_data.js", "etf_themes_data.js", "status_data.js"]
 GEN = ["industries_data.js", "tickers_data.js"]
 fails = 0
@@ -53,7 +53,7 @@ class D(datetime.date):
 import validate_data
 validate_data.date = D
 fresh = validate_data.fresh
-validate_data.fresh = lambda name: {k: 60 if k in ('max_age', 'btc_max_age') else v for k, v in fresh(name).items()}
+validate_data.fresh = lambda name: {k: 60 if k == 'max_age' else v for k, v in fresh(name).items()}
 validate_data.CHECKS["industries"] = lambda data, today: [] if data.get("sectors") else ["industries : aucun secteur"]
 validate_data.check_industries = lambda data, today, folder=None: validate_data.CHECKS["industries"](data, today)
 import publish_guard
@@ -72,7 +72,7 @@ def main():
             shutil.copytree(ROOT / d, work / d)
         git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=work, check=True, capture_output=True)
         git("init", "-q"), git("add", "-A"), git("commit", "-qm", "base")
-        day = date.fromisoformat(max(read(work / "vix_data.js")[-1][0], read(work / "prices_data.js")["BTC"][-1][0])) + timedelta(days=1)
+        day = date.fromisoformat(max(read(work / "vix_data.js")[-1][0], read(work / "btc_data.js")[-1][0])) + timedelta(days=1)
 
         def fresh():                                    # état d'avant contrôle : dépôt propre, fichiers générés, statut du passage
             git("checkout", "-q", "HEAD", "--", ".")
@@ -84,7 +84,12 @@ def main():
                     shutil.copy(FIX / f, d / f)
             v = read(work / "vix_data.js")              # donnée nouvelle du passage : la séance du jour
             write(work / "vix_data.js", v + [[day.isoformat(), *v[-1][1:]]])
+            p = read(work / "prices_data.js")
+            for n in ("QQQ", "IWM"):
+                p[n].append([day.isoformat(), *p[n][-1][1:]])
+            write(work / "prices_data.js", p)
             st = read(work / "status_data.js")
+            st["sources"].setdefault("btc", {"attempts": 1, "last": read(work / "btc_data.js")[-1][0]})
             for s in st["sources"].values():
                 s.update(ok=True)
                 s.pop("error", None)
@@ -108,16 +113,24 @@ def main():
         check("contrôle allé au bout : handled=true", "handled=true" in out.read_text())
 
         fresh()
-        p = read(work / "prices_data.js")
-        p["BTC"] = [b for b in p["BTC"] if b[0] <= (day - timedelta(days=70)).isoformat()]
-        write(work / "prices_data.js", p)
+        write(work / "btc_data.js", [b for b in read(work / "btc_data.js") if b[0] <= (day - timedelta(days=70)).isoformat()])
         r, st = run()
         check("BTC muet : échec signalé (code 1, handled)", r.returncode == 1 and "handled=true" in out.read_text(), r.stderr[-600:])
-        check("BTC muet : prix revenus à la version du dépôt", committed("prices_data.js"))
-        check("BTC muet : prix « en échec », raison et date publiée exactes",
-              st["prices"]["ok"] is False and "BTC" in st["prices"]["error"] and st["prices"]["last"] == min(v[-1][0] for v in read(work / "prices_data.js").values()), st["prices"])
+        check("BTC muet : BTC revenu à la version du dépôt", committed("btc_data.js"))
+        check("BTC muet : BTC « en échec », raison et date publiée exactes",
+              st["btc"]["ok"] is False and "btc" in st["btc"]["error"] and st["btc"]["last"] == read(work / "btc_data.js")[-1][0], st["btc"])
+        check("BTC muet : QQQ / IWM du jour publiés", all(read(work / "prices_data.js")[n][-1][0] == day.isoformat() for n in ("QQQ", "IWM")) and st["prices"]["ok"])
         check("BTC muet : VIX du jour publié et ✓ exact", vix_new() and st["vix"]["ok"] and st["vix"]["last"] == day.isoformat())
-        check("BTC muet : aucune autre source en échec", [k for k, s in st.items() if not s["ok"]] == ["prices"])
+        check("BTC muet : aucune autre source en échec", [k for k, s in st.items() if not s["ok"]] == ["btc"])
+
+        fresh()                                         # l'inverse : Yahoo muet, BTC du jour publié
+        p = read(work / "prices_data.js")
+        write(work / "prices_data.js", {n: [b for b in p[n] if b[0] <= (day - timedelta(days=70)).isoformat()] for n in ("QQQ", "IWM")})
+        rows = read(work / "btc_data.js")
+        write(work / "btc_data.js", rows + [[day.isoformat(), *rows[-1][1:]]])
+        r, st = run()
+        check("Yahoo muet : QQQ / IWM rétablis et seuls en échec, BTC du jour publié",
+              committed("prices_data.js") and [k for k, s in st.items() if not s["ok"]] == ["prices"] and read(work / "btc_data.js")[-1][0] == day.isoformat(), st)
 
         fresh()
         (work / "sectors_data.js").write_text("window.SECTORS = {tronqué")

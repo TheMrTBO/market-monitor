@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ["stockbee_data.js", "stockbee_market_monitor.csv", "breadth_data.js", "vix_data.js", "prices_data.js", "sectors_data.js",
+DATA = ["stockbee_data.js", "stockbee_market_monitor.csv", "breadth_data.js", "vix_data.js", "prices_data.js", "btc_data.js", "sectors_data.js",
         "industries_data.js"]
 FOLDER = "industries"                     # un fichier par industrie (config/industries.toml), restaure en bloc
 FIXTURES = ROOT / "tests" / "fixtures"    # fichiers generes non versionnes (config/storage.toml [generated]) : copie figee
@@ -28,6 +28,8 @@ STUBS = {
     "fetch_stockbee.py": 'print("stub stockbee : donnees deja a jour")\n',
     # prices : la source renvoie une derniere seance de moins (Yahoo le soir, cloture du jour absente) -> version precedente
     # conservee, sans echec
+    # btc : Coinbase injoignable -> version precedente gardee, « en echec », sans effet sur prices
+    "fetch_btc.py": 'import sys\nsys.exit("Coinbase : trop d\'echecs successifs")\n',
     "fetch_prices.py": (
         'import json\nd = json.loads(open("prices_data.js").read().split("=", 1)[1].strip().rstrip(";"))\n'
         'd = {k: v[:-1] for k, v in d.items()}\nopen("prices_data.js", "w").write("window.PRICES = " + json.dumps(d) + ";\\n")\n'
@@ -59,7 +61,7 @@ RUNNER = (
     "time.sleep = lambda s: None            # pas d'attente entre les tentatives pendant le test\n"
     "import update_all, validate_data\n"
     "fresh = validate_data.fresh           # sources commitees en retard (panne reelle, debut janvier) : sans effet sur ce test\n"
-    "validate_data.fresh = lambda n: {**fresh(n), **({'max_age': 400, 'btc_max_age': 400} if n in ('stockbee', 'prices') else {})}\n"
+    "validate_data.fresh = lambda n: {**fresh(n), **({'max_age': 400} if n in ('stockbee', 'prices', 'btc') else {})}\n"
     "sys.exit(update_all.main())\n"
 )
 
@@ -86,6 +88,8 @@ def main():
             "stockbee ok": status["stockbee"]["ok"] is True,
             "prices en retard d'une seance : ok, version precedente gardee": status["prices"]["ok"] is True and "en retard" in status["prices"].get("note", ""),
             "prices restaure a l'identique": (work / "prices_data.js").read_bytes() == before["prices_data.js"],
+            "btc en echec, seul : fichier precedent garde": status["btc"]["ok"] is False and "Coinbase" in status["btc"]["error"]
+                and (work / "btc_data.js").read_bytes() == before["btc_data.js"],
             "breadth en echec": status["breadth"]["ok"] is False,
             "breadth restaure a l'identique": (work / "breadth_data.js").read_bytes() == before["breadth_data.js"],
             "vix en echec": status["vix"]["ok"] is False,

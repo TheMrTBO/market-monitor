@@ -184,17 +184,24 @@ def check_vix(data, today):
     return errors
 
 
+def _check_bars(rows, label, f, today, errors):
+    if len(rows) < f["min_rows"]:
+        errors.append(f"{label} : seulement {len(rows)} bougies (minimum {f['min_rows']})")
+        return
+    _check_dates([r[0] for r in rows], label, today, f["max_age"], f["max_gap"], errors)
+    _check_ohlc(rows[-750:], label, errors)
+
+
 def check_prices(data, today):
     errors = []
-    f = fresh("prices")
-    for name, minimum, max_age, max_gap in (("QQQ", f["min_rows"], f["max_age"], f["max_gap"]), ("IWM", f["min_rows"], f["max_age"], f["max_gap"]),
-                                            ("BTC", f["btc_min_rows"], f["btc_max_age"], f["btc_max_gap"])):
-        rows = data.get(name) or []
-        if len(rows) < minimum:
-            errors.append(f"prices/{name} : seulement {len(rows)} bougies (minimum {minimum})")
-            continue
-        _check_dates([r[0] for r in rows], f"prices/{name}", today, max_age, max_gap, errors)
-        _check_ohlc(rows[-750:], f"prices/{name}", errors)
+    for name in ("QQQ", "IWM"):
+        _check_bars(data.get(name) or [], f"prices/{name}", fresh("prices"), today, errors)
+    return errors
+
+
+def check_btc(data, today):
+    errors = []
+    _check_bars(data, "btc", fresh("btc"), today, errors)
     return errors
 
 
@@ -403,7 +410,7 @@ def check_intraday(data, today):
     return errors
 
 
-CHECKS = {"intraday": check_intraday, "postmarket": check_postmarket, "stockbee": check_stockbee, "breadth": check_breadth, "tv_breadth": check_tv_breadth, "vix": check_vix, "prices": check_prices, "sectors": check_sectors,
+CHECKS = {"intraday": check_intraday, "postmarket": check_postmarket, "stockbee": check_stockbee, "breadth": check_breadth, "tv_breadth": check_tv_breadth, "vix": check_vix, "prices": check_prices, "btc": check_btc, "sectors": check_sectors,
           "industries": check_industries, "short": check_short, "etf_themes": check_etf_themes}
 
 

@@ -24,7 +24,7 @@ function boot(ls,opts={}){
     requestAnimationFrame:f=>{f();return 1;},cancelAnimationFrame(){},addEventListener(){},
     getComputedStyle:()=>({getPropertyValue:k=>({'--cup':'#f6e24b','--cdown':'#cf5148','--c9m':'#22d3ee','--cbg':'#000000','--cgrid':'#1c1c1c','--ctext':'#9aa0a6','--ccross':'#d6d6d6'})[k]||'#000'}),setTimeout,clearTimeout,console};
   sb.window=sb;vm.createContext(sb);
-  for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
+  for(const f of (opts.files||["config_data.js","stockbee_data.js","prices_data.js","btc_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])))vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   if(opts.after)vm.runInContext(opts.after,sb);
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
@@ -92,7 +92,7 @@ ok('clic sur un thème : industries filtrées sur son secteur, industrie sélect
   ok('noms piégés : aucun HTML injecté',!/<img|<b>x/.test(raw)&&/&lt;img/.test(raw));
 }
 // sans index : message, pas d'erreur
-const E=boot({'mm.tab':'tk'},{files:['config_data.js','stockbee_data.js','prices_data.js','vix_data.js','sectors_data.js','industries_data.js']}); tab(E,'tk');
+const E=boot({'mm.tab':'tk'},{files:['config_data.js','stockbee_data.js','prices_data.js','btc_data.js','vix_data.js','sectors_data.js','industries_data.js']}); tab(E,'tk');
 ok('index pas encore chargé : message de chargement, fichier demandé',/Chargement/.test(E.$('tkRows')._h)&&E.document.body.children.some(c=>c.src&&c.src.startsWith(TK.file)));
 // fiche : clic sur une ligne = fiche + graphique en bougies (fichier de l'industrie chargé à la demande)
 {
@@ -144,7 +144,7 @@ ok('index pas encore chargé : message de chargement, fichier demandé',/Chargem
 // post-market : même fiche standard + informations du scan ; liste du scan → onglet Tickers ; « Ajouter à Tickers »
 {
   const ls3={'mm.pmdir':'all'};
-  const P=boot(ls3,{files:["config_data.js","stockbee_data.js","prices_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js","postmarket_data.js","status_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])});
+  const P=boot(ls3,{files:["config_data.js","stockbee_data.js","prices_data.js","btc_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js","postmarket_data.js","status_data.js"].concat(fs.existsSync("short_data.js")?["short_data.js"]:[])});
   tab(P,'pm');
   const f=strip(P.$('pmFacts')._h);
   ok('post-market : fiche standard (TI65, groupe, secteur, short) + infos du scan',/TI65 de l'action/.test(f)&&/Groupe/.test(f)&&/Days to cover/.test(f)&&/Post-market/.test(f)&&/Lendemain/.test(f),f.slice(0,120));

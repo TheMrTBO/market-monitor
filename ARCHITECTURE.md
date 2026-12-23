@@ -19,7 +19,7 @@ récupérées par des workflows GitHub Actions déclenchés par **cron-job.org**
 | `mmconfig.py` | Lit et valide `config/` ; génère `config_data.js` pour le front (`--js`) ; contrôle la cohérence (`--check`). |
 | `config_data.js` | **Généré** (`python mmconfig.py --js`) : `window.MM_CONFIG`. Ne pas éditer. |
 | `update_all.py` | Orchestrateur : lance les étapes de `config/sources.toml`, contrôle chaque fichier, restaure l'ancien si invalide, écrit `status_data.js`. |
-| `fetch_stockbee.py` · `breadth_own.py` · `fetch_vix.py` · `fetch_prices.py` · `fetch_sectors.py` · `fetch_postmarket.py` | Une source chacun → un fichier `*_data.js`. |
+| `fetch_stockbee.py` · `breadth_own.py` · `fetch_vix.py` · `fetch_prices.py` (QQQ, IWM : Yahoo) · `fetch_btc.py` (BTC : Coinbase) · `fetch_sectors.py` · `fetch_postmarket.py` | Une source chacun → un fichier `*_data.js`. |
 | `breadth_soir.py` | **Calcul maison du soir** (28/10/2026) : séance du jour **provisoire** dans `breadth_data.js` (`provisional`), dès le relevé TradingView (≈ 16 h 20 à New York) = cache Polygon jusqu'à la veille (63 dernières séances, restauré en lecture seule par `postmarket.yml`) + clôtures du screener (`fetch_tv_breadth.screener()`), mêmes fonctions que `breadth_own.py` (±25 % mois / trimestre, T2108, `n`) ; ±4 % du relevé TradingView. Contrôles `[breadth_soir]` : cache à la veille (clôtures de la veille identiques), split du jour détecté par l'écart, couverture. `breadth_own.py` recalcule la séance le lendemain matin et retire la marque. `--needed` : séance du relevé absente de `breadth_data.js` ? |
 | `fetch_tv_breadth.py` | T2108 (champ SMA40) et **±4 % du jour** (formule TC2000 de `breadth_own.count_breadth`, appliquée à close / close[1] / volume / volume[1]) relevés sur le screener TradingView (actions ordinaires des 3 bourses) → `tv_breadth_data.js`, un relevé par séance ; même relevé, **liste « 9M +4 % »** de l'onglet Secteurs (clé `breakouts` : tickers par séance, `[tv_breadth.breakouts]` ; depuis le 02/11/2026 colonnes `kind` et `ep` = type du titre et EP probable du soir) (TradingView n'a pas d'historique de cet agrégat ; série depuis le 20/10/2026). Séance = date de la bougie journalière (juste un jour férié) ; refusé en séance, en pre-market et pendant le différé de 15 min. Lancé par `update_all.py` et par `postmarket.yml` (dès la fin de séance). |
 | `fetch_industries.py` | Vue TradingView de l'onglet Secteurs : secteurs du scanner TradingView, **groupes** de `config/groups.toml` à la place de ses industries depuis le 10/11/2026 (`regroup`) + cours Polygon du cache → `industries_data.js` (indices équipondérés des secteurs et industries, affichés en courbe de tendance ; % de titres au TI65 > 1 ; même % pour toutes les actions retenues, série `stocks`) et `industries/<industrie>.js` (actions retenues, OHLC, chargé à l'ouverture d'une industrie) et `tickers_data.js` (toutes les actions US, retenues ou non : secteur, groupe, cap, flottant, TI65, rang dans le groupe, `tvi` = industrie TradingView d'origine (liste `tvinds`, relue avec la composition publiée), `ga` = groupe provisoire ; onglet Tickers ; sert aussi de composition publiée et de secours si TradingView ne répond pas). |
@@ -72,6 +72,8 @@ Restauration d'une étape en échec : `restore` de `config/sources.toml` accepte
 Contrôle avant publication (`publish_guard.py`, `update.yml`, 23/12/2026) : **source par source**. Une source invalide ou trop ancienne garde seule sa
 version précédente (HEAD, ou copie `generated.py snapshot` pour les fichiers générés) et passe « en échec » dans `status_data.js`, avec sa date réellement
 publiée ; les autres sont publiées. Annulation de tout le passage seulement si ce contrôle plante (`handled` absent).
+BTC à part de QQQ / IWM (23/12/2026) : `btc_data.js` (`window.BTC`), étape `btc` ; le front l'ajoute à `PRICES` et, s'il manque, affiche QQQ et IWM
+seuls. L'historique (`prices_daily`) garde le même jeu et les mêmes clés.
 Concurrence : tous les workflows qui écrivent partagent le groupe `market-monitor` (jamais deux écritures simultanées ; GitHub
 ne garde qu'une exécution en attente par groupe : créneaux d'`intraday.yml` aux minutes 0 et 30, à l'écart du post-market).
 
@@ -187,7 +189,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
 - Constantes d'interface des onglets Secteurs / Post-market : seuil « liste et détail empilés » (`isStacked`, ≤ 1000 px),
   seuils du balayage entre titres (60 px, horizontal ≥ 2 × vertical, < 700 ms) → phase 4.
 - `fetch_data.py` (univers Polygon, âge max du cache), `breadth_own.py` (formules TC2000 : ne pas modifier sans accord).
-- Essais et attentes HTTP internes de `fetch_data.py` (Polygon) et `fetch_prices.py` (Coinbase) : constantes techniques, à
+- Essais et attentes HTTP internes de `fetch_data.py` (Polygon) et `fetch_btc.py` (Coinbase) : constantes techniques, à
   regrouper avec les autres en phase 2 (le scan post-market et Stockbee lisent déjà les leurs dans `config/`).
 
 ## 9. Pièges principaux (détail : `RECAP_PROJET.md` §9)

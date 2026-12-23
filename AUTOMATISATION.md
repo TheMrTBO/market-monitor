@@ -7,7 +7,7 @@ adresse web (ex. `https://TON-PSEUDO.github.io/market-monitor/`).
 Chaque jour (week-ends compris, le BTC cote 7 j/7), après la clôture US, le workflow `.github/workflows/update.yml` :
 1. complète l'historique des clôtures US (`fetch_history.py`, Polygon / Massive, clé gratuite en GitHub Secret) ;
 2. lance `update_all.py`, qui récupère : Stockbee (Google Sheet public), VIX (CBOE), QQQ / IWM (Yahoo Finance),
-   BTC (Coinbase Exchange), ETF sectoriels (Yahoo Finance), et calcule le **breadth +4 % / −4 % et les ratios 5 / 10 j
+   BTC (Coinbase Exchange, étape à part : une panne de l'un ne bloque pas l'autre), ETF sectoriels (Yahoo Finance), et calcule le **breadth +4 % / −4 % et les ratios 5 / 10 j
    maison** (`breadth_own.py` → `breadth_data.js`) ;
 3. enregistre les fichiers de données dans le dépôt (les dernières bonnes valeurs sont conservées si une source échoue) ;
 4. republie le site sur GitHub Pages.
