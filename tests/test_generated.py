@@ -94,6 +94,17 @@ def main():
         gen = mmconfig.load("storage")["generated"]
         site_cfg = mmconfig.load("storage")["site"]
         check("[generated] publiés par build_site.py ([site] optional / dirs)", set(gen["files"]) <= set(site_cfg["optional"]) and set(gen["dirs"]) <= set(site_cfg["dirs"]))
+        import build_site
+        site = tmp / "stamp"
+        site.mkdir()
+        shutil.copy2(ROOT / "stockbee_dashboard.html", site)
+        marks = []
+        for cfg in ("a", "b"):                             # deux configurations : deux adresses différentes dans la page publiée
+            shutil.copy2(ROOT / "stockbee_dashboard.html", site)
+            (site / "config_data.js").write_text(cfg)
+            build_site.stamp(site)
+            marks += re.findall(r"var cfgHash = '([0-9a-f]{12})';", (site / "stockbee_dashboard.html").read_text(encoding="utf-8"))
+        check("page publiée : empreinte de config_data.js, différente à chaque changement", len(marks) == 2 and marks[0] != marks[1], marks)
         wf_dir = tmp / "workflows"
         shutil.copytree(mmconfig.WORKFLOWS, wf_dir)
         mmconfig.WORKFLOWS = wf_dir

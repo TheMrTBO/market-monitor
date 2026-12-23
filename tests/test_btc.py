@@ -59,7 +59,7 @@ def read(p):
 
 with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
-    for f in ("fetch_btc.py", "fetch_prices.py", "fetch_data.py", "mmconfig.py"):
+    for f in ("fetch_btc.py", "fetch_prices.py", "fetch_data.py", "mmconfig.py", "yahoo_holes.py"):
         shutil.copy(ROOT / f, work / f)
     shutil.copytree(ROOT / "config", work / "config")
     (work / "requests.py").write_text(REQUESTS)

@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import mmconfig
+import yahoo_holes
 import fetch_data as fd  # client Polygon (cadence, 429, 403) et parseur de ses bougies
 
 HERE = Path(__file__).resolve().parent
@@ -66,7 +67,7 @@ def main():
             sys.exit("Cle API manquante : definis POLYGON_API_KEY (voir fetch_data.py).")
         api = fd.Polygon(key, args.rate)
 
-    out = {}
+    out, before = {}, yahoo_holes.load_js(OUT) or {}
     for name in SYMBOLS:
         try:
             if args.source == "free":
@@ -80,6 +81,11 @@ def main():
             bars = bars[:-1]
         # format compact : [date, open, high, low, close, volume]
         out[name] = [[b["time"], b["open"], b["high"], b["low"], b["close"], b["volume"]] for b in bars]
+        old = {r[0]: r for r in before.get(name) or []}
+        kept = yahoo_holes.missing_sessions({r[0]: r[4] for r in out[name]}, {d: r[4] for d, r in old.items()})
+        if kept:                              # oubli de la source : la seance deja enregistree est gardee
+            print(f"{name}: seances absentes de la source, gardees : {', '.join(kept)}")
+            out[name] = sorted(out[name] + [old[d] for d in kept])
         first = out[name][0][0] if out[name] else "-"
         print(f"{name}: {len(out[name])} bougies (depuis {first})", flush=True)
 
