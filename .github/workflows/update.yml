@@ -95,15 +95,18 @@ jobs:
         continue-on-error: true            # on publie quand même ce qui a été mis à jour ; l'échec reste signalé plus bas
         run: python update_all.py
 
-      - name: Contrôler la cohérence des données avant publication
+      # Source par source : une source invalide ou trop ancienne garde sa version précédente et passe « en échec » dans
+      # status_data.js ; les autres sont publiées (publish_guard.py).
+      - name: Contrôler la cohérence des données avant publication (source par source)
         id: validate
         continue-on-error: true
-        run: python validate_data.py
+        run: python publish_guard.py "$RUNNER_TEMP/generes"
 
-      - name: Annuler les fichiers invalides (retour aux dernières données valides du dépôt)
-        if: steps.validate.outcome == 'failure'
+      # Filet de sécurité : contrôle interrompu (plantage), donc fichiers non vérifiés : tout le passage est annulé, statut compris.
+      - name: Annuler tout le passage si le contrôle n'est pas allé au bout
+        if: steps.validate.outcome == 'failure' && steps.validate.outputs.handled != 'true'
         run: |
-          git checkout -- stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js vix_data.js sectors_data.js postmarket_data.js
+          git checkout -- stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
           git checkout -- tv_breadth_data.js 2>/dev/null || rm -f tv_breadth_data.js   # T2108 TradingView (ajouté le 20/10/2026)
           # fichiers générés (non versionnés) : retour à la copie d'avant update_all.py (cache ou site publié), fichiers
           # nouveaux retirés ; aucune copie (premier passage sans cache ni site) : le produit invalide est retiré

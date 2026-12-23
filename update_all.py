@@ -132,6 +132,19 @@ def run_step(name, script, out_file, restore, attempts, waits):
     return {"ok": False, "attempts": attempts, "last": last_date(name, out_path), "error": last_err}
 
 
+def last_scan():
+    """Heure du dernier scan post-market (bouton « Actualiser », voir fetch_postmarket.py)."""
+    try:
+        pm = json.loads((lambda t: t[t.index("=") + 1:].strip().rstrip(";"))((HERE / "postmarket_data.js").read_text()))["snaps"]
+        return pm[-1]["at"] if pm else None
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def write_status(status):
+    STATUS.write_text("window.STATUS = " + json.dumps(status, separators=(",", ":"), ensure_ascii=False) + ";\n")
+
+
 def main():
     t0 = time.time()
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -141,12 +154,8 @@ def main():
         sources[name] = run_step(name, script, out, restore, att, waits)
         sources[name]["duration"] = round(time.time() - t, 1)     # journal des passages (stockage, jeu runs)
     status = {"started": started, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sources": sources}
-    try:                                            # heure du dernier scan post-market (bouton « Actualiser », voir fetch_postmarket.py)
-        pm = json.loads((lambda t: t[t.index("=") + 1:].strip().rstrip(";"))((HERE / "postmarket_data.js").read_text()))["snaps"]
-        status["pm"] = pm[-1]["at"] if pm else None
-    except (OSError, ValueError, KeyError):
-        status["pm"] = None
-    STATUS.write_text("window.STATUS = " + json.dumps(status, separators=(",", ":"), ensure_ascii=False) + ";\n")
+    status["pm"] = last_scan()
+    write_status(status)
     failed = [n for n, s in sources.items() if not s["ok"]]
     print(f"\nTermine en {time.time() - t0:.0f}s : " + ("tout est a jour." if not failed else "ECHEC pour " + ", ".join(failed) + " (anciennes donnees conservees)."))
     return 1 if failed else 0

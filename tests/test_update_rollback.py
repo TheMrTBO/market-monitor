@@ -57,7 +57,9 @@ STUBS = {
 RUNNER = (
     "import sys, time\n"
     "time.sleep = lambda s: None            # pas d'attente entre les tentatives pendant le test\n"
-    "import update_all\n"
+    "import update_all, validate_data\n"
+    "fresh = validate_data.fresh           # sources commitees en retard (panne reelle, debut janvier) : sans effet sur ce test\n"
+    "validate_data.fresh = lambda n: {**fresh(n), **({'max_age': 400, 'btc_max_age': 400} if n in ('stockbee', 'prices') else {})}\n"
     "sys.exit(update_all.main())\n"
 )
 
