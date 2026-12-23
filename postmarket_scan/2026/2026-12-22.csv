@@ -166,3 +166,13 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-22,2026-12-23T00:07:40+00:00,false,NYSE:HIW,HIW,"Highwoods Properties, Inc.",Finance,Real Estate Investment Trusts,28.73,1.38,30.0,4.42,272872,0.22,3126336267,108846927,
 2026-12-22,2026-12-23T00:07:40+00:00,false,NYSE:RPM,RPM,RPM International Inc.,Process Industries,Industrial Specialties,100.93,0.01,96.8377,-4.05,212192,0.17,12870699133,125888938,
 2026-12-22,2026-12-23T00:07:40+00:00,false,NYSE:SNX,SNX,TD SYNNEX Corporation,Distribution Services,Electronics Distributors,238.41,-1.82,250.0,4.86,157516,0.2,19372373287,73504674,
+2026-12-22,2026-12-23T00:22:40+00:00,false,AMEX:WYY,WYY,WidePoint Corporation,Technology Services,Data Processing Services,10.42,19.09,9.42,-9.6,163154,0.56,87654109,8826307,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NASDAQ:CYPH,CYPH,Cypherpunk Technologies Inc.,Finance,Financial Conglomerates,10.795,15.83,11.64,7.83,987351,0.66,138906762,11118071,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NASDAQ:HUBG,HUBG,"Hub Group, Inc. Class A",Transportation,Air Freight/Couriers,20.54,1.78,19.11,-6.96,165645,0.14,1234077823,58981687,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NASDAQ:OLMA,OLMA,"Olema Oncology, Inc.",Health Technology,Pharmaceuticals: Major,7.63,2.55,7.25,-4.98,120859,0.09,651790596,70401473,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NASDAQ:OMER,OMER,Omeros Corporation,Health Technology,Pharmaceuticals: Major,15.29,5.74,14.67,-4.05,110012,0.08,1076743220,70452469,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NASDAQ:ZBAO,ZBAO,Zhibao Technology Inc.,Finance,Insurance Brokers/Services,3.19,0.31,3.53,10.66,224596,0.74,31549186,9744580,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NYSE:HIW,HIW,"Highwoods Properties, Inc.",Finance,Real Estate Investment Trusts,28.73,1.38,30.0,4.42,272872,0.22,3126336267,108846927,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NYSE:KBH,KBH,KB Home,Consumer Durables,Homebuilding,38.7,2.65,37.1,-4.13,983712,0.72,2290755098,57935654,amc
+2026-12-22,2026-12-23T00:22:40+00:00,false,NYSE:RPM,RPM,RPM International Inc.,Process Industries,Industrial Specialties,100.93,0.01,96.8377,-4.05,212192,0.17,12870699133,125888938,
+2026-12-22,2026-12-23T00:22:40+00:00,false,NYSE:SNX,SNX,TD SYNNEX Corporation,Distribution Services,Electronics Distributors,238.41,-1.82,250.0,4.86,157516,0.2,19372373287,73504674,
