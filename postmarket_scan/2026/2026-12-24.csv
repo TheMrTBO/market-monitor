@@ -1,0 +1,6 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-24,2026-12-24T21:07:34+00:00,false,NASDAQ:EHGO,EHGO,Eshallgo International Inc Class A,Distribution Services,Wholesale Distributors,3.44,22.42,3.91,13.66,822674,0.44,3317247,1097314,
+2026-12-24,2026-12-24T21:07:34+00:00,false,NASDAQ:JUNS,JUNS,"Jupiter Neurosciences, Inc.",Health Technology,Pharmaceuticals: Major,3.91,32.99,3.68,-5.88,179446,0.05,3876452,908923,
+2026-12-24,2026-12-24T21:07:34+00:00,false,NASDAQ:NUCL,NUCL,Eagle Nuclear Energy Corp.,Utilities,Alternative Power Generation,3.54,48.12,3.74,5.65,1110681,2.96,70944686,13045182,
+2026-12-24,2026-12-24T21:07:34+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,4.24,126.74,4.01,-5.42,1016476,1.98,1047176,533481,
+2026-12-24,2026-12-24T21:07:34+00:00,false,NYSE:KKR,KKR,KKR & Co Inc,Finance,Investment Managers,94.18,1.27,89.06,-5.44,267777,0.06,82968981628,688236170,
