@@ -106,7 +106,13 @@ for(const id of ['phase','phfond','phsetups'])assert(hf.includes(`data-tip="${id
 assert(F.$('phLeg')._h.includes('data-tip="phrules"')&&!F.$('secPhLeg').hidden&&F.$('secPhLeg')._h.includes('data-tip="phrules"'),'légendes des frises (MM, Secteurs) avec bulle des règles attendues');
 // 7 ter bis. évolution (décision du 29/10/2026) : mini-courbe du momentum trimestre dans le bandeau ; seuils de bascule de la
 // phase affichée tracés sur les graphiques Ratio 5 j, Ratio mois (échelle log) et détail ±4 %, avec leur légende
-assert(/class="phspark"/.test(hf)&&strip(hf).includes(`Courbe du mq · ${PH.mq_spark_label}`)&&strip(hf).includes(`${PH.mq_spark} séances · trait = 1`),`courbe du momentum trimestre sur ${PH.mq_spark_label} (config) attendue : `+strip(hf));
+assert(/class="phspark"/.test(hf)&&strip(hf).includes(`Courbe du mq · ${PH.mq_sync_label}`),'courbe du mq sur la période du graphique attendue : '+strip(hf));
+// 24/12/2026 : la courbe suit les dates du graphique (période choisie), recomptées ici depuis les séances
+{ const W=boot(''), dn=W.sb.STOCKBEE.rows.map(r=>r[0]).sort(), end=[...new Set(dn.concat(W.sb.PRICES.QQQ.map(b=>b[0])))].sort().pop(), got={};
+  const nb=()=>+(/(\d+) séances · trait = 1/.exec(strip(W.$('phaseBar')._h))||[])[1], press=k=>W.$('ranges').children.find(c=>c.textContent===k)._c();
+  for(const [k,m] of [['3M',3],['6M',6],['1A',12],['2A',24]]){ press(k); const c=new Date(end+'T00:00:00Z'); c.setUTCMonth(c.getUTCMonth()-m);
+    const want=dn.filter(d=>d>=c.toISOString().slice(0,10)).length; got[k]=nb(); assert(Math.abs(got[k]-want)<=2,`${k} : courbe du mq sur ${want} séances attendue, ${got[k]} obtenues`); }
+  assert(got['3M']<got['6M']&&got['6M']<got['1A']&&got['1A']<got['2A'],'la courbe du mq suit la période choisie : '+JSON.stringify(got)); }
 { const sp={classList:{_s:new Set(),toggle(c,f){f?this._s.add(c):this._s.delete(c);},contains(c){return this._s.has(c);}}};   // clic sur son titre : masquée, mémorisé
   F.$('phaseBar').querySelector=()=>sp;
   F.L.phaseBar.click({target:{closest:q=>q==='.phsptog'?{setAttribute(){}}:null}});

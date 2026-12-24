@@ -200,15 +200,25 @@ def prices(year, members):
 
 
 def write_suite(out=None):
-    """archives/suite.js : années archivées lues sur disque ; celles d'avant (suite_from) calculées depuis Yahoo, sans archive complète."""
+    """archives/suite.js : années archivées lues sur disque ; celles d'avant (suite_from) reprises du fichier actuel, sinon calculées
+    depuis Yahoo, sans archive complète (supprimer archives/suite.js pour les recalculer). Une année manquante entre deux autres arrête tout."""
     out, rows = Path(out or OUT), []
-    for y in range(PERIOD["suite_from"], date.today().year):
-        if (out / f"{y}.js").exists():
+    path, done = out / f"{PERIOD['suite']}.js", [y for y in range(PERIOD["suite_from"], date.today().year) if (out / f"{y}.js").exists()]
+    if not done:
+        sys.exit("suite : aucune année archivée")
+    old = json.loads(path.read_text().split(" = ", 1)[1].strip().rstrip(";"))["rows"] if path.exists() else []
+    for y in range(PERIOD["suite_from"], max(done) + 1):
+        kept = [r for r in old if r[0][:4] == str(y)]
+        if y in done:
             rows += tiles(read_year(y, out))
-        elif y < min(PERIOD["archives"]):
+        elif y > min(done):
+            sys.exit(f"suite : archive {y} manquante entre {min(done)} et {max(done)} (python archive_secteurs.py {y})")
+        elif kept:
+            rows += kept
+        else:
             members = kept_members()
             rows += tiles(build(y, members, prices(y, members))[0])
-    (out / f"{PERIOD['suite']}.js").write_text("window.SECTEURS_SUITE = " + json.dumps(
+    path.write_text("window.SECTEURS_SUITE = " + json.dumps(
         {"cols": ["d", "indUp", "indN", "secUp", "secN", "rot", "stk"], "rows": rows}, separators=(",", ":")) + ";\n")
     print(f"suite : {len(rows)} séances ({rows[0][0]} -> {rows[-1][0]})")
 

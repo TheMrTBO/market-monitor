@@ -91,6 +91,24 @@ for y in per["archives"]:
     ok(f"archive {y} valide", not errs and 249 <= n <= 253 and asof.month == 12 and asof.day >= 28, errs or f"{n} séances, {a['stocks']['n']} actions")
     on_disk = {f"{y}/{f.stem}" for f in (ROOT / per["folder"] / str(y)).glob("*.js")}
     ok(f"archive {y} : un fichier de cours par groupe", on_disk == {i["f"] for i in a["industries"]}, len(on_disk))
+with tempfile.TemporaryDirectory() as tmp:      # suite : année d'avant reprise du fichier, trou au milieu refusé
+    keep, ar.PERIOD = ar.PERIOD, {**ar.PERIOD, "suite_from": 2022, "archives": [2025, 2023]}
+    old = [["2022-12-30", 1, 2, 1, 2, 0, 50.0]]
+    (Path(tmp) / "suite.js").write_text("window.SECTEURS_SUITE = " + json.dumps({"rows": old}) + ";")
+    for y in (2023, 2024):
+        ar.write(y, {**p, "dates": [d.replace("2024", str(y)) for d in p["dates"]]}, {}, tmp)
+    ar.write_suite(tmp)
+    got = json.loads((Path(tmp) / "suite.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))["rows"]
+    ok("suite : année sans archive reprise sans réseau, puis les archives", got[0] == old[0] and {r[0][:4] for r in got} == {"2022", "2023", "2024"})
+    ar.write(2025, p, {}, tmp)
+    (Path(tmp) / "2024.js").unlink()
+    try:
+        ar.write_suite(tmp)
+        hole = False
+    except SystemExit:
+        hole = True
+    ok("suite : année manquante au milieu refusée", hole)
+    ar.PERIOD = keep
 su = json.loads((ROOT / per["folder"] / f"{per['suite']}.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
 ds = [r[0] for r in su["rows"]]
 years = range(per["suite_from"], max(per["archives"]) + 1)

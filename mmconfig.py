@@ -555,7 +555,7 @@ def check():
     if not (all(num(k) for k in ("choc_pct", "ext_on_r5", "ext_on_t2108", "ext_off_r5", "ext_off_t2108", "hot_r5", "hot_t2108",
                                   "grade_a_rm", "grade_b_rm", "wash_rm", "rep_r5", "pre_r5"))
             and all(pos_int(k) for k in ("choc_sessions", "mq_lag", "confirm", "rep_window", "pullback_lag", "record_sessions", "alert_gap", "pic_sessions"))
-            and all(isinstance(ph.get(k), str) and ph[k] for k in ("pic_label", "pic_up_label", "pic_none"))
+            and all(isinstance(ph.get(k), str) and ph[k] for k in ("pic_label", "pic_up_label", "pic_none", "mq_sync_label"))
             and 0 < ph["choc_pct"] < 1 and ph["ext_off_r5"] <= ph["ext_on_r5"] <= ph["hot_r5"]
             and ph["ext_off_t2108"] <= ph["ext_on_t2108"] <= ph["hot_t2108"] and 0 < ph["grade_b_rm"] <= ph["grade_a_rm"]
             and isinstance(ph.get("pullback_r5"), list) and len(ph["pullback_r5"]) == 2 and ph["pullback_r5"][0] < ph["pullback_r5"][1]
@@ -575,7 +575,7 @@ def check():
         errors.append("display.phases : seuils numériques (ext_off ≤ ext_on ≤ hot, 0 < grade_b_rm ≤ grade_a_rm, 0 < choc_pct < 1), "
                       "séances entières > 0, mq_lag dans mq_lag_valid = [min, max] (réglage fragile), pullback_r5 = [bas, haut], une [[phases.phase]] par phase (" + ", ".join(PH_KEYS) +
                       ") avec name, color #rrggbb, setups, detail (texte, vide permis), rule, setups_label, et une [[phases.signal]] par signal (pre, pullback, down4_high, up4_high, sell_high, "
-                      "sell_low, rm_high) avec name et tip, pic_sessions entier > 0, pic_label, pic_up_label et pic_none, mq_spark entier > 0 et mq_spark_label, [phases.lines] : phases connues, entrées [ratio5 | rm | down4, "
+                      "sell_low, rm_high) avec name et tip, pic_sessions entier > 0, pic_label, pic_up_label, pic_none et mq_sync_label, mq_spark entier > 0 et mq_spark_label, [phases.lines] : phases connues, entrées [ratio5 | rm | down4, "
                       "seuil numérique de [phases], libellé] attendus")
     site = load("storage").get("site", {})
     listed = set(site.get("required", [])) | set(site.get("optional", [])) | {d + "/" for d in site.get("dirs", [])}
