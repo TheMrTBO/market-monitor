@@ -53,6 +53,14 @@ with tempfile.TemporaryDirectory() as tmp:
     ar.write(2024, p, files, tmp)
     ok("écriture relue à l'identique", load(Path(tmp) / "2024.js") == json.loads(json.dumps(p)) and load(Path(tmp) / "2024" / "g.js")["rows"][0][0] == "A")
 
+# suite des cases (archives/suite.js) : largeur et rotation recomptées à part sur un petit exemple
+tl = ar.tiles({"dates": [f"d{i:03}" for i in range(ar.WARMUP + 3)], "stocks": {"b": [50.0] * (ar.WARMUP + 3)},
+               "industries": [{"n": 3, "c": [100 + i for i in range(ar.WARMUP + 3)]}, {"n": 3, "c": [500 - i for i in range(ar.WARMUP + 3)]},
+                              {"n": 1, "c": [100 + i for i in range(ar.WARMUP + 3)]},
+                              {"n": 5, "c": [500 - i for i in range(ar.WARMUP)] + [2000] * 3}],
+               "sectors": [{"n": 9, "c": [100 + i for i in range(ar.WARMUP + 3)]}]})
+ok("suite des cases : séances de l'année, groupes trop petits écartés, rotation nette", tl == [[f"d{ar.WARMUP + i:03}", 2, 3, 1, 1, 1, 50.0] for i in range(3)], tl)
+
 fx = ar.fix_splits({"A": {"2023-12-04": (1, 2, 0.5, 1, 200), "2023-12-05": (20, 21, 19, 20, 10)}},
                    [{"s": "A", "from": "2000-01-01", "to": "2023-12-04", "factor": 20}, {"s": "Z", "from": "2000", "to": "2030", "factor": 2}])
 ok("regroupement oublié par Yahoo : cours et volume remis à l'échelle, séances suivantes intactes",
@@ -83,4 +91,11 @@ for y in per["archives"]:
     ok(f"archive {y} valide", not errs and 249 <= n <= 253 and asof.month == 12 and asof.day >= 28, errs or f"{n} séances, {a['stocks']['n']} actions")
     on_disk = {f"{y}/{f.stem}" for f in (ROOT / per["folder"] / str(y)).glob("*.js")}
     ok(f"archive {y} : un fichier de cours par groupe", on_disk == {i["f"] for i in a["industries"]}, len(on_disk))
+su = json.loads((ROOT / per["folder"] / f"{per['suite']}.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
+ds = [r[0] for r in su["rows"]]
+years = range(per["suite_from"], max(per["archives"]) + 1)
+ok("suite publiée : toutes les années, dates croissantes sans doublon", ds == sorted(set(ds)) and all(249 <= sum(d[:4] == str(y) for d in ds) <= 253 for y in years), len(ds))
+ok("suite publiée : valeurs plausibles", all(0 <= r[1] <= r[2] and r[2] > 150 and 0 <= r[3] <= r[4] and abs(r[5]) <= r[2] and 0 <= r[6] <= 100 for r in su["rows"]))
+last = max(per["archives"])
+ok(f"suite publiée = archive {last} recalculée", [r for r in su["rows"] if r[0][:4] == str(last)] == ar.tiles(ar.read_year(last)))
 sys.exit(1 if bad else 0)

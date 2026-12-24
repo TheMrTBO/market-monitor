@@ -428,6 +428,11 @@ recent = "12 derniers mois"
 recent_sessions = 252         # séances de « 12 derniers mois » (= industries.leaders.list_sessions)
 folder = "archives"
 archives = [2025, 2024, 2023]
+# suite des cases (24/12/2026) : courbes et jauges 12 mois prolongées avant le début des données affichées, avec <folder>/<suite>.js
+# (part des groupes, secteurs et actions au TI65 > 1, rotation ; ~30 Ko, chargé seulement quand le recul manque). suite_from :
+# première année couverte (sans archive complète : seulement ces chiffres). Produit par archive_secteurs.py --suite
+suite = "suite"
+suite_from = 2022
 loading = "Chargement de {y}…"
 failed = "Données {y} introuvables : la page montre les données du jour. Rechoisir l'année dans le menu pour réessayer."
 chart_at = 70                 # séance passée : place sur le graphique, en % de la largeur (le reste montre la suite)
@@ -585,6 +590,7 @@ pullback_phases = ["exp_a", "exp_b", "exp_c"]
 record_sessions = 63       # records 3 mois : au-delà du plus haut / plus bas des 63 séances précédentes
 pic_sessions = 21          # pic de −4 % (24/12/2026) : ligne du bandeau mise en avant (et visible sur mobile replié) pendant N séances après le pic
 pic_label = "Pic de −4 %"   # ligne du bandeau, repère ▼ et étiquette de la frise de l'onglet Secteurs
+pic_up_label = "Pic de +4 %"   # même ligne pour les hausses (24/12/2026), repère ▲ en bas de la frise
 pic_none = "aucun sur l'historique affiché"
 alert_gap = 10             # une alerte = premier jour d'une série : pas de nouvelle alerte dans les 10 séances suivantes
 setups_label = "Setups recommandés (EP = Episodic Pivot)"   # en-tête de la colonne des setups du bandeau
@@ -720,6 +726,15 @@ tip = "expansion A, B ou C, ratio 5 jours entre {pullback_lo} et {pullback_hi} e
 key = "down4_high"
 name = "Pic de −4 % : plus haut 3 mois"
 tip = "nombre d'actions en baisse de 4 % sur la séance au plus haut des {record_sessions} séances : marché plus fragile, thèmes souvent en pause pendant environ un mois (correction de 10 % du S&P 500 sous 6 mois : 52 % des cas en marché haussier contre 31 % d'habitude, 25 cas 2008-2026) ; près d'une fois sur deux, la hausse continue"
+
+[[phases.signal]]
+# 24/12/2026, demande de l'utilisateur (« ajouter les +4 % »). Tests hors dépôt, premier jour de chaque série : S&P 500, 64 cas
+# 2008-2026, aucune avance (+1,9 % sous 63 séances contre +2,6 %). Breakouts et EP dans les 21 séances suivantes (24 pics
+# 2018-2026, stop au plus bas du jour) : +0,53 R contre +0,03 R, écart +0,50 R [+0,15 ; +0,87], +0,35 R sans les 2 meilleurs pics ;
+# mais 2019-2022 seul : +0,18 contre +0,13 (rien), 2023-2026 : +1,00 contre −0,05. Actions d'aujourd'hui seulement (survivants).
+key = "up4_high"
+name = "Pic de +4 % : plus haut 3 mois"
+tip = "nombre d'actions en hausse de 4 % sur la séance au plus haut des {record_sessions} séances : achats massifs, breakouts nettement meilleurs dans les 21 séances suivantes en 2023-2026, écart presque nul en 2019-2022 ; S&P 500 : aucune avance mesurée (64 cas 2008-2026)"
 
 [[phases.signal]]
 key = "sell_high"

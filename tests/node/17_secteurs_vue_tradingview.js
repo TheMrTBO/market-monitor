@@ -194,7 +194,7 @@ tab(D);
 ok('secteur : courbe de tendance, jamais de bougie d\'indice',bodies(D)===0&&(D.Sx.secCanvas||{})['#d6d6d6']>0,bodies(D)+' corps de bougie');
 ok('secteur : carte « % > 1 » affichée et tracée',D.$('secBrdCard').hidden===false&&(D.M.secBrdCv||[]).length>0&&/%<\/b> de \d+ actions/.test(D.$('secBrdNow')._h),strip(D.$('secBrdNow')._h));
 D.L.secBrdCv.pointermove({clientX:600,clientY:60,pageX:600,pageY:60});
-const tipEl=D.document.body.children[D.document.body.children.length-1];
+const tipEl=D.document.body.children.filter(x=>!x.src).pop();   // hors fichiers chargés à la demande (archives/suite.js)
 ok('carte « % > 1 » : infobulle au survol',/des actions avec un TI65 &gt; 1|Indisponible/.test(tipEl.innerHTML),strip(tipEl.innerHTML));
 ok('bulle de la carte « % > 1 »',/largeur/.test(tip(D,'secbrd')));
 

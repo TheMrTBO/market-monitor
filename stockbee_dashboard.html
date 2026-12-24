@@ -905,7 +905,7 @@
   .phsptog::before { content: "▾ "; } .phspark.off .phsptog::before { content: "▸ "; } .phspark.off svg, .phspark.off .cap { display: none; }
   .phspark .cap { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; } .phspark .cap b { color: var(--text); font-weight: 600; }
   .legph { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; color: var(--muted); } .legph:empty { display: none; } .legph b { font-weight: 400; }
-  .phpic.on, .phpic.on b { color: var(--warn); }   /* pic de −4 % récent (24/12/2026) */
+  .phpic.on, .phpic.on b { color: var(--warn); } .phpic.up.on, .phpic.up.on b { color: var(--up); }   /* pic de −4 % / +4 % récent (24/12/2026) */
   .phsig { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--upbg); color: var(--up); margin: 4px 4px 0 0; }
   .phcar { display: none; }
   .phtip .phdot, .phwhy .phdot, .phtree .phdot, #pop .phdot { width: 9px; height: 9px; margin-right: 5px; vertical-align: 0; }
@@ -1715,7 +1715,7 @@
       // valeurs gardées pour la bulle « pourquoi cette phase » (chaque étape de l'arbre, avec les chiffres de la séance)
       const d4p = r.down4 / r.univ, win = out.slice(Math.max(0, i - P.choc_sessions + 1)).map(x => x.d4p).concat(d4p);
       out.push({ d: r.d, k, base, mq, up, dn, rm, r5, t21, ext, hot, wash, rep, d4p, d4max: Math.max(...win), sinceWash: i - lastWash,
-        sell: r.down25m / r.univ, down4: r.down4, picD: null, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
+        sell: r.down25m / r.univ, down4: r.down4, up4: r.up4, picD: null, picU: null, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
     });
     // signaux complémentaires : jours où la condition est vraie, puis une alerte au premier jour de chaque série (une série
     // continue tant que la condition revient dans les alert_gap séances qui suivent son dernier jour)
@@ -1727,32 +1727,33 @@
       if (i < R) return;
       const w = out.slice(i - R, i);
       if (o.down4 > Math.max(...w.map(x => x.down4))) raw.down4_high.push(i);
+      if (o.up4 != null && o.up4 > Math.max(...w.map(x => x.up4 == null ? -1 : x.up4))) raw.up4_high.push(i);
       if (o.sell > Math.max(...w.map(x => x.sell))) raw.sell_high.push(i);
       if (o.sell < Math.min(...w.map(x => x.sell))) raw.sell_low.push(i);
       if (o.rm > Math.max(...w.map(x => x.rm))) raw.rm_high.push(i);
     });
     Object.entries(raw).forEach(([key, a]) => { let last = -1e9; a.forEach(i => { if (i - last > P.alert_gap) out[i].sig.push(key); last = i; }); });
-    // pic de −4 % : date du dernier pic à chaque séance (tous les jours de pic, pas seulement le premier d'une série)
-    let pd = null; const pics = new Set(raw.down4_high); out.forEach((o, i) => { if (pics.has(i)) pd = o.d; o.picD = pd; });
+    // pics de −4 % (picD) et de +4 % (picU) : date du dernier pic à chaque séance (tous les jours de pic, pas seulement le premier d'une série)
+    for (const [f, key] of [['picD', 'down4_high'], ['picU', 'up4_high']]) { let d = null; const pics = new Set(raw[key]); out.forEach((o, i) => { if (pics.has(i)) d = o.d; o[f] = d; }); }
     return out;
   }
   const PH_NEED = ['down4', 'up25q', 'up25m', 'down25m', 'ratio5', 't2108'];
   const PH_SB = phaseSeries(STOCKBEE.rows.filter(r => PH_NEED.concat('universe').every(k => r[COL[k]] != null) && +r[COL.universe] > 0)
     .sort((a, b) => a[COL.date] < b[COL.date] ? -1 : 1)
-    .map(r => ({ d: r[COL.date], univ: +r[COL.universe], src: 'sb', ...Object.fromEntries(PH_NEED.map(k => [k, +r[COL[k]]])) })), PHC);
+    .map(r => ({ d: r[COL.date], univ: +r[COL.universe], src: 'sb', up4: r[COL.up4], ...Object.fromEntries(PH_NEED.map(k => [k, +r[COL[k]]])) })), PHC);
   const PH_WARM = PHC.mq_lag + Math.max(PHC.confirm, PHC.rep_window, PHC.choc_sessions);   // mise en route du moteur maison
   const INTRA_PH = (() => {                      // séance en cours : seulement si le calcul maison va jusqu'à la veille et que le relevé a les ±25 %
     if (!INTRA || !OWN || OWNC.n == null || !INTRA.s.long) return [];
     const L = INTRA.s.long, rows = OWN.rows.slice().sort((a, b) => a[0] < b[0] ? -1 : 1), q = [...SB.keys()].filter(d => d < INTRA.d).sort();
     const prev = rows.slice(-4); if (prev.length < 4 || prev[3][0] !== q[q.length - 1] || prev.some(r => r[OWNC.up4] == null || r[OWNC.down4] == null)) return [];
     const dn = prev.reduce((s, r) => s + r[OWNC.down4], 0) + INTRA.s.down4; if (!dn) return [];
-    const o = { d: INTRA.d, univ: +L.n, src: 'intra', down4: INTRA.s.down4, up25q: L.up25q, up25m: L.up25m, down25m: L.down25m, t2108: L.t2108,
+    const o = { d: INTRA.d, univ: +L.n, src: 'intra', up4: INTRA.s.up4, down4: INTRA.s.down4, up25q: L.up25q, up25m: L.up25m, down25m: L.down25m, t2108: L.t2108,
       ratio5: Math.round(100 * (prev.reduce((s, r) => s + r[OWNC.up4], 0) + INTRA.s.up4) / dn) / 100 };
     return PH_NEED.every(k => o[k] != null) && o.univ > 0 ? [o] : [];
   })();
   const PH_OWN = phaseSeries((OWN ? OWN.rows : []).filter(r => OWNC.n != null && PH_NEED.concat('n').every(k => OWNC[k] != null && r[OWNC[k]] != null) && r[OWNC.n] > 0)
     .sort((a, b) => a[0] < b[0] ? -1 : 1)
-    .map(r => ({ d: r[0], univ: +r[OWNC.n], src: OWNC.provisional != null && r[OWNC.provisional] ? 'prov' : 'own',
+    .map(r => ({ d: r[0], univ: +r[OWNC.n], src: OWNC.provisional != null && r[OWNC.provisional] ? 'prov' : 'own', up4: OWNC.up4 == null ? null : r[OWNC.up4],
       ...Object.fromEntries(PH_NEED.map(k => [k, +r[OWNC[k]]])) })).concat(INTRA_PH), PH_OWNP).slice(PH_WARM).filter(o => !PHO.since || o.d >= PHO.since);
   const PH_PRIMARY = PHO.primary === 'own' ? 'own' : 'sb';
   const PH_START = PH_OWN.length ? PH_OWN[0].d : null;                           // première séance de la série maison
@@ -4551,10 +4552,32 @@
   const zoneAt = e => { const M = mapAt(e); return M && M.ok9 ? zList(M).filter(o => o.cl === 'rev' || o.cl === 'both' || o.cl === 'neuf') : null; };   // groupes du bloc Convergence des 9M
   const nineCount = e => { const Z = zoneAt(e); return Z ? Z.length : null; };
   const skVal = (K, id, e) => { const v = id === 'bo9' ? (nineBo(e) || boCountAt(IND.dates[e]) || {}).a : id === 't9' ? nineCount(e) : id === 'th' ? actThAt(e) : id === 'stk' ? K.stk && K.stk[e] : id === 'rot' ? K.rot[e] && K.rot[e].net : id === 'rr' ? K.rr[e] && K.rr[e].ratio : K[id][e] && K[id][e].pct; return v == null ? null : v; };
+  // recul des cases (24/12/2026) : séances d'avant les données affichées (ou sans TI65 calculable) lues dans archives/suite.js, pour que
+  // courbes et jauges 12 mois ne s'arrêtent pas au début d'une année. k = index de séance de IND, négatif = avant sa première date.
+  const SUITE_V = { ind: r => r[2] ? 100 * r[1] / r[2] : null, sec: r => r[4] ? 100 * r[3] / r[4] : null, rot: r => r[5], stk: r => r[6] };
+  let suiteState = null, suiteMemo = null;
+  function suiteAt() {                                // lignes de la suite repérées par index de séance de IND
+    const S = window.SECTEURS_SUITE; if (!S || !IND) return null; if (suiteMemo && suiteMemo.src === IND) return suiteMemo;
+    const pos = new Map(IND.dates.map((d, i) => [d, i])), m = new Map(), old = S.rows.filter(r => r[0] < IND.dates[0]);
+    old.forEach((r, i) => m.set(i - old.length, r)); S.rows.forEach(r => { if (pos.has(r[0])) m.set(pos.get(r[0]), r); });
+    return (suiteMemo = { src: IND, m });
+  }
+  function skBack(K, id, k) {
+    const v = k >= 0 ? skVal(K, id, k) : null; if (v != null || !SUITE_V[id]) return v;
+    const S = suiteAt(), r = S && S.m.get(k); return r ? SUITE_V[id](r) : null;
+  }
+  function suiteLoad(K, e) {                          // chargé une seule fois, seulement si la fenêtre affichée manque de recul
+    const k = e - Math.max(TI.spark - 1, SKP.record_sessions);
+    if (suiteState || window.SECTEURS_SUITE || !IND.dates.length || (k >= 0 && skVal(K, 'ind', k) != null)) return;
+    suiteState = 'loading';
+    const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null, el = document.createElement('script');
+    el.src = `${PERC.folder}/${PERC.suite}.js` + (m ? '?v=' + m[1] : ''); el.onload = () => { suiteState = 'ok'; if (tab === 'sec') renderSecKpis(); }; el.onerror = () => { suiteState = 'absent'; };
+    (document.head || document.body).appendChild(el);
+  }
   const RRT = SKP.rotation_ratio, rrCls = v => v == null ? '' : v < RRT[0] ? 'neg' : v >= RRT[1] ? 'pos' : '';
   function skGauge(K, id, e, fmt) {                  // jauge 3M et record : plage des record_sessions séances précédentes (fenêtre complète)
-    const W = SKP.record_sessions, v = skVal(K, id, e); if (v == null || e < W) return { html: '', rec: 0 };
-    const prev = []; for (let j = e - W; j < e; j++) { const x = skVal(K, id, j); if (x != null) prev.push(x); }
+    const W = SKP.record_sessions, v = skVal(K, id, e); if (v == null || (e < W && !SUITE_V[id])) return { html: '', rec: 0 };
+    const prev = []; for (let j = e - W; j < e; j++) { const x = skBack(K, id, j); if (x != null) prev.push(x); }
     if (prev.length < W) return { html: '', rec: 0 };
     const lo = Math.min(...prev, v), hi = Math.max(...prev, v), rec = v > Math.max(...prev) ? 1 : v < Math.min(...prev) ? -1 : 0;
     const p = (v - lo) / ((hi - lo) || 1) * 100;
@@ -4601,6 +4624,7 @@
     applyFolds();
     const Ds = IND.dates, want = dHover || pinned || Ds[Ds.length - 1];
     let e = Ds.length - 1; while (e > 0 && Ds[e] > want) e--;
+    suiteLoad(K, e);
     const f0 = x => nf(x, 0) + ' %', f1 = x => (x > 0 ? '+' : '') + nf(x, 0), past = e - TI.delta;
     const cnt = id => {                              // industries / secteurs au TI65 > 1
       const a = K[id][e], b = past >= 0 ? K[id][past] : null;
@@ -4608,7 +4632,7 @@
       return a ? [`${a.up}<span class="kden"> / ${a.n}</span>`, `${nf(a.pct, 0)} %<span class="kw"> des ${id === 'ind' ? 'groupes' : 'secteurs'}</span>` +
         (id === 'sec' && b ? `<span class="kw"> · il y a ${TI.delta} j : ${nf(b.pct, 0)} %</span>` : '')] : ['—', 'historique trop court'];   // « il y a 5 j » masqué sur mobile : la mini-courbe suffit
     };
-    const series = id => Array.from({ length: TI.spark }, (_, j) => { const k = e - TI.spark + 1 + j; return k >= 0 ? skVal(K, id, k) : null; });
+    const series = id => Array.from({ length: TI.spark }, (_, j) => skBack(K, id, e - TI.spark + 1 + j));
     const col = v => css(v == null ? '--muted' : v >= SKP.breadth_mid ? '--up' : '--down');
     const T_ = {
       ind: () => { const [v, s] = cnt('ind'), g = skGauge(K, 'ind', e, f0); return [`Groupes ${TIN} > 1`, v, s, spark(series('ind'), { ref: SKP.breadth_mid }, col(skVal(K, 'ind', e))), g]; },
@@ -4745,10 +4769,11 @@
     friseG = { i0, i1, n, P, W };
     g.fillStyle = css('--panel2'); g.fillRect(P, yt, W - 2 * P, yb - yt);
     for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue; g.fillStyle = PHK[PHASES[k].k].color; g.fillRect(Math.floor(X(i) - bw / 2), yt, Math.ceil(bw) + 0.5, yb - yt); }
-    // ▼ = premier jour d'un pic de −4 % (24/12/2026), en haut de la bande, cerné du fond pour rester lisible sur toutes les couleurs
-    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null || !PHASES[k].sig.includes('down4_high')) continue;
+    // ▼ en haut = premier jour d'un pic de −4 %, ▲ en bas = d'un pic de +4 % (24/12/2026), cernés du fond pour rester lisible sur toutes les couleurs
+    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue;
       const mx = Math.max(P + 5, Math.min(W - P - 5, X(i)));
-      g.beginPath(); g.moveTo(mx - 5, yt); g.lineTo(mx + 5, yt); g.lineTo(mx, yt + 9); g.closePath(); g.strokeStyle = css('--bg'); g.lineWidth = 3; g.stroke(); g.fillStyle = css('--text'); g.fill(); }
+      for (const [key, y, s] of [['down4_high', yt, 9], ['up4_high', yb, -9]]) { if (!PHASES[k].sig.includes(key)) continue;
+        g.beginPath(); g.moveTo(mx - 5, y); g.lineTo(mx + 5, y); g.lineTo(mx, y + s); g.closePath(); g.strokeStyle = css('--bg'); g.lineWidth = 3; g.stroke(); g.fillStyle = css('--text'); g.fill(); } }
     g.strokeStyle = css('--bg'); g.globalAlpha = .45; g.lineWidth = 1;   // repères de mois, fins, sur la bande
     for (let i = i0 + 1; i <= i1; i++) if (Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) { g.beginPath(); g.moveTo(Math.round(X(i)) + .5, yt); g.lineTo(Math.round(X(i)) + .5, yb); g.stroke(); }
     g.globalAlpha = 1;
@@ -4756,7 +4781,7 @@
     g.strokeStyle = css('--text'); g.lineWidth = 3; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.strokeStyle = css(hovering ? '--ccross' : '--up'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.font = '10.5px -apple-system, "Segoe UI", sans-serif'; g.fillStyle = css('--faint'); g.textBaseline = 'bottom';
-    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name + (PHASES[pk].picD === Ds[e] ? ' · ' + PHC.pic_label.toLowerCase() : '') : ''}`;
+    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name + (PHASES[pk].picD === Ds[e] ? ' · ' + PHC.pic_label.toLowerCase() : '') + (PHASES[pk].picU === Ds[e] ? ' · ' + PHC.pic_up_label.toLowerCase() : '') : ''}`;
     const lw = g.measureText(lbl).width, lx = Math.max(P + lw / 2, Math.min(W - P - lw / 2, x));
     // mois sous la bande (un sur trois si la place manque), sauf sous l'étiquette de la séance
     const ms = []; for (let i = i0; i <= i1; i++) if (i === i0 || Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) ms.push(i);
@@ -7384,7 +7409,7 @@
   if (phLeg && PHASES.length) {
     const lg = `Frise des phases${tipBtn('phrules')} : ` + PHC.phase.map(p => `<span><i style="background:${p.color}"></i>${p.name}</span>`).join('');
     phLeg.innerHTML = lg; phLeg.hidden = false;
-    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg + (id === 'secPhLeg' ? `<span>▼ ${escH(PHC.pic_label.toLowerCase())}${tipBtn('phsig')}</span>` : ''); el.hidden = false; } });   // Secteurs (avec le repère des pics de −4 %), SA
+    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg + (id === 'secPhLeg' ? `<span>▼ ${escH(PHC.pic_label.toLowerCase())}</span><span>▲ ${escH(PHC.pic_up_label.toLowerCase())}${tipBtn('phsig')}</span>` : ''); el.hidden = false; } });   // Secteurs (avec les repères des pics de −4 % et +4 %), SA
   }
   // mini-courbe du momentum trimestre sur les mq_spark dernières séances (trait = 1), pour voir son évolution (29/10/2026) ;
   // masquable d'un clic sur son titre, mémorisé (mm.mqspark).
@@ -7482,10 +7507,13 @@
     const sdx = exp ? 'à 1 ou moins' : 'au-dessus de 1', side = exp ? 'la contraction' : "l'expansion";
     const sig = o.sig.length ? o.sig.map(k => `<span class="phsig" title="${escA(phFill(SN[k].tip))}">Signal du jour : ${SN[k].name}</span>`).join('')
       : lastSig >= 0 ? (k => `<span title="${escA(phFill(SN[k].tip))}">Dernier signal : ${SN[k].name.toLowerCase()} (${fmtDate(PHASES[lastSig].d, { day: 'numeric', month: 'short' })})</span>`)(PHASES[lastSig].sig[0]) : '';
-    // dernier pic de −4 % (24/12/2026) : mis en avant, et visible sur mobile replié, pendant pic_sessions séances
-    const pi = o.picD ? phaseIdx(o.picD) : -1, pn = i - pi, hotPic = pi >= 0 && pn <= PHC.pic_sessions;
-    const picTxt = pi < 0 ? escH(PHC.pic_none) : pn === 0 ? 'cette séance' : `il y a ${pn} séance${pn > 1 ? 's' : ''} (${fmtDate(o.picD, { day: 'numeric', month: 'short' })})`;
-    const picLine = `<div class="phsub phpic${hotPic ? ' on' : ' phmore'}" title="${escA(phFill(SN.down4_high.tip))}"><b>${escH(PHC.pic_label)}</b> : ${picTxt}</div>`;
+    // derniers pics de −4 % et de +4 % (24/12/2026) : mis en avant, et visibles sur mobile replié, pendant pic_sessions séances
+    const picRow = (pdate, label, key, cls) => {
+      const pi = pdate ? phaseIdx(pdate) : -1, pn = i - pi, hotPic = pi >= 0 && pn <= PHC.pic_sessions;
+      const picTxt = pi < 0 ? escH(PHC.pic_none) : pn === 0 ? 'cette séance' : `il y a ${pn} séance${pn > 1 ? 's' : ''} (${fmtDate(pdate, { day: 'numeric', month: 'short' })})`;
+      return `<div class="phsub phpic${cls}${hotPic ? ' on' : ' phmore'}" title="${escA(phFill(SN[key].tip))}"><b>${escH(label)}</b> : ${picTxt}</div>`;
+    };
+    const picLine = picRow(o.picD, PHC.pic_label, 'down4_high', '') + picRow(o.picU, PHC.pic_up_label, 'up4_high', ' up');
     el.innerHTML =
       `<div class="phmain"><div class="phlbl">${o.src === 'intra' ? escH(ITX.phase_prov) : 'Phase'}${when}${tipBtn('phase')}</div>` +
       `<div class="phname"><span class="phdot"></span>${ph.name}<span class="phrun">${run.n} séance${run.n > 1 ? 's' : ''}</span><span class="phcar" aria-hidden="true">▾</span></div>` + picLine +

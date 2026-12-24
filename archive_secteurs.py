@@ -10,9 +10,12 @@ son historique) ; actions pas encore cotées cette année-là : absentes ; soci�
 
 Sorties (config/display.toml [sectors.period] folder) :
   archives/<année>.js            window.SECTEURS_ANNEES[<année>] = même format que window.INDUSTRIES ; f = "<année>/<groupe>"
+  archives/suite.js              window.SECTEURS_SUITE : chiffres des cases par séance, toutes années à la suite (courbes et jauges
+                                 12 mois prolongées avant le début d'une année) ; refait à chaque lancement
   archives/<année>/<groupe>.js   window.TV_STOCKS["<année>/<groupe>"] : cours par action (année + recul du TI65)
 
 Usage : python generated.py fetch --force ; ../tradingview-bot/venv/bin/python archive_secteurs.py 2025 [2024 …]
+        … archive_secteurs.py --suite     (archives/suite.js seul)
 Puis : ajouter l'année à [sectors.period] archives ; python mmconfig.py --js --check.
 """
 import json
@@ -173,19 +176,59 @@ def write(year, payload, files, out=None):
     (out / f"{year}.js").write_text(f'(window.SECTEURS_ANNEES = window.SECTEURS_ANNEES || {{}})["{year}"] = {js(payload)};\n')
 
 
+def tiles(payload):
+    """Chiffres des cases de l'onglet Secteurs pour les séances de l'année du payload, mêmes règles que la page (secKpiData) :
+    [date, groupes > 1, groupes, secteurs > 1, secteurs, rotation nette, % d'actions > 1]."""
+    least, back = fi.CFG["index"]["min_members"], mmconfig.load("display")["sectors"]["kpis"]["rotation_window"]
+    ind, sec = ([fi.ti65_series(x["c"]) for x in payload[k] if x["n"] >= least] for k in ("industries", "sectors"))
+    out = []
+    for e in range(WARMUP, len(payload["dates"])):
+        count = lambda L: [sum(s[e] is not None and s[e] > 1 for s in L), sum(s[e] is not None for s in L)]
+        pairs = [(s[e - back], s[e]) for s in ind if s[e - back] is not None and s[e] is not None]
+        net = sum(a <= 1 < b for a, b in pairs) - sum(b <= 1 < a for a, b in pairs)
+        out.append([payload["dates"][e], *count(ind), *count(sec), net if pairs else None, payload["stocks"]["b"][e]])
+    return out
+
+
+def read_year(year, out=None):
+    text = (Path(out or OUT) / f"{year}.js").read_text()
+    return json.loads(text[text.index("] = ") + 4:].strip().rstrip(";"))
+
+
+def prices(year, members):
+    return fix_splits(drop_sessions(download(year, sorted(m["s"] for m in members))))
+
+
+def write_suite(out=None):
+    """archives/suite.js : années archivées lues sur disque ; celles d'avant (suite_from) calculées depuis Yahoo, sans archive complète."""
+    out, rows = Path(out or OUT), []
+    for y in range(PERIOD["suite_from"], date.today().year):
+        if (out / f"{y}.js").exists():
+            rows += tiles(read_year(y, out))
+        elif y < min(PERIOD["archives"]):
+            members = kept_members()
+            rows += tiles(build(y, members, prices(y, members))[0])
+    (out / f"{PERIOD['suite']}.js").write_text("window.SECTEURS_SUITE = " + json.dumps(
+        {"cols": ["d", "indUp", "indN", "secUp", "secN", "rot", "stk"], "rows": rows}, separators=(",", ":")) + ";\n")
+    print(f"suite : {len(rows)} séances ({rows[0][0]} -> {rows[-1][0]})")
+
+
 def main(argv):
+    if argv == ["--suite"]:
+        return write_suite()
     years = [int(a) for a in argv if a.isdigit() and len(a) == 4]
     if not years or any(y >= date.today().year for y in years):
         sys.exit("Usage : python archive_secteurs.py <année terminée> [<année> …]")
     members = kept_members()
     for y in years:
-        raw = fix_splits(drop_sessions(download(y, sorted(m["s"] for m in members))))
+        raw = prices(y, members)
         for t, d, r in jumps(raw):
             print(f"  saut à vérifier : {t} {d} ×{r}")
         payload, files = build(y, members, raw)
         write(y, payload, files)
         print(f"{y} : {payload['stocks']['n']} actions sur {len(members)}, {len(payload['industries'])} groupes, "
               f"{len(payload['leaders']['days'])} séances ({payload['dates'][WARMUP]} -> {payload['asof']})")
+    write_suite()
 
 
 if __name__ == "__main__":
