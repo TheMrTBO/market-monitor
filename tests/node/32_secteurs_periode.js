@@ -52,9 +52,9 @@ const CFG=A.sb.MM_CONFIG, P=CFG.sectors.period, LIVE=A.sb.INDUSTRIES, Y=String(P
 tab(A,'sec');
 const cur=LIVE.asof.slice(0,4);
 ok('menu : 12 derniers mois d\'abord, puis les années de la plus récente à la plus ancienne',opts(A)[0]==='12m'&&opts(A).slice(1).join()===opts(A).slice(1).sort().reverse().join()&&opts(A).includes(cur)&&P.archives.every(y=>opts(A).includes(String(y))),opts(A).join(', '));
-ok('par défaut : 12 derniers mois, aucune archive chargée',A.$('secPer').value==='12m'&&!scripts(A).some(x=>x.src.includes(P.folder+'/')));
+ok('par défaut : 12 derniers mois, aucune archive chargée',A.$('secPer').value==='12m'&&!scripts(A).some(x=>/\/\d{4}(\.js|\/)/.test(x.src)));
 A.R.friseCv=[];pick(A,cur);
-ok('année en cours : données du jour, sans chargement ; séance inchangée',A.$('secPer').value===cur&&!scripts(A).some(x=>x.src.includes(P.folder+'/'))&&A.$('dPick').value===A.$('dPick').max);
+ok('année en cours : données du jour, sans chargement ; séance inchangée',A.$('secPer').value===cur&&!scripts(A).some(x=>/\/\d{4}(\.js|\/)/.test(x.src))&&A.$('dPick').value===A.$('dPick').max);
 const nCur=LIVE.dates.filter(d=>d.startsWith(cur)).length;
 ok('frise : une bande par séance de l\'année en cours',Math.abs(strips(A).length-nCur)<=2,strips(A).length+' / '+nCur);
 // année archivée
@@ -128,4 +128,22 @@ pick(A,'12m');ok('12 derniers mois : dernière séance, bandeau retiré',A.$('dP
     after:`{const D='${d}',I=INDUSTRIES,R=STOCKBEE.rows,o=I.asof,i=R.findIndex(r=>r[0]===o||r.date===o);I.dates[I.dates.length-1]=D;I.asof=D;if(i>=0){if(Array.isArray(R[i]))R[i][0]=D;else R[i].date=D;}}`});
   tab(B,'sec'); const O=opts(B); B.R.friseCv=[]; pick(B,ny);
   ok('nouvelle année : '+ny+' au menu, frise d\'une séance dessinée, classement affiché',O[1]===ny&&strips(B).length===1&&B.$('secPer').value===ny&&/<tr data-s=/.test(B.$('secRows')._h),O.join(' ')+' | bandes '+strips(B).length); }
+// suite des cases (24/12/2026) : en début d'année, courbes et jauges 12 mois prolongées par archives/suite.js
+// la copie figée n'a que ~190 séances : fenêtres raccourcies pour vérifier qu'un recul suffisant ne charge rien
+for(const [w,want] of [[60,false],[252,true]]){ const B=boot({'mm.secview':'tv'},{tiles:false,after:`MM_CONFIG.sectors.kpis.record_sessions=${w};MM_CONFIG.ti65.spark=${w};`}); tab(B,'sec');
+  ok('suite : '+(want?'demandée quand le recul manque':'pas chargée tant que le recul suffit')+' (fenêtre '+w+')',scripts(B).some(x=>x.src.includes(P.suite+'.js'))===want); }
+for(const y of P.archives.map(String)){
+  const B=boot({'mm.secview':'tv','mm.secrefonte':'1','mm.tvnav':JSON.stringify({lvl:'ind',sec:'all',ind:null})},{tiles:false}); tab(B,'sec');
+  pick(B,y); arrive(B,new RegExp('^'+P.folder+'/'+y+'\\.js')); const D=B.sb.SECTEURS_ANNEES[y], d=D.dates.filter(x=>x.startsWith(y+'-01'))[14]; date(B,d);
+  const tile=id=>B.$('secKpis')._h.split('<div class="kpi ').find(x=>x.includes('data-sk="'+id+'"'))||'', before=tile('ind');
+  arrive(B,new RegExp('^'+P.folder+'/'+P.suite+'\\.js')); const S=B.sb.SECTEURS_SUITE.rows, at=S.findIndex(r=>r[0]===d), after=tile('ind');
+  // attendu, recalculé à part : valeurs de l'archive quand elles existent, sinon celles de la suite, sur 252 séances avant la séance choisie
+  const G=D.industries.filter(x=>x.n>=CFG.industries.min_members), own=x=>{const e=D.dates.indexOf(x);if(e<64)return null;const v=G.map(g=>g.c.slice(e-64,e+1).every(c=>c!=null)?sc(g.c,e):null).filter(v=>v!=null);return v.length?100*v.filter(z=>z>1).length/v.length:null;};
+  const W=CFG.sectors.kpis.record_sessions, prev=S.slice(at-W,at).map(r=>{const o=own(r[0]);return o!=null?o:100*r[1]/r[2];}), v=own(d);
+  const want=[Math.min(...prev,v),Math.max(...prev,v)].map(x=>Math.round(x)+' %'), got=strip((after.match(/<div class="g3"[\s\S]*$/)||[''])[0]).replace(/\u202f|\u00a0/g,' ');
+  ok('suite '+y+' : jauge 12 mois absente avant, juste après chargement',!/class="g3"/.test(before)&&prev.length===W&&got.includes(want[0])&&got.includes(want[1]),got+' / '+want.join(' - '));
+  const n=h=>Math.max(...[...h.matchAll(/(?:points|d)="([^"]*)"/g)].map(m=>(m[1].match(/[\d.]+[ ,][\d.]+/g)||[]).length),0);
+  ok('suite '+y+' : courbe nettement plus longue, chiffre du jour inchangé',n(after)>200&&n(before)<120&&strip(before).split('%')[0]===strip(after).split('%')[0],n(before)+' -> '+n(after)+' points');
+  ok('suite '+y+' : demandée une seule fois',scripts(B).filter(x=>x.src.includes(P.suite+'.js')).length===1);
+}
 process.exit(bad?1:0);

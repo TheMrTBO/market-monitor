@@ -905,7 +905,7 @@
   .phsptog::before { content: "▾ "; } .phspark.off .phsptog::before { content: "▸ "; } .phspark.off svg, .phspark.off .cap { display: none; }
   .phspark .cap { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; } .phspark .cap b { color: var(--text); font-weight: 600; }
   .legph { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; color: var(--muted); } .legph:empty { display: none; } .legph b { font-weight: 400; }
-  .phpic.on, .phpic.on b { color: var(--warn); }   /* pic de −4 % récent (24/12/2026) */
+  .phpic.on, .phpic.on b { color: var(--warn); } .phpic.up.on, .phpic.up.on b { color: var(--up); }   /* pic de −4 % / +4 % récent (24/12/2026) */
   .phsig { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--upbg); color: var(--up); margin: 4px 4px 0 0; }
   .phcar { display: none; }
   .phtip .phdot, .phwhy .phdot, .phtree .phdot, #pop .phdot { width: 9px; height: 9px; margin-right: 5px; vertical-align: 0; }
@@ -1715,7 +1715,7 @@
       // valeurs gardées pour la bulle « pourquoi cette phase » (chaque étape de l'arbre, avec les chiffres de la séance)
       const d4p = r.down4 / r.univ, win = out.slice(Math.max(0, i - P.choc_sessions + 1)).map(x => x.d4p).concat(d4p);
       out.push({ d: r.d, k, base, mq, up, dn, rm, r5, t21, ext, hot, wash, rep, d4p, d4max: Math.max(...win), sinceWash: i - lastWash,
-        sell: r.down25m / r.univ, down4: r.down4, picD: null, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
+        sell: r.down25m / r.univ, down4: r.down4, up4: r.up4, picD: null, picU: null, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
     });
     // signaux complémentaires : jours où la condition est vraie, puis une alerte au premier jour de chaque série (une série
     // continue tant que la condition revient dans les alert_gap séances qui suivent son dernier jour)
@@ -1727,32 +1727,33 @@
       if (i < R) return;
       const w = out.slice(i - R, i);
       if (o.down4 > Math.max(...w.map(x => x.down4))) raw.down4_high.push(i);
+      if (o.up4 != null && o.up4 > Math.max(...w.map(x => x.up4 == null ? -1 : x.up4))) raw.up4_high.push(i);
       if (o.sell > Math.max(...w.map(x => x.sell))) raw.sell_high.push(i);
       if (o.sell < Math.min(...w.map(x => x.sell))) raw.sell_low.push(i);
       if (o.rm > Math.max(...w.map(x => x.rm))) raw.rm_high.push(i);
     });
     Object.entries(raw).forEach(([key, a]) => { let last = -1e9; a.forEach(i => { if (i - last > P.alert_gap) out[i].sig.push(key); last = i; }); });
-    // pic de −4 % : date du dernier pic à chaque séance (tous les jours de pic, pas seulement le premier d'une série)
-    let pd = null; const pics = new Set(raw.down4_high); out.forEach((o, i) => { if (pics.has(i)) pd = o.d; o.picD = pd; });
+    // pics de −4 % (picD) et de +4 % (picU) : date du dernier pic à chaque séance (tous les jours de pic, pas seulement le premier d'une série)
+    for (const [f, key] of [['picD', 'down4_high'], ['picU', 'up4_high']]) { let d = null; const pics = new Set(raw[key]); out.forEach((o, i) => { if (pics.has(i)) d = o.d; o[f] = d; }); }
     return out;
   }
   const PH_NEED = ['down4', 'up25q', 'up25m', 'down25m', 'ratio5', 't2108'];
   const PH_SB = phaseSeries(STOCKBEE.rows.filter(r => PH_NEED.concat('universe').every(k => r[COL[k]] != null) && +r[COL.universe] > 0)
     .sort((a, b) => a[COL.date] < b[COL.date] ? -1 : 1)
-    .map(r => ({ d: r[COL.date], univ: +r[COL.universe], src: 'sb', ...Object.fromEntries(PH_NEED.map(k => [k, +r[COL[k]]])) })), PHC);
+    .map(r => ({ d: r[COL.date], univ: +r[COL.universe], src: 'sb', up4: r[COL.up4] == null ? null : +r[COL.up4], ...Object.fromEntries(PH_NEED.map(k => [k, +r[COL[k]]])) })), PHC);
   const PH_WARM = PHC.mq_lag + Math.max(PHC.confirm, PHC.rep_window, PHC.choc_sessions);   // mise en route du moteur maison
   const INTRA_PH = (() => {                      // séance en cours : seulement si le calcul maison va jusqu'à la veille et que le relevé a les ±25 %
     if (!INTRA || !OWN || OWNC.n == null || !INTRA.s.long) return [];
     const L = INTRA.s.long, rows = OWN.rows.slice().sort((a, b) => a[0] < b[0] ? -1 : 1), q = [...SB.keys()].filter(d => d < INTRA.d).sort();
     const prev = rows.slice(-4); if (prev.length < 4 || prev[3][0] !== q[q.length - 1] || prev.some(r => r[OWNC.up4] == null || r[OWNC.down4] == null)) return [];
     const dn = prev.reduce((s, r) => s + r[OWNC.down4], 0) + INTRA.s.down4; if (!dn) return [];
-    const o = { d: INTRA.d, univ: +L.n, src: 'intra', down4: INTRA.s.down4, up25q: L.up25q, up25m: L.up25m, down25m: L.down25m, t2108: L.t2108,
+    const o = { d: INTRA.d, univ: +L.n, src: 'intra', up4: INTRA.s.up4, down4: INTRA.s.down4, up25q: L.up25q, up25m: L.up25m, down25m: L.down25m, t2108: L.t2108,
       ratio5: Math.round(100 * (prev.reduce((s, r) => s + r[OWNC.up4], 0) + INTRA.s.up4) / dn) / 100 };
     return PH_NEED.every(k => o[k] != null) && o.univ > 0 ? [o] : [];
   })();
   const PH_OWN = phaseSeries((OWN ? OWN.rows : []).filter(r => OWNC.n != null && PH_NEED.concat('n').every(k => OWNC[k] != null && r[OWNC[k]] != null) && r[OWNC.n] > 0)
     .sort((a, b) => a[0] < b[0] ? -1 : 1)
-    .map(r => ({ d: r[0], univ: +r[OWNC.n], src: OWNC.provisional != null && r[OWNC.provisional] ? 'prov' : 'own',
+    .map(r => ({ d: r[0], univ: +r[OWNC.n], src: OWNC.provisional != null && r[OWNC.provisional] ? 'prov' : 'own', up4: OWNC.up4 == null ? null : r[OWNC.up4],
       ...Object.fromEntries(PH_NEED.map(k => [k, +r[OWNC[k]]])) })).concat(INTRA_PH), PH_OWNP).slice(PH_WARM).filter(o => !PHO.since || o.d >= PHO.since);
   const PH_PRIMARY = PHO.primary === 'own' ? 'own' : 'sb';
   const PH_START = PH_OWN.length ? PH_OWN[0].d : null;                           // première séance de la série maison
@@ -1896,9 +1897,13 @@
     const c = new Map(); syms.forEach(s => themesOf(s).forEach(t => c.set(t, (c.get(t) || 0) + 1)));
     return [...c].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, ETC.row_max).map(([t, n]) => `${t} ${n}`).join(' · ');
   };
-  const nf = (v, d = 0) => v == null ? '—' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  // formateurs réutilisés (24/12/2026) : même texte que toLocaleString, sans en recréer un à chaque appel (bandeau mesuré sur ~2 000 séances)
+  const NFC = new Map(), DFC = new Map(), DATE_DEF = { day: 'numeric', month: 'short', year: 'numeric' };
+  const memoFmt = (m, k, make) => { let x = m.get(k); if (!x) m.set(k, x = make()); return x; };
+  const nf = (v, d = 0) => v == null ? '—' : typeof v !== 'number' ? v.toLocaleString('fr-FR') : memoFmt(NFC, d, () => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
   const pxd = v => v >= 1000 ? 0 : 2;
-  const fmtDate = (s, o) => new Date(s + 'T00:00:00Z').toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, o || { day: 'numeric', month: 'short', year: 'numeric' }));
+  const fmtDate = (s, o = DATE_DEF) => { const t = new Date(s + 'T00:00:00Z'); if (isNaN(t)) return 'Invalid Date';
+    return memoFmt(DFC, JSON.stringify(o), () => new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', ...o })).format(t); };
   const signed = v => v == null ? '—' : (v > 0 ? '+' : '') + nf(v);
   const pct = v => v == null ? '—' : (v > 0 ? '+' : '') + nf(v, 2) + ' %';
   const vol = v => v == null ? '—' : v >= 1e9 ? nf(v / 1e9, 2) + ' Md' : v >= 1e6 ? nf(v / 1e6, 2) + ' M' : v >= 1e3 ? nf(v / 1e3, 0) + ' k' : nf(v);
@@ -2168,7 +2173,7 @@
       if (tab === 'sec') { secRedraw(); return; }
       if (tab === 'pm') { pmRedraw(); return; }
       if (tab === 'tk') { tkRedraw(); return; }
-      applyViewport(); drawAll(); renderTable(); highlightRow(); updateSub(); syncSlider();
+      applyViewport(); drawAll(); renderTable(); highlightRow(); updateSub(); syncSlider(); mqSync();
     });
     if (tab === 'cmp') requestAnimationFrame(renderCmp);
   }
@@ -2895,6 +2900,7 @@
   function perPick(p) {                                 // choix dans le menu : séance choisie gardée si elle est dans la période, sinon la dernière de la période
     if (!perOptions().includes(p)) return;
     per = p; if (perState[p] === 'absent') delete perState[p];   // échec réseau : rechoisir l'année relance le chargement
+    if (suiteState === 'absent') suiteState = null;     // idem pour la suite des cases
     if (perHas(p, pinned || LIVE.asof)) { renderSectors(); return; }
     if (!perArch(p)) { goToday(); return; }
     const [a, b] = perRange(p), S = sbDates().filter(d => d >= a && d <= b);
@@ -4551,10 +4557,33 @@
   const zoneAt = e => { const M = mapAt(e); return M && M.ok9 ? zList(M).filter(o => o.cl === 'rev' || o.cl === 'both' || o.cl === 'neuf') : null; };   // groupes du bloc Convergence des 9M
   const nineCount = e => { const Z = zoneAt(e); return Z ? Z.length : null; };
   const skVal = (K, id, e) => { const v = id === 'bo9' ? (nineBo(e) || boCountAt(IND.dates[e]) || {}).a : id === 't9' ? nineCount(e) : id === 'th' ? actThAt(e) : id === 'stk' ? K.stk && K.stk[e] : id === 'rot' ? K.rot[e] && K.rot[e].net : id === 'rr' ? K.rr[e] && K.rr[e].ratio : K[id][e] && K[id][e].pct; return v == null ? null : v; };
+  // recul des cases (24/12/2026) : séances d'avant les données affichées (ou sans TI65 calculable) lues dans archives/suite.js, pour que
+  // courbes et jauges 12 mois ne s'arrêtent pas au début d'une année. k = index de séance de IND, négatif = avant sa première date.
+  const suiteCol = (r, k) => { const j = window.SECTEURS_SUITE.cols.indexOf(k); return j < 0 || r[j] == null ? null : r[j]; }, suitePct = (r, a, b) => suiteCol(r, b) ? 100 * suiteCol(r, a) / suiteCol(r, b) : null;
+  const SUITE_V = { ind: r => suitePct(r, 'indUp', 'indN'), sec: r => suitePct(r, 'secUp', 'secN'), rot: r => suiteCol(r, 'rot'), stk: r => suiteCol(r, 'stk') };
+  let suiteState = null, suiteMemo = null;
+  function suiteAt() {                                // lignes de la suite repérées par index de séance de IND
+    const S = window.SECTEURS_SUITE; if (!S || !IND) return null; if (suiteMemo && suiteMemo.src === IND) return suiteMemo;
+    const pos = new Map(IND.dates.map((d, i) => [d, i])), m = new Map(), old = S.rows.filter(r => r[0] < IND.dates[0]);
+    old.forEach((r, i) => m.set(i - old.length, r)); S.rows.forEach(r => { if (pos.has(r[0])) m.set(pos.get(r[0]), r); });
+    return (suiteMemo = { src: IND, m });
+  }
+  function skBack(K, id, k) {
+    const v = k >= 0 ? skVal(K, id, k) : null; if (v != null || !SUITE_V[id]) return v;
+    const S = suiteAt(), r = S && S.m.get(k); return r ? SUITE_V[id](r) : null;
+  }
+  function suiteLoad(K, e) {                          // chargé une seule fois, seulement si la fenêtre affichée manque de recul
+    const k = e - Math.max(TI.spark - 1, SKP.record_sessions);
+    if (suiteState || window.SECTEURS_SUITE || !IND.dates.length || (k >= 0 && skVal(K, 'ind', k) != null)) return;
+    suiteState = 'loading';
+    const m = typeof location !== 'undefined' && location.search ? location.search.match(/[?&]v=(\d+)/) : null, el = document.createElement('script');
+    el.src = `${PERC.folder}/${PERC.suite}.js` + (m ? '?v=' + m[1] : ''); el.onload = () => { suiteState = 'ok'; if (tab === 'sec') renderSecKpis(); }; el.onerror = () => { suiteState = 'absent'; };
+    (document.head || document.body).appendChild(el);
+  }
   const RRT = SKP.rotation_ratio, rrCls = v => v == null ? '' : v < RRT[0] ? 'neg' : v >= RRT[1] ? 'pos' : '';
   function skGauge(K, id, e, fmt) {                  // jauge 3M et record : plage des record_sessions séances précédentes (fenêtre complète)
-    const W = SKP.record_sessions, v = skVal(K, id, e); if (v == null || e < W) return { html: '', rec: 0 };
-    const prev = []; for (let j = e - W; j < e; j++) { const x = skVal(K, id, j); if (x != null) prev.push(x); }
+    const W = SKP.record_sessions, v = skVal(K, id, e); if (v == null || (e < W && !SUITE_V[id])) return { html: '', rec: 0 };
+    const prev = []; for (let j = e - W; j < e; j++) { const x = skBack(K, id, j); if (x != null) prev.push(x); }
     if (prev.length < W) return { html: '', rec: 0 };
     const lo = Math.min(...prev, v), hi = Math.max(...prev, v), rec = v > Math.max(...prev) ? 1 : v < Math.min(...prev) ? -1 : 0;
     const p = (v - lo) / ((hi - lo) || 1) * 100;
@@ -4601,6 +4630,7 @@
     applyFolds();
     const Ds = IND.dates, want = dHover || pinned || Ds[Ds.length - 1];
     let e = Ds.length - 1; while (e > 0 && Ds[e] > want) e--;
+    suiteLoad(K, e);
     const f0 = x => nf(x, 0) + ' %', f1 = x => (x > 0 ? '+' : '') + nf(x, 0), past = e - TI.delta;
     const cnt = id => {                              // industries / secteurs au TI65 > 1
       const a = K[id][e], b = past >= 0 ? K[id][past] : null;
@@ -4608,7 +4638,7 @@
       return a ? [`${a.up}<span class="kden"> / ${a.n}</span>`, `${nf(a.pct, 0)} %<span class="kw"> des ${id === 'ind' ? 'groupes' : 'secteurs'}</span>` +
         (id === 'sec' && b ? `<span class="kw"> · il y a ${TI.delta} j : ${nf(b.pct, 0)} %</span>` : '')] : ['—', 'historique trop court'];   // « il y a 5 j » masqué sur mobile : la mini-courbe suffit
     };
-    const series = id => Array.from({ length: TI.spark }, (_, j) => { const k = e - TI.spark + 1 + j; return k >= 0 ? skVal(K, id, k) : null; });
+    const series = id => Array.from({ length: TI.spark }, (_, j) => skBack(K, id, e - TI.spark + 1 + j));
     const col = v => css(v == null ? '--muted' : v >= SKP.breadth_mid ? '--up' : '--down');
     const T_ = {
       ind: () => { const [v, s] = cnt('ind'), g = skGauge(K, 'ind', e, f0); return [`Groupes ${TIN} > 1`, v, s, spark(series('ind'), { ref: SKP.breadth_mid }, col(skVal(K, 'ind', e))), g]; },
@@ -4745,10 +4775,11 @@
     friseG = { i0, i1, n, P, W };
     g.fillStyle = css('--panel2'); g.fillRect(P, yt, W - 2 * P, yb - yt);
     for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue; g.fillStyle = PHK[PHASES[k].k].color; g.fillRect(Math.floor(X(i) - bw / 2), yt, Math.ceil(bw) + 0.5, yb - yt); }
-    // ▼ = premier jour d'un pic de −4 % (24/12/2026), en haut de la bande, cerné du fond pour rester lisible sur toutes les couleurs
-    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null || !PHASES[k].sig.includes('down4_high')) continue;
+    // ▼ en haut = premier jour d'un pic de −4 %, ▲ en bas = d'un pic de +4 % (24/12/2026), cernés du fond pour rester lisible sur toutes les couleurs
+    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue;
       const mx = Math.max(P + 5, Math.min(W - P - 5, X(i)));
-      g.beginPath(); g.moveTo(mx - 5, yt); g.lineTo(mx + 5, yt); g.lineTo(mx, yt + 9); g.closePath(); g.strokeStyle = css('--bg'); g.lineWidth = 3; g.stroke(); g.fillStyle = css('--text'); g.fill(); }
+      for (const [key, y, s] of [['down4_high', yt, 9], ['up4_high', yb, -9]]) { if (!PHASES[k].sig.includes(key)) continue;
+        g.beginPath(); g.moveTo(mx - 5, y); g.lineTo(mx + 5, y); g.lineTo(mx, y + s); g.closePath(); g.strokeStyle = css('--bg'); g.lineWidth = 3; g.stroke(); g.fillStyle = css('--text'); g.fill(); } }
     g.strokeStyle = css('--bg'); g.globalAlpha = .45; g.lineWidth = 1;   // repères de mois, fins, sur la bande
     for (let i = i0 + 1; i <= i1; i++) if (Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) { g.beginPath(); g.moveTo(Math.round(X(i)) + .5, yt); g.lineTo(Math.round(X(i)) + .5, yb); g.stroke(); }
     g.globalAlpha = 1;
@@ -4756,7 +4787,7 @@
     g.strokeStyle = css('--text'); g.lineWidth = 3; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.strokeStyle = css(hovering ? '--ccross' : '--up'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.font = '10.5px -apple-system, "Segoe UI", sans-serif'; g.fillStyle = css('--faint'); g.textBaseline = 'bottom';
-    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name + (PHASES[pk].picD === Ds[e] ? ' · ' + PHC.pic_label.toLowerCase() : '') : ''}`;
+    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name + (PHASES[pk].picD === Ds[e] ? ' · ' + PHC.pic_label.toLowerCase() : '') + (PHASES[pk].picU === Ds[e] ? ' · ' + PHC.pic_up_label.toLowerCase() : '') : ''}`;
     const lw = g.measureText(lbl).width, lx = Math.max(P + lw / 2, Math.min(W - P - lw / 2, x));
     // mois sous la bande (un sur trois si la place manque), sauf sous l'étiquette de la séance
     const ms = []; for (let i = i0; i <= i1; i++) if (i === i0 || Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) ms.push(i);
@@ -7384,34 +7415,45 @@
   if (phLeg && PHASES.length) {
     const lg = `Frise des phases${tipBtn('phrules')} : ` + PHC.phase.map(p => `<span><i style="background:${p.color}"></i>${p.name}</span>`).join('');
     phLeg.innerHTML = lg; phLeg.hidden = false;
-    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg + (id === 'secPhLeg' ? `<span>▼ ${escH(PHC.pic_label.toLowerCase())}${tipBtn('phsig')}</span>` : ''); el.hidden = false; } });   // Secteurs (avec le repère des pics de −4 %), SA
+    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg + (id === 'secPhLeg' ? `<span>▼ ${escH(PHC.pic_label.toLowerCase())}</span><span>▲ ${escH(PHC.pic_up_label.toLowerCase())}${tipBtn('phsig')}</span>` : ''); el.hidden = false; } });   // Secteurs (avec les repères des pics de −4 % et +4 %), SA
   }
-  // mini-courbe du momentum trimestre sur les mq_spark dernières séances (trait = 1), pour voir son évolution (29/10/2026) ;
+  // mini-courbe du momentum trimestre (trait = 1), pour voir son évolution (29/10/2026) ; mêmes dates que le graphique du dessous
+  // depuis le 24/12/2026 (T : période, zoom, déplacement), repli sur les mq_spark dernières séances s'il n'y montre aucune phase ;
   // masquable d'un clic sur son titre, mémorisé (mm.mqspark).
-  // 08/12/2026 (demande de l'utilisateur) : même survol que les graphiques de l'onglet. La fenêtre finit à la séance figée
-  // (« Stats du »), sinon à la dernière : le survol ne la déplace jamais. Trait pointillé = séance survolée (courbe ou graphiques) ;
+  // 08/12/2026 (demande de l'utilisateur) : même survol que les graphiques de l'onglet, qui ne déplace jamais la fenêtre.
+  // Trait plein = séance figée (« Stats du »), pointillé = séance survolée (courbe ou graphiques) ;
   // survoler la courbe fait passer l'onglet à cette séance, un clic la fige (au doigt : appui prolongé = réticule).
   let MQSP = null;                                      // séances et valeurs de la courbe affichée (survol)
-  function mqSpark() {
-    let e = phaseIdx(pinned || DATES().slice(-1)[0]); if (e < 0) e = PHASES.length - 1;
-    const a = Math.max(0, e - PHC.mq_spark + 1), pts = PHASES.slice(a, e + 1).filter(x => x.mq != null);
+  let mqWinKey = '';                                    // dates du graphique au dernier dessin de la courbe
+  const mqWin = () => T.length ? T[0] + '|' + T[T.length - 1] : '';
+  function mqSync() { if (PHASES.length && !phBar.hidden && mqWin() !== mqWinKey) scheduleKpis(); }   // graphique zoomé ou déplacé : bandeau redessiné une fois par image
+  function mqSpark(bare) {                              // bare : sans le tracé (clone qui ne sert qu'à mesurer les hauteurs)
+    if (!bare) mqWinKey = mqWin();
+    let pts = T.length ? PHASES.filter(x => x.mq != null && x.d >= T[0] && x.d <= T[T.length - 1]) : [];
+    const sync = pts.length >= 2;
+    if (!sync) {
+      let e = phaseIdx(pinned || DATES().slice(-1)[0]); if (e < 0) e = PHASES.length - 1;
+      pts = PHASES.slice(Math.max(0, e - PHC.mq_spark + 1), e + 1).filter(x => x.mq != null);
+    }
     if (pts.length < 2) { MQSP = null; return ''; }
     const v = pts.map(x => x.mq), lo = Math.min(1, ...v) - .05, hi = Math.max(1, ...v) + .05, W = 300, H = 40, p = 3;
     const x = j => p + j * (W - 2 * p) / (v.length - 1), y = t => H - p - (t - lo) / (hi - lo) * (H - 2 * p), y1 = y(1), n = v.length - 1;
-    const path = v.map((t, j) => `${j ? 'L' : 'M'}${x(j).toFixed(1)},${y(t).toFixed(1)}`).join('');
+    const path = bare ? '' : v.map((t, j) => `${j ? 'L' : 'M'}${x(j).toFixed(1)},${y(t).toFixed(1)}`).join('');
     const off = store.get('mm.mqspark') === '0';
     MQSP = { d: pts.map(q => q.d), v, W, p };
     // séance survolée : sur la courbe, sinon sur les graphiques ; la séance de la phase affichée (≤ séance, comme le bandeau)
     const hd = mqHov || (hover >= 0 ? T[hover] : null), hk = hd ? phaseIdx(hd) : -1, hj = hk < 0 ? -1 : MQSP.d.indexOf(PHASES[hk].d);
+    const pj = pinned ? MQSP.d.indexOf(pinned) : -1, pin = pj < 0 ? '' : `<line x1="${x(pj).toFixed(1)}" x2="${x(pj).toFixed(1)}" y1="0" y2="${H}" vector-effect="non-scaling-stroke" style="stroke:var(--phc);stroke-width:2"/>`;
+    const day = d => fmtDate(d, { day: 'numeric', month: 'short', ...(pts[0].d.slice(0, 4) !== DATES().slice(-1)[0].slice(0, 4) ? { year: '2-digit' } : {}) });
     const cross = hj < 0 ? '' : `<line x1="${x(hj).toFixed(1)}" x2="${x(hj).toFixed(1)}" y1="0" y2="${H}" vector-effect="non-scaling-stroke" style="stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.85"/>`;
     return `<div class="phspark${off ? ' off' : ''}">` +
-      `<button type="button" class="phsptog" aria-expanded="${!off}" title="Momentum trimestre (mq) sur les ${v.length} dernières séances ; trait = 1, au-dessus : vers l'expansion">Courbe du mq · ${PHC.mq_spark_label}</button>` +
+      `<button type="button" class="phsptog" aria-expanded="${!off}" title="Momentum trimestre (mq) sur ${v.length} séances${sync ? ' : mêmes dates que le graphique du dessous' : ''} ; trait = 1, au-dessus : vers l'expansion">Courbe du mq · ${escH(sync ? PHC.mq_sync_label : PHC.mq_spark_label)}</button>` +
       `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">` +
       `<rect x="0" y="0" width="${W}" height="${Math.max(0, y1).toFixed(1)}" style="fill:var(--upbg)"/>` +
       `<rect x="0" y="${y1.toFixed(1)}" width="${W}" height="${Math.max(0, H - y1).toFixed(1)}" style="fill:var(--downbg)"/>` +
       `<line x1="0" x2="${W}" y1="${y1.toFixed(1)}" y2="${y1.toFixed(1)}" vector-effect="non-scaling-stroke" style="stroke:var(--text);stroke-width:1;stroke-dasharray:4 3;opacity:.7"/>` +
-      `<path d="${path}" vector-effect="non-scaling-stroke" style="fill:none;stroke:var(--text);stroke-width:1.8"/>${cross}</svg>` +
-      `<div class="cap"><span>${nf(v[0], 2)} le ${fmtDate(pts[0].d, { day: 'numeric', month: 'short' })} → <b>${nf(v[n], 2)}</b></span><span>${v.length} séances · trait = 1</span></div></div>`;
+      `<path d="${path}" vector-effect="non-scaling-stroke" style="fill:none;stroke:var(--text);stroke-width:1.8"/>${pin}${cross}</svg>` +
+      `<div class="cap"><span>${nf(v[0], 2)} le ${day(pts[0].d)} → <b>${nf(v[n], 2)}</b>${pts[n].d === PHASES[PHASES.length - 1].d ? '' : ' le ' + day(pts[n].d)}</span><span>${v.length} séances · trait = 1</span></div></div>`;
   }
   function mqIdxX(clientX) {                           // index de la courbe à cette abscisse (courbe affichée, même redessinée)
     const sv = phBar.querySelector('.phspark:not(.off) svg'); if (!sv || !MQSP) return null;
@@ -7453,7 +7495,7 @@
   phBar.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && mqHov) setMqHov(-1); });
   phBar.addEventListener('touchmove', e => { if (mqCross) e.preventDefault(); }, { passive: false });
   phBar.addEventListener('contextmenu', e => { if (mqSparkAt(e) != null) e.preventDefault(); });
-  function renderPhase(target, past, el = $('phaseBar')) {   // el : un clone invisible pour mesurer les hauteurs (phMeasure)
+  function renderPhase(target, past, el = $('phaseBar'), mq = null) {   // el, mq : clone invisible et courbe déjà écrite, pour mesurer les hauteurs (phMeasure)
     if (!el) return;
     const i = phaseIdx(target);
     if (i < 0 && target === INTRA_D) {             // séance en cours sans phase calculable : champ vide, jamais la phase de la veille
@@ -7482,10 +7524,13 @@
     const sdx = exp ? 'à 1 ou moins' : 'au-dessus de 1', side = exp ? 'la contraction' : "l'expansion";
     const sig = o.sig.length ? o.sig.map(k => `<span class="phsig" title="${escA(phFill(SN[k].tip))}">Signal du jour : ${SN[k].name}</span>`).join('')
       : lastSig >= 0 ? (k => `<span title="${escA(phFill(SN[k].tip))}">Dernier signal : ${SN[k].name.toLowerCase()} (${fmtDate(PHASES[lastSig].d, { day: 'numeric', month: 'short' })})</span>`)(PHASES[lastSig].sig[0]) : '';
-    // dernier pic de −4 % (24/12/2026) : mis en avant, et visible sur mobile replié, pendant pic_sessions séances
-    const pi = o.picD ? phaseIdx(o.picD) : -1, pn = i - pi, hotPic = pi >= 0 && pn <= PHC.pic_sessions;
-    const picTxt = pi < 0 ? escH(PHC.pic_none) : pn === 0 ? 'cette séance' : `il y a ${pn} séance${pn > 1 ? 's' : ''} (${fmtDate(o.picD, { day: 'numeric', month: 'short' })})`;
-    const picLine = `<div class="phsub phpic${hotPic ? ' on' : ' phmore'}" title="${escA(phFill(SN.down4_high.tip))}"><b>${escH(PHC.pic_label)}</b> : ${picTxt}</div>`;
+    // derniers pics de −4 % et de +4 % (24/12/2026) : mis en avant, et visibles sur mobile replié, pendant pic_sessions séances
+    const picRow = (pdate, label, key, cls) => {
+      const pi = pdate ? phaseIdx(pdate) : -1, pn = i - pi, hotPic = pi >= 0 && pn <= PHC.pic_sessions;
+      const picTxt = pi < 0 ? escH(PHC.pic_none) : pn === 0 ? 'cette séance' : `il y a ${pn} séance${pn > 1 ? 's' : ''} (${fmtDate(pdate, { day: 'numeric', month: 'short' })})`;
+      return `<div class="phsub phpic${cls}${hotPic ? ' on' : ' phmore'}" title="${escA(phFill(SN[key].tip))}"><b>${escH(label)}</b> : ${picTxt}</div>`;
+    };
+    const picLine = picRow(o.picD, PHC.pic_label, 'down4_high', '') + picRow(o.picU, PHC.pic_up_label, 'up4_high', ' up');
     el.innerHTML =
       `<div class="phmain"><div class="phlbl">${o.src === 'intra' ? escH(ITX.phase_prov) : 'Phase'}${when}${tipBtn('phase')}</div>` +
       `<div class="phname"><span class="phdot"></span>${ph.name}<span class="phrun">${run.n} séance${run.n > 1 ? 's' : ''}</span><span class="phcar" aria-hidden="true">▾</span></div>` + picLine +
@@ -7493,10 +7538,10 @@
       `<div class="phsub phmore phsrc">${o.src === 'intra' ? escH(ITX.phase) : o.src === 'prov' ? 'Calcul maison provisoire (clôtures TradingView du jour)' : o.src === 'own' ? 'Calcul maison' : 'Stockbee'}${phCtlShort(o) ? ' · ' + phCtlShort(o) : ''}</div></div>` +
       `<div class="phmq phmore"><div class="phlbl">Bascule vers ${side} : momentum trimestre (mq)${tipBtn('phfond')}</div>` +
       `<div class="phgauge" title="Momentum trimestre (mq) = actions en hausse de 25 % sur un trimestre ÷ le même chiffre ${PHC.mq_lag} séances plus tôt ; jauge de 0 à 2, trait = 1"><span class="fill" style="width:${o.mq == null ? 0 : Math.max(0, Math.min(1, o.mq / 2)) * 100}%"></span><span class="mid"></span></div>` +
-      `<div class="phsub"><b>${o.mq == null ? '—' : nf(o.mq, 2)}</b> (seuil 1) · <span class="phdots">${dots}</span> ${cnt}/${PHC.confirm} clôtures ${sdx}</div>${mqSpark()}</div>` +
+      `<div class="phsub"><b>${o.mq == null ? '—' : nf(o.mq, 2)}</b> (seuil 1) · <span class="phdots">${dots}</span> ${cnt}/${PHC.confirm} clôtures ${sdx}</div>${mq == null ? mqSpark() : mq}</div>` +
       `<div class="phset-c"><div class="phlbl">${PHC.setups_label}${tipBtn('phsetups')}</div><div class="phset">${ph.setups}</div>` +
       (ph.detail ? `<div class="phsub phmore">${ph.detail}</div>` : '') + (sig ? `<div class="phsub phmore">${sig}${tipBtn('phsig')}</div>` : '') + '</div>';
-    PH_TIP = ['Phase de marché', phWhy(o) + '<p><b>Les règles des neuf phases</b></p>' + phRules()];
+    if (mq == null) PH_TIP = ['Phase de marché', phWhy(o) + '<p><b>Les règles des neuf phases</b></p>' + phRules()];
   }
   phBar.addEventListener('click', e => {        // mobile : un toucher déplie ou replie le bandeau (sans effet visible sur bureau)
     if (e.target && e.target.closest && e.target.closest('.tipbtn')) return;
@@ -7525,30 +7570,44 @@
   let phMinKey = '', phMinT = 0;
   let phMinCss = null;                                  // feuille de style des hauteurs, créée à la première mesure
   function phMeasureSoon() { if (typeof setTimeout !== 'function') return; if (phMinT && typeof clearTimeout === 'function') clearTimeout(phMinT); phMinT = setTimeout(phMeasure, 150); }
-  function phMeasure() {                               // confort visuel seulement : un échec ne doit jamais casser la page
-    const hold = {}, tip0 = PH_TIP, sp0 = MQSP;
-    try { phMeasureRun(hold); } catch (x) { /* mesure impossible (DOM incomplet) : bandeau sans hauteurs réservées */ }
-    if (hold.wrap && hold.wrap.remove) hold.wrap.remove();   // le clone ne reste jamais dans la page
-    PH_TIP = tip0; MQSP = sp0;
+  // par lots de PH_BATCH séances, une mise en page par lot, avec une pause entre deux (24/12/2026 : sur « Tout », ~2 000 séances, la page
+  // restait figée plus d'une seconde) ; une nouvelle demande abandonne la mesure en cours. Confort visuel : un échec ne casse jamais la page
+  const PH_BATCH = 50;
+  let phMRun = 0;
+  function phMeasure() {
+    const run = ++phMRun; let M = null;
+    const safe = fn => { const t = PH_TIP, m = MQSP; try { return fn(); } catch (x) { return false; } finally { PH_TIP = t; MQSP = m; } };   // DOM incomplet : pas de hauteurs réservées
+    const end = () => { if (M && M.wrap.remove) M.wrap.remove(); };   // le clone ne reste jamais dans la page
+    const step = () => {
+      if (run !== phMRun || hover >= 0 || mqHov) { end(); return; }   // abandon : survol commencé ou nouvelle fenêtre
+      const more = safe(() => phMeasureBatch(M));
+      if (more) setTimeout(step, 0); else end();
+    };
+    M = safe(phMeasureInit) || null;
+    if (M) step();
   }
-  function phMeasureRun(hold) {
-    if (phBar.hidden || !PHASES.length || hover >= 0 || mqHov || typeof getComputedStyle !== 'function' || !phBar.offsetWidth) return;
+  function phMeasureInit() {
+    if (phBar.hidden || !PHASES.length || hover >= 0 || mqHov || typeof getComputedStyle !== 'function' || !phBar.offsetWidth) return null;
     const latest = DATES().slice(-1)[0], ds = [...new Set((MQSP ? MQSP.d : []).concat(T))].filter(d => d && d <= latest).sort();
     const key = [phBar.offsetWidth, phBar.classList.contains('open'), (phBar.querySelector('.phspark') || {}).className, ds[0], ds[ds.length - 1], ds.length].join('|');
-    if (key === phMinKey) return;
-    const wrap = document.createElement('div'), cl = document.createElement('section');
-    wrap.setAttribute('aria-hidden', 'true');
+    if (key === phMinKey) return null;
     const cs = getComputedStyle(phBar), ww = phBar.offsetWidth + parseFloat(cs.marginLeft) + parseFloat(cs.marginRight);   // le clone garde les marges du bandeau
+    const wrap = document.createElement('div'); wrap.setAttribute('aria-hidden', 'true');
     wrap.style.cssText = `position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:${ww}px`;
-    cl.className = phBar.className; wrap.appendChild(cl); hold.wrap = wrap; document.body.appendChild(wrap);
-    const h = [];
-    for (const d of ds.concat(latest)) {
-      renderPhase(d, d < latest, cl); cl.className = phBar.className;   // pliage et autres classes du bandeau affiché
-      [...cl.children].forEach((c, k) => { h[k] = Math.max(h[k] || 0, c.offsetHeight); });
-    }
-    phMinKey = key;
+    document.body.appendChild(wrap);
+    return { wrap, key, latest, all: ds.concat(latest), at: 0, h: [], cls: phBar.className, mq: mqSpark(true) };   // courbe identique pour toutes les séances : écrite une fois
+  }
+  function phMeasureBatch(M) {                         // true = il reste des séances à mesurer
+    const L = M.all.slice(M.at, M.at += PH_BATCH).map(d => {
+      const c = document.createElement('section'); renderPhase(d, d < M.latest, c, M.mq); c.className = M.cls; return c;   // pliage et autres classes du bandeau affiché
+    });
+    M.wrap.replaceChildren(...L);
+    L.forEach(c => [...c.children].forEach((x, k) => { M.h[k] = Math.max(M.h[k] || 0, x.offsetHeight); }));
+    if (M.at < M.all.length) return true;
+    phMinKey = M.key;
     if (!phMinCss) { phMinCss = document.createElement('style'); (document.head || document.body).appendChild(phMinCss); }
-    phMinCss.textContent = h.map((v, k) => `#phaseBar > :nth-child(${k + 1}) { min-height: ${v}px; }`).join('\n');
+    phMinCss.textContent = M.h.map((v, k) => `#phaseBar > :nth-child(${k + 1}) { min-height: ${v}px; }`).join('\n');
+    return false;
   }
   window.addEventListener('resize', phMeasureSoon);
   function renderKpis() {

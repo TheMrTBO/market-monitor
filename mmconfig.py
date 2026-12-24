@@ -353,14 +353,17 @@ def check():
     if ti.get("spark", 0) + ti["long"] - 1 > ind["output"]["stock_sessions"]:
         errors.append("display.ti65.spark : la miniature des actions demande spark + long − 1 séances ≤ industries.output.stock_sessions")
     pr = load("display")["sectors"].get("period", {})
-    if not (all(isinstance(pr.get(k), str) and pr[k] for k in ("label", "recent", "folder", "loading", "failed", "note"))
+    if not (all(isinstance(pr.get(k), str) and pr[k] for k in ("label", "recent", "folder", "loading", "failed", "note", "suite"))
+            and isinstance(pr.get("suite_from"), int) and pr["suite_from"] <= min(pr.get("archives") or [0])
             and isinstance(pr.get("recent_sessions"), int) and 2 <= pr["recent_sessions"] <= ind["output"]["sessions"]
             and isinstance(pr.get("chart_at"), int) and 10 <= pr["chart_at"] <= 100
             and isinstance(pr.get("join_tolerance"), float) and 0 < pr["join_tolerance"] <= 0.05
             and isinstance(pr.get("archives"), list) and all(isinstance(y, int) for y in pr["archives"])
             and pr["archives"] == sorted(set(pr["archives"]), reverse=True)):
-        errors.append("display.sectors.period : textes non vides, 2 ≤ recent_sessions ≤ industries.output.sessions, 10 ≤ chart_at ≤ 100, 0 < join_tolerance ≤ 0,05, archives = années décroissantes sans doublon")
+        errors.append("display.sectors.period : textes non vides, 2 ≤ recent_sessions ≤ industries.output.sessions, 10 ≤ chart_at ≤ 100, 0 < join_tolerance ≤ 0,05, archives = années décroissantes sans doublon, suite_from = année ≤ première archive")
     else:
+        if not (CONFIG.parent / pr["folder"] / f"{pr['suite']}.js").is_file():
+            errors.append("display.sectors.period : fichier de suite absent (python archive_secteurs.py --suite)")
         absent = [y for y in pr["archives"] if not (CONFIG.parent / pr["folder"] / f"{y}.js").is_file()]
         if absent:
             errors.append(f"display.sectors.period : archive absente pour {absent} (python archive_secteurs.py <année>)")
@@ -552,7 +555,7 @@ def check():
     if not (all(num(k) for k in ("choc_pct", "ext_on_r5", "ext_on_t2108", "ext_off_r5", "ext_off_t2108", "hot_r5", "hot_t2108",
                                   "grade_a_rm", "grade_b_rm", "wash_rm", "rep_r5", "pre_r5"))
             and all(pos_int(k) for k in ("choc_sessions", "mq_lag", "confirm", "rep_window", "pullback_lag", "record_sessions", "alert_gap", "pic_sessions"))
-            and all(isinstance(ph.get(k), str) and ph[k] for k in ("pic_label", "pic_none"))
+            and all(isinstance(ph.get(k), str) and ph[k] for k in ("pic_label", "pic_up_label", "pic_none", "mq_sync_label"))
             and 0 < ph["choc_pct"] < 1 and ph["ext_off_r5"] <= ph["ext_on_r5"] <= ph["hot_r5"]
             and ph["ext_off_t2108"] <= ph["ext_on_t2108"] <= ph["hot_t2108"] and 0 < ph["grade_b_rm"] <= ph["grade_a_rm"]
             and isinstance(ph.get("pullback_r5"), list) and len(ph["pullback_r5"]) == 2 and ph["pullback_r5"][0] < ph["pullback_r5"][1]
@@ -563,7 +566,7 @@ def check():
             and ph.get("setups_label")
             and isinstance(ph.get("mq_lag_valid"), list) and len(ph["mq_lag_valid"]) == 2
             and ph["mq_lag_valid"][0] <= ph["mq_lag"] <= ph["mq_lag_valid"][1]
-            and sorted(x.get("key") for x in ph.get("signal", [])) == sorted(["pre", "pullback", "down4_high", "sell_high", "sell_low", "rm_high"])
+            and sorted(x.get("key") for x in ph.get("signal", [])) == sorted(["pre", "pullback", "down4_high", "up4_high", "sell_high", "sell_low", "rm_high"])
             and all(x.get("name") and x.get("tip") for x in ph["signal"])
             and pos_int("mq_spark") and isinstance(ph.get("mq_spark_label"), str) and ph["mq_spark_label"]
             and set(ph.get("lines", {})) <= set(PH_KEYS)
@@ -571,8 +574,8 @@ def check():
                     and isinstance(e[2], str) and e[2] for v in ph.get("lines", {}).values() for e in v)):
         errors.append("display.phases : seuils numériques (ext_off ≤ ext_on ≤ hot, 0 < grade_b_rm ≤ grade_a_rm, 0 < choc_pct < 1), "
                       "séances entières > 0, mq_lag dans mq_lag_valid = [min, max] (réglage fragile), pullback_r5 = [bas, haut], une [[phases.phase]] par phase (" + ", ".join(PH_KEYS) +
-                      ") avec name, color #rrggbb, setups, detail (texte, vide permis), rule, setups_label, et une [[phases.signal]] par signal (pre, pullback, down4_high, sell_high, "
-                      "sell_low, rm_high) avec name et tip, pic_sessions entier > 0, pic_label et pic_none, mq_spark entier > 0 et mq_spark_label, [phases.lines] : phases connues, entrées [ratio5 | rm | down4, "
+                      ") avec name, color #rrggbb, setups, detail (texte, vide permis), rule, setups_label, et une [[phases.signal]] par signal (pre, pullback, down4_high, up4_high, sell_high, "
+                      "sell_low, rm_high) avec name et tip, pic_sessions entier > 0, pic_label, pic_up_label, pic_none et mq_sync_label, mq_spark entier > 0 et mq_spark_label, [phases.lines] : phases connues, entrées [ratio5 | rm | down4, "
                       "seuil numérique de [phases], libellé] attendus")
     site = load("storage").get("site", {})
     listed = set(site.get("required", [])) | set(site.get("optional", [])) | {d + "/" for d in site.get("dirs", [])}

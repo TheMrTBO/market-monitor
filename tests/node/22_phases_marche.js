@@ -106,7 +106,13 @@ for(const id of ['phase','phfond','phsetups'])assert(hf.includes(`data-tip="${id
 assert(F.$('phLeg')._h.includes('data-tip="phrules"')&&!F.$('secPhLeg').hidden&&F.$('secPhLeg')._h.includes('data-tip="phrules"'),'légendes des frises (MM, Secteurs) avec bulle des règles attendues');
 // 7 ter bis. évolution (décision du 29/10/2026) : mini-courbe du momentum trimestre dans le bandeau ; seuils de bascule de la
 // phase affichée tracés sur les graphiques Ratio 5 j, Ratio mois (échelle log) et détail ±4 %, avec leur légende
-assert(/class="phspark"/.test(hf)&&strip(hf).includes(`Courbe du mq · ${PH.mq_spark_label}`)&&strip(hf).includes(`${PH.mq_spark} séances · trait = 1`),`courbe du momentum trimestre sur ${PH.mq_spark_label} (config) attendue : `+strip(hf));
+assert(/class="phspark"/.test(hf)&&strip(hf).includes(`Courbe du mq · ${PH.mq_sync_label}`),'courbe du mq sur la période du graphique attendue : '+strip(hf));
+// 24/12/2026 : la courbe suit les dates du graphique (période choisie), recomptées ici depuis les séances
+{ const W=boot(''), dn=W.sb.STOCKBEE.rows.map(r=>r[0]).sort(), end=[...new Set(dn.concat(W.sb.PRICES.QQQ.map(b=>b[0])))].sort().pop(), got={};
+  const nb=()=>+(/(\d+) séances · trait = 1/.exec(strip(W.$('phaseBar')._h))||[])[1], press=k=>W.$('ranges').children.find(c=>c.textContent===k)._c();
+  for(const [k,m] of [['3M',3],['6M',6],['1A',12],['2A',24]]){ press(k); const c=new Date(end+'T00:00:00Z'); c.setUTCMonth(c.getUTCMonth()-m);
+    const want=dn.filter(d=>d>=c.toISOString().slice(0,10)).length; got[k]=nb(); assert(Math.abs(got[k]-want)<=2,`${k} : courbe du mq sur ${want} séances attendue, ${got[k]} obtenues`); }
+  assert(got['3M']<got['6M']&&got['6M']<got['1A']&&got['1A']<got['2A'],'la courbe du mq suit la période choisie : '+JSON.stringify(got)); }
 { const sp={classList:{_s:new Set(),toggle(c,f){f?this._s.add(c):this._s.delete(c);},contains(c){return this._s.has(c);}}};   // clic sur son titre : masquée, mémorisé
   F.$('phaseBar').querySelector=()=>sp;
   F.L.phaseBar.click({target:{closest:q=>q==='.phsptog'?{setAttribute(){}}:null}});
@@ -139,6 +145,15 @@ assert(/Réglage fragile/.test(tipOf(F,'phfond'))&&/EP \+ Breakouts A\+/.test(ti
   assert.strictEqual(last,p,'pas d\'autre pic dans les pic_sessions séances suivantes (choix de la date du test)');
   assert(/class="phsub phpic on"/.test(show(rows[p+PH.pic_sessions][0]))&&strip(J.$('phaseBar')._h).includes(`il y a ${PH.pic_sessions} séances (5 juin)`),'dernier jour mis en avant attendu : '+strip(J.$('phaseBar')._h));
   assert(/class="phsub phpic phmore"/.test(show(rows[p+PH.pic_sessions+1][0])),'après pic_sessions séances : ligne discrète, repliée sur mobile, attendue');
+  // pic de +4 % : même règle sur les hausses ; les deux lignes sont indépendantes
+  const isUp=i=>i>=N&&rows[i][ci('up4')]>Math.max(...rows.slice(i-N,i).map(r=>r[ci('up4')])), line=(h,up)=>strip((new RegExp(`<div class="phsub phpic${up?' up':''}(?: on| phmore)".*?</div>`).exec(h)||[''])[0]);
+  const u=at('2026-03-31'); assert(isUp(u)&&!isPic(u),'2026-03-31 : pic de +4 % seul attendu dans les données');
+  const hu=show('2026-03-31');
+  assert(/class="phsub phpic up on"/.test(hu)&&line(hu,true)===PH.pic_up_label+' : cette séance'&&strip(hu).includes('Signal du jour : '+PH.signal.find(x=>x.key==='up4_high').name),'jour du pic de +4 % : ligne en avant et signal attendus : '+strip(hu));
+  for(const d of ['2025-04-09','2026-06-05','2026-10-23','2026-11-04']){ const i=at(d), h=show(d);
+    for(const [up,fn] of [[false,isPic],[true,isUp]]){ let k=i; while(k>=N&&!fn(k))k--; const n=i-k;
+      assert(line(h,up).startsWith((up?PH.pic_up_label:PH.pic_label)+' : '+(n?`il y a ${n} séance`:'cette séance')),`${d} : âge du pic de ${up?'+':'−'}4 % attendu (${n}) : `+line(h,up)); } }
+  assert(/▲ pic de \+4 %/.test(strip(J.$('secPhLeg')._h)),'légende de la frise des Secteurs : repère du pic de +4 % attendu');
   assert(/▼ pic de −4 %/.test(strip(J.$('secPhLeg')._h)),'légende de la frise des Secteurs : repère du pic attendu'); }
 // 7 quater. onglet SA : bande des phases sur tous les graphiques (QQQ, IWM, BTC, T2108, VIX, base 100) et légende
 const G=boot(); G.L.tabs.click({target:{closest:()=>({dataset:{tab:'cmp'}})}});
