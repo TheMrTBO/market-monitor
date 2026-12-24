@@ -238,7 +238,7 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
   cases (`renderPhase`, suit « Stats du » et le survol comme les cases), trois colonnes : phase (séances dans la phase,
   précédente, état de fond) · jauge de bascule au milieu (momentum trimestre mq, 0 à 2, trait = 1, compteur de confirmation) ·
   **setups recommandés** : l'essentiel court (`setups` : EP et / ou breakouts, en-tête `setups_label` « EP = Episodic Pivot »),
-  la précision dessous (`detail`), puis le signal du jour ou le dernier signal (premier jour d'une série). Toujours en positif,
+  la précision dessous (`detail`), puis le signal du jour ou le dernier signal (premier jour d'une série). **Pic de −4 %** (24/12/2026, signal `down4_high` : nombre de −4 % au plus haut des `record_sessions` séances précédentes, environ 3 par an) : ligne « il y a N séances » sous le nom de la phase (`picD`, dernier jour de pic), en orange et visible sur mobile replié pendant `pic_sessions` séances ; ▼ au premier jour de chaque série sur la frise de l'onglet Secteurs. Information de prudence, sans effet sur la phase ni sur les classements ; mesures dans le commentaire du signal (`config/display.toml`). Toujours en positif,
   sigles en clair ; jamais d'interdit, de nombre de trades ni de taille de position (préférences de l'utilisateur). Bulle ⓘ
   (`TIPS.phase` : **pourquoi cette phase**, chaque étape de l'arbre avec les chiffres de la séance (`phWhy`), puis les règles
   des neuf phases dans l'ordre du calcul (`phRules`)) ; bulles dédiées : état de fond et momentum trimestre (`phfond`), setups de

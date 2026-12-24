@@ -905,6 +905,7 @@
   .phsptog::before { content: "▾ "; } .phspark.off .phsptog::before { content: "▸ "; } .phspark.off svg, .phspark.off .cap { display: none; }
   .phspark .cap { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; } .phspark .cap b { color: var(--text); font-weight: 600; }
   .legph { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; color: var(--muted); } .legph:empty { display: none; } .legph b { font-weight: 400; }
+  .phpic.on, .phpic.on b { color: var(--warn); }   /* pic de −4 % récent (24/12/2026) */
   .phsig { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--upbg); color: var(--up); margin: 4px 4px 0 0; }
   .phcar { display: none; }
   .phtip .phdot, .phwhy .phdot, .phtree .phdot, #pop .phdot { width: 9px; height: 9px; margin-right: 5px; vertical-align: 0; }
@@ -1714,7 +1715,7 @@
       // valeurs gardées pour la bulle « pourquoi cette phase » (chaque étape de l'arbre, avec les chiffres de la séance)
       const d4p = r.down4 / r.univ, win = out.slice(Math.max(0, i - P.choc_sessions + 1)).map(x => x.d4p).concat(d4p);
       out.push({ d: r.d, k, base, mq, up, dn, rm, r5, t21, ext, hot, wash, rep, d4p, d4max: Math.max(...win), sinceWash: i - lastWash,
-        sell: r.down25m / r.univ, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
+        sell: r.down25m / r.univ, down4: r.down4, picD: null, sig: [], src: r.src, chocPct: P.choc_pct, univ: r.univ });
     });
     // signaux complémentaires : jours où la condition est vraie, puis une alerte au premier jour de chaque série (une série
     // continue tant que la condition revient dans les alert_gap séances qui suivent son dernier jour)
@@ -1725,11 +1726,14 @@
       if (i >= P.pullback_lag && pb.has(o.k) && o.r5 >= lo && o.r5 <= hi && o.r5 < out[i - P.pullback_lag].r5) raw.pullback.push(i);
       if (i < R) return;
       const w = out.slice(i - R, i);
+      if (o.down4 > Math.max(...w.map(x => x.down4))) raw.down4_high.push(i);
       if (o.sell > Math.max(...w.map(x => x.sell))) raw.sell_high.push(i);
       if (o.sell < Math.min(...w.map(x => x.sell))) raw.sell_low.push(i);
       if (o.rm > Math.max(...w.map(x => x.rm))) raw.rm_high.push(i);
     });
     Object.entries(raw).forEach(([key, a]) => { let last = -1e9; a.forEach(i => { if (i - last > P.alert_gap) out[i].sig.push(key); last = i; }); });
+    // pic de −4 % : date du dernier pic à chaque séance (tous les jours de pic, pas seulement le premier d'une série)
+    let pd = null; const pics = new Set(raw.down4_high); out.forEach((o, i) => { if (pics.has(i)) pd = o.d; o.picD = pd; });
     return out;
   }
   const PH_NEED = ['down4', 'up25q', 'up25m', 'down25m', 'ratio5', 't2108'];
@@ -4741,6 +4745,10 @@
     friseG = { i0, i1, n, P, W };
     g.fillStyle = css('--panel2'); g.fillRect(P, yt, W - 2 * P, yb - yt);
     for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null) continue; g.fillStyle = PHK[PHASES[k].k].color; g.fillRect(Math.floor(X(i) - bw / 2), yt, Math.ceil(bw) + 0.5, yb - yt); }
+    // ▼ = premier jour d'un pic de −4 % (24/12/2026), en haut de la bande, cerné du fond pour rester lisible sur toutes les couleurs
+    for (let i = i0; i <= i1; i++) { const k = PHI.get(Ds[i]); if (k == null || !PHASES[k].sig.includes('down4_high')) continue;
+      const mx = Math.max(P + 5, Math.min(W - P - 5, X(i)));
+      g.beginPath(); g.moveTo(mx - 5, yt); g.lineTo(mx + 5, yt); g.lineTo(mx, yt + 9); g.closePath(); g.strokeStyle = css('--bg'); g.lineWidth = 3; g.stroke(); g.fillStyle = css('--text'); g.fill(); }
     g.strokeStyle = css('--bg'); g.globalAlpha = .45; g.lineWidth = 1;   // repères de mois, fins, sur la bande
     for (let i = i0 + 1; i <= i1; i++) if (Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) { g.beginPath(); g.moveTo(Math.round(X(i)) + .5, yt); g.lineTo(Math.round(X(i)) + .5, yb); g.stroke(); }
     g.globalAlpha = 1;
@@ -4748,7 +4756,7 @@
     g.strokeStyle = css('--text'); g.lineWidth = 3; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.strokeStyle = css(hovering ? '--ccross' : '--up'); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, yt - 2); g.lineTo(x, yb + 2); g.stroke();
     g.font = '10.5px -apple-system, "Segoe UI", sans-serif'; g.fillStyle = css('--faint'); g.textBaseline = 'bottom';
-    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name : ''}`;
+    const pk = PHI.get(Ds[e]), lbl = `${fmtDate(Ds[e], { day: 'numeric', month: 'short', ...yOpt(Ds[e]) })}${pk != null ? ' · ' + PHK[PHASES[pk].k].name + (PHASES[pk].picD === Ds[e] ? ' · ' + PHC.pic_label.toLowerCase() : '') : ''}`;
     const lw = g.measureText(lbl).width, lx = Math.max(P + lw / 2, Math.min(W - P - lw / 2, x));
     // mois sous la bande (un sur trois si la place manque), sauf sous l'étiquette de la séance
     const ms = []; for (let i = i0; i <= i1; i++) if (i === i0 || Ds[i].slice(5, 7) !== Ds[i - 1].slice(5, 7)) ms.push(i);
@@ -7376,7 +7384,7 @@
   if (phLeg && PHASES.length) {
     const lg = `Frise des phases${tipBtn('phrules')} : ` + PHC.phase.map(p => `<span><i style="background:${p.color}"></i>${p.name}</span>`).join('');
     phLeg.innerHTML = lg; phLeg.hidden = false;
-    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg; el.hidden = false; } });   // Secteurs, SA
+    ['secPhLeg', 'cmpPhLeg'].forEach(id => { const el = $(id); if (el) { el.innerHTML = lg + (id === 'secPhLeg' ? `<span>▼ ${escH(PHC.pic_label.toLowerCase())}${tipBtn('phsig')}</span>` : ''); el.hidden = false; } });   // Secteurs (avec le repère des pics de −4 %), SA
   }
   // mini-courbe du momentum trimestre sur les mq_spark dernières séances (trait = 1), pour voir son évolution (29/10/2026) ;
   // masquable d'un clic sur son titre, mémorisé (mm.mqspark).
@@ -7474,9 +7482,13 @@
     const sdx = exp ? 'à 1 ou moins' : 'au-dessus de 1', side = exp ? 'la contraction' : "l'expansion";
     const sig = o.sig.length ? o.sig.map(k => `<span class="phsig" title="${escA(phFill(SN[k].tip))}">Signal du jour : ${SN[k].name}</span>`).join('')
       : lastSig >= 0 ? (k => `<span title="${escA(phFill(SN[k].tip))}">Dernier signal : ${SN[k].name.toLowerCase()} (${fmtDate(PHASES[lastSig].d, { day: 'numeric', month: 'short' })})</span>`)(PHASES[lastSig].sig[0]) : '';
+    // dernier pic de −4 % (24/12/2026) : mis en avant, et visible sur mobile replié, pendant pic_sessions séances
+    const pi = o.picD ? phaseIdx(o.picD) : -1, pn = i - pi, hotPic = pi >= 0 && pn <= PHC.pic_sessions;
+    const picTxt = pi < 0 ? escH(PHC.pic_none) : pn === 0 ? 'cette séance' : `il y a ${pn} séance${pn > 1 ? 's' : ''} (${fmtDate(o.picD, { day: 'numeric', month: 'short' })})`;
+    const picLine = `<div class="phsub phpic${hotPic ? ' on' : ' phmore'}" title="${escA(phFill(SN.down4_high.tip))}"><b>${escH(PHC.pic_label)}</b> : ${picTxt}</div>`;
     el.innerHTML =
       `<div class="phmain"><div class="phlbl">${o.src === 'intra' ? escH(ITX.phase_prov) : 'Phase'}${when}${tipBtn('phase')}</div>` +
-      `<div class="phname"><span class="phdot"></span>${ph.name}<span class="phrun">${run.n} séance${run.n > 1 ? 's' : ''}</span><span class="phcar" aria-hidden="true">▾</span></div>` +
+      `<div class="phname"><span class="phdot"></span>${ph.name}<span class="phrun">${run.n} séance${run.n > 1 ? 's' : ''}</span><span class="phcar" aria-hidden="true">▾</span></div>` + picLine +
       `<div class="phsub phmore">${prev ? `Précédente : ${prev.name} · ` : ''}état de fond ${o.base} depuis ${brun.n} séance${brun.n > 1 ? 's' : ''} (${fmtDate(PHASES[brun.from].d, { day: 'numeric', month: 'short' })})</div>` +
       `<div class="phsub phmore phsrc">${o.src === 'intra' ? escH(ITX.phase) : o.src === 'prov' ? 'Calcul maison provisoire (clôtures TradingView du jour)' : o.src === 'own' ? 'Calcul maison' : 'Stockbee'}${phCtlShort(o) ? ' · ' + phCtlShort(o) : ''}</div></div>` +
       `<div class="phmq phmore"><div class="phlbl">Bascule vers ${side} : momentum trimestre (mq)${tipBtn('phfond')}</div>` +

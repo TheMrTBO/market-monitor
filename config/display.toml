@@ -583,6 +583,9 @@ pullback_r5 = [1.25, 1.5]  # repli d'entrée : ratio 5 j dans la zone et plus ba
 pullback_lag = 5
 pullback_phases = ["exp_a", "exp_b", "exp_c"]
 record_sessions = 63       # records 3 mois : au-delà du plus haut / plus bas des 63 séances précédentes
+pic_sessions = 21          # pic de −4 % (24/12/2026) : ligne du bandeau mise en avant (et visible sur mobile replié) pendant N séances après le pic
+pic_label = "Pic de −4 %"   # ligne du bandeau, repère ▼ et étiquette de la frise de l'onglet Secteurs
+pic_none = "aucun sur l'historique affiché"
 alert_gap = 10             # une alerte = premier jour d'une série : pas de nouvelle alerte dans les 10 séances suivantes
 setups_label = "Setups recommandés (EP = Episodic Pivot)"   # en-tête de la colonne des setups du bandeau
 mq_spark = 252             # mini-courbe du momentum trimestre (mq) dans le bandeau : N dernières séances (01/11/2026 : 12 mois),
@@ -708,6 +711,15 @@ tip = "ratio 5 jours repassé au-dessus de {pre_r5} hors expansion : préparer l
 key = "pullback"
 name = "Repli d'entrée"
 tip = "expansion A, B ou C, ratio 5 jours entre {pullback_lo} et {pullback_hi} et plus bas qu'il y a {pullback_lag} séances : entrée breakout prioritaire (hypothèse)"
+
+[[phases.signal]]
+# 24/12/2026, demande de l'utilisateur (« les −4 % au plus haut sur 3 mois »). Tests hors dépôt, premier jour de chaque série :
+# S&P 500 à 5 % ou moins de son plus haut 1 an et +5 % sur 63 séances, 25 cas 2008-2026 (reconstruit avant fin 2018) : correction
+# de 10 % sous 126 séances 52 % contre 31 % ; gain moyen à 126 séances inchangé (+4,7 % contre +5,2 %). Thèmes suivis, 21 séances
+# après : 0,0 % contre +6,8 % en 2023-2026 (14 cas), +1,5 % contre +4,3 % en 2019-2022 (11 cas, écart non prouvé).
+key = "down4_high"
+name = "Pic de −4 % : plus haut 3 mois"
+tip = "nombre d'actions en baisse de 4 % sur la séance au plus haut des {record_sessions} séances : marché plus fragile, thèmes souvent en pause pendant environ un mois (correction de 10 % du S&P 500 sous 6 mois : 52 % des cas en marché haussier contre 31 % d'habitude, 25 cas 2008-2026) ; près d'une fois sur deux, la hausse continue"
 
 [[phases.signal]]
 key = "sell_high"

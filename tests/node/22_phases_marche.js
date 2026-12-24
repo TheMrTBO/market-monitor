@@ -128,6 +128,18 @@ assert(/État de fond : contraction · momentum trimestre 0,\d\d/.test(why)&&/�
 const pos=['Choc','Surchauffe','Expansion chaude','Expansion A','Expansion B','Expansion C','Reprise','Lessivage','Contraction'].map(n=>tipOf(F,'phrules').indexOf(n+' :'));
 assert(pos.every((x,k)=>x>=0&&(k===0||x>pos[k-1])),'règles des 9 phases dans l\'ordre du calcul attendues : '+pos);
 assert(/Réglage fragile/.test(tipOf(F,'phfond'))&&/EP \+ Breakouts A\+/.test(tipOf(F,'phsetups'))&&/premier jour/.test(tipOf(F,'phsig')),'bulles état de fond, setups (surchauffe : breakouts A+), signaux attendues');
+// 7 ter ter. pic de −4 % (24/12/2026) : nombre de −4 % au-dessus des record_sessions séances précédentes ; recalcul indépendant
+{ const J=boot(SBONLY), S=J.sb.STOCKBEE, ci=k=>S.columns.indexOf(k), rows=S.rows.filter(r=>r[ci('down4')]!=null).sort((a,b)=>a[0]<b[0]?-1:1), N=PH.record_sessions;
+  const at=d=>rows.findIndex(r=>r[0]===d), isPic=i=>i>=N&&rows[i][ci('down4')]>Math.max(...rows.slice(i-N,i).map(r=>r[ci('down4')]));
+  const show=d=>{J.L.dPick.change({target:{value:d}});return J.$('phaseBar')._h;};
+  const p=at('2026-06-05'); assert(isPic(p),'2026-06-05 : pic de −4 % attendu dans les données');
+  const h0=show('2026-06-05');
+  assert(/class="phsub phpic on"/.test(h0)&&strip(h0).includes(PH.pic_label+' : cette séance')&&strip(h0).includes('Signal du jour : '+PH.signal.find(x=>x.key==='down4_high').name),'jour du pic : ligne en avant et signal du jour attendus : '+strip(h0));
+  let last=p; for(let i=p+1;i<=p+PH.pic_sessions;i++)if(isPic(i))last=i;
+  assert.strictEqual(last,p,'pas d\'autre pic dans les pic_sessions séances suivantes (choix de la date du test)');
+  assert(/class="phsub phpic on"/.test(show(rows[p+PH.pic_sessions][0]))&&strip(J.$('phaseBar')._h).includes(`il y a ${PH.pic_sessions} séances (5 juin)`),'dernier jour mis en avant attendu : '+strip(J.$('phaseBar')._h));
+  assert(/class="phsub phpic phmore"/.test(show(rows[p+PH.pic_sessions+1][0])),'après pic_sessions séances : ligne discrète, repliée sur mobile, attendue');
+  assert(/▼ pic de −4 %/.test(strip(J.$('secPhLeg')._h)),'légende de la frise des Secteurs : repère du pic attendu'); }
 // 7 quater. onglet SA : bande des phases sur tous les graphiques (QQQ, IWM, BTC, T2108, VIX, base 100) et légende
 const G=boot(); G.L.tabs.click({target:{closest:()=>({dataset:{tab:'cmp'}})}});
 // (DOM simulé : les canevas créés à la volée partagent l'identifiant « q » → on compte toutes les bandes)
