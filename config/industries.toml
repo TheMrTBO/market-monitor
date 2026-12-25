@@ -14,7 +14,7 @@ adr_type = "dr"               # type TradingView des ADR (certificats américain
 adrs = ["CMPS", "IQMX",
         "BABA", "BEKE", "BIDU", "BILI", "BZ", "JD", "NTES", "PDD", "TCOM", "TME", "VIPS", "YMM",   # Internet chinois
         "LI", "NIO", "XPEV",  # VE chinois
-        "ATAT", "EDU", "FUTU", "GDS", "HTHT", "TAL", "TIGR", "ZLAB", "ZTO",   # Chine et Singapour, dans le groupe de leur métier
+        "ATAT", "EDU", "FINV", "FUTU", "GDS", "HTHT", "QFIN", "TAL", "TIGR", "ZLAB", "ZTO",   # autres chinoises, dans les groupes chinois (25/12/2026)
         "ARM", "ASML", "ASX", "SIMO", "SKHY", "TSM", "UMC"]   # semi-conducteurs (25/12/2026)
                               # ADR choisis par l'utilisateur (23 et 25/12/2026), mêmes seuils que les actions ; groupe : config/groups.toml.
                               # Pas tous les ADR : 221 passeraient les seuils et déplaceraient des groupes (Acier / alliages 32e → 70e)
