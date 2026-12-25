@@ -31,6 +31,8 @@
 # ZTO → Integrated Freight & Logistics ; GDS → Neocloud / data centers IA ; ZLAB → Biotechnology.
 # 23/12/2026 (demande de l'utilisateur) : Robotique / automatisation complétée par les fabricants de robots : AGLT (Agility Robotics, humanoïdes ;
 # remplace CCXI, le SPAC qui l'a introduite en Bourse le 05/11/2026), RR, SERV, PDYN (sous les seuils : industries.toml [universe] exempt).
+# 24/12/2026 (demande de l'utilisateur) : OSS (One Stop Systems, serveurs IA durcis) → Serveurs / matériel IA ; la règle provisoire le plaçait en
+# Quantique. Groupe réservé aux fabricants de serveurs : sous-traitants (FLEX, JBL, SANM), stockage (NTAP) et réseau (CSCO) restent dans le leur.
 # Robots chirurgicaux sortis de ce groupe, où leur description les plaçait : SSII, STXS avec ISRG ; PROF → Medical Devices.
 
 [auto]
@@ -332,7 +334,7 @@ words = 'dry bulk|drybulk'
 "Semis analogiques / puissance" = ["ADI", "ALGM", "AOSL", "DIOD", "INDI", "MCHP", "MPWR", "NVEC", "NVTS", "NXPI", "ON", "POWI", "TXN", "WOLF"]
 "Semis IA / calcul" = ["AMD", "AVGO", "CBRS", "INTC", "MRVL", "NVDA", "RMBS"]
 "Semis mobile / RF / connectivité" = ["AMBQ", "CRUS", "LSCC", "MXL", "PI", "QCOM", "SITM", "SLAB", "SWKS", "SYNA"]
-"Serveurs / matériel IA" = ["CLS", "DELL", "HPE", "PENG", "SMCI", "SUPX"]
+"Serveurs / matériel IA" = ["CLS", "DELL", "HPE", "OSS", "PENG", "SMCI", "SUPX"]
 "Services défense / gouvernement" = ["AMTM", "BAH", "CACI", "KBR", "LDOS", "PSN", "SAIC", "VVX"]
 "Shell Companies" = ["AAC", "ACAA", "AEAQ", "AEXA", "APXT", "BCCQ", "BEAG", "BRTM", "CCII", "CEPF", "CLBR", "CRAN", "CRAQ", "DMII", "DSAC", "EVAC", "EVOX", "FCRS", "HACQ", "IACO", "IPFX", "IPXG", "KBON", "KFII", "KOYN", "MESH", "MLAA", "NWAX", "RNGT", "RTAC", "SORN", "TACO", "TLNC", "TVA", "VLOS", "WENN", "XIII"]
 "Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "KVYO", "LAW", "LSPD", "MANH", "MNDY", "NATL", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "QH", "RDVT", "RMNI", "RNG", "ROP", "SHOP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]

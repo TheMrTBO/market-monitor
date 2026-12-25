@@ -289,11 +289,13 @@ tickers = "9M à regarder ({d}) :"
 groups = "Groupes · {z} :"
 none = "aucune bougie forte pas étendue dans la liste du jour"
 tk_tip = "{s} : son graphique (le jour de la liste en pointillé)"
+group_min = 2               # titres d'un même groupe dans la ligne : réunis sous le nom du groupe à partir de ce nombre (24/12/2026)
+group_tip = "{n} titres de {g} en bougie forte ce jour-là"
 max = 8
 groups_max = 4
 tip = [
   "Ce que c'est : ce que la page croise déjà, en une carte. Les titres viennent du couloir « À regarder en premier » du bloc Breakouts 9M (bougie forte, pas encore étendus) ; les groupes, de la première zone de Convergence des 9M dans l'ordre de la phase.",
-  "Ordre des titres : EP probable d'abord, puis les titres d'un groupe en convergence (étiquette de la couleur de sa zone), puis les autres, chacun dans l'ordre TC2000 (volume en dollars).",
+  "Ordre des titres : EP probable d'abord, puis les titres d'un groupe en convergence (étiquette de la couleur de sa zone), puis les autres, chacun dans l'ordre TC2000 (volume en dollars). Les titres d'un même groupe sortis ce jour-là sont réunis sous son nom, à la place du premier : une information, pas un signal (testé 2023-2026 : pas d'avance fiable).",
   "Ce que ça vaut : bougie forte + 9M ×1,19 sur +8 % en 5 jours (18 années sur 18, 2008-2025) ; les groupes de la grille +1,4 % sur 21 séances. Le croisement EP × groupe n'est pas testé à part : c'est un ordre de lecture, pas un tri prouvé.",
   "Toucher un titre : son graphique avec le jour de la liste en pointillé ; toucher un groupe : il s'ouvre dans la grille."
 ]

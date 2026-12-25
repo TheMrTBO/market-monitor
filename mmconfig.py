@@ -405,9 +405,9 @@ def check():
         errors.append("sources.tv_breadth.breakouts : repères attendus (0 < candle_close_pct ≤ 100, candle_range_adr et candle_range_prev ≥ 0, "
                       "extended_pct > 0, repeat_min ≥ 1, 1 ≤ repeat_sessions ≤ keep_sessions, 3 lanes et 3 lanes_sub, edge_note)")
     nw = load("display")["sectors"].get("now", {})
-    if not (all(nw.get(k) for k in ("label", "tickers", "groups", "none", "tk_tip")) and isinstance(nw.get("max"), int) and nw["max"] >= 1
+    if not (all(nw.get(k) for k in ("label", "tickers", "groups", "none", "tk_tip", "group_tip")) and isinstance(nw.get("group_min"), int) and nw["group_min"] >= 2 and isinstance(nw.get("max"), int) and nw["max"] >= 1
             and isinstance(nw.get("groups_max"), int) and nw["groups_max"] >= 1 and isinstance(nw.get("tip"), list) and nw["tip"] and bo.get("etf_label")):
-        errors.append("display.sectors.now : label, tickers, groups, none, tk_tip, max ≥ 1, groups_max ≥ 1, tip (paragraphes) attendus ; sources.tv_breadth.breakouts.etf_label")
+        errors.append("display.sectors.now : label, tickers, groups, none, tk_tip, group_tip, group_min ≥ 2, max ≥ 1, groups_max ≥ 1, tip (paragraphes) attendus ; sources.tv_breadth.breakouts.etf_label")
     if not (bo.get("ep_pct", 0) > 0 and bo.get("ep_vol_mult", 0) > 0 and bo.get("ep_min_price", -1) >= 0
             and bo.get("ep_avg_sessions") in (10, 30, 60, 90) and bo.get("ep_min_cap", -1) >= 0
             and isinstance(bo.get("ep_vol_sessions"), int) and 1 <= bo["ep_vol_sessions"] < load("industries")["output"]["sessions"]):
