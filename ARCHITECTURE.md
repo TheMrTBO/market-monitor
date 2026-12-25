@@ -139,7 +139,7 @@ Après toute modification : `python mmconfig.py --js --check` puis `bash tests/r
   `config/display.toml [sectors.period] archives` → `--js --check` → tests → commit de `archives/`.
   Graphiques d'une année archivée : la suite après la séance choisie est affichée, prolongée par l'année d'après (`secNext`).
   Garde-fous : `config/sources.toml [archive]` (`drop` = cours faux retirés, `split_fixes`, lot Yahoo troué refusé, sauts de cours affichés : les vérifier avant de commiter).
-- **Suivre un ADR dans Secteurs et Tickers** (23/12/2026 ; sept ADR de semi-conducteurs, dont ARM, TSM et ASML, le 25/12/2026 ; les autres restent exclus) : ajouter son ticker à `config/industries.toml
+- **Suivre un ADR dans Secteurs et Tickers** (23/12/2026 ; sept ADR de semi-conducteurs, dont ARM, TSM et ASML, puis QFIN et FINV, le 25/12/2026 ; les autres restent exclus ; actions de Chine et de Hong Kong, ADR ou non : toujours dans un groupe chinois de `config/groups.toml`, jamais avec les américaines) : ajouter son ticker à `config/industries.toml
   [universe] adrs` **et** à un groupe de `config/groups.toml` (`--check` le vérifie) → `--js --check` → tests. Il passe les mêmes seuils que
   les actions (`fetch_industries.scan_adrs`) ; il apparaît au passage suivant du robot (`add_new_adrs`), et la séance provisoire du soir le garde
   (`breadth_soir.snapshot(adrs)`). Le breadth maison ne change pas (actions ordinaires seules).
