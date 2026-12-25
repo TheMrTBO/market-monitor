@@ -74,6 +74,15 @@ ok('Classement de l\'année : premier groupe = recalcul du TI65',first===top,fir
 ok('répartition des leaders de l\'année affichée',A.$('secRep').hidden===false&&/leaders actifs/.test(A.$('secRep')._h));
 const nd=D.nine.days[D.nine.days.length-1].filter(x=>(x[2]&1)&&!(x[2]&2)).map(x=>x[0]);
 ok('« Ce matin » : 9M à bougie forte de l\'historique maison (pas de liste TradingView cette année-là)',nd.length?nd.some(x=>A.$('secNow')._h.includes('data-pop="'+x+'"')):/calcul maison/.test(A.$('secNow')._h),nd.join(', ')||'aucun');
+// « Ce matin » : titres d'un même groupe réunis sous son nom (24/12/2026), sur la première séance de l'année qui en a
+{ const NW=CFG.sectors.now, S=D.nine.start; let hit=null;
+  for(let e=D.dates.length-1;e>=S&&!hit;e--){ if(!D.dates[e].startsWith(Y)) continue; const g=new Map(), t=(D.nine.days[e-S]||[]).filter(x=>(x[2]&1)&&!(x[2]&2)); if(t.length>NW.max) continue;
+    t.forEach(x=>g.set(x[1],[...(g.get(x[1])||[]),x[0]])); const o=[...g].find(([,v])=>v.length>=NW.group_min); if(o) hit={d:D.dates[e],k:D.industries[o[0]].k,t:o[1],all:t.map(x=>x[0])}; }
+  if(hit){ const back=A.$('dPick').value; A.$('dPick').value=hit.d; A.L.dPick.change({target:A.$('dPick')});
+    const h=A.$('secNow')._h, p=(h.match(/<span class="nowp".*?<\/button><\/span>/g)||[]).find(x=>x.includes('aria-label="'+hit.k.replace(/&/g,'&amp;')+'"'))||'';
+    ok('« Ce matin » : titres d\'un même groupe côte à côte sous son nom, chaque titre une seule fois',hit.t.every(x=>p.includes('data-pop="'+x+'"'))&&hit.all.every(x=>h.split('data-pop="'+x+'"').length===2),JSON.stringify(hit));
+    A.$('dPick').value=back; A.L.dPick.change({target:A.$('dPick')}); }
+  else ok('« Ce matin » : aucune séance à regrouper dans les données de test',false); }
 // survol : première séance de l'année au bord gauche de la frise
 A.$('friseCv').getBoundingClientRect=()=>({left:0,top:0,width:900,height:48});
 A.L.friseCv.click({pointerType:'mouse',clientX:4,clientY:10});

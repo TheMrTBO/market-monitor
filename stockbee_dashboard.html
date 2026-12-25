@@ -463,6 +463,7 @@
   .secnow { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
   .secnow .nowh { display: flex; align-items: center; gap: 6px; font-size: 13px; }
   .secnow .nowl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .secnow .nowp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 4px 3px 8px; border-radius: 10px; border: 1px dashed var(--border); max-width: 100%; }
   .secnow .nowk { font-size: 12px; color: var(--muted); margin-right: 4px; }
   .secnow .nowt, .secnow .nowg { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 12.5px; padding: 3px 9px; min-height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); cursor: pointer; }
   .secnow .nowt:hover, .secnow .nowg:hover, .secnow .nowt:focus-visible, .secnow .nowg:focus-visible { border-color: var(--faint); outline: none; }
@@ -4140,7 +4141,18 @@
     nowDay = boNow && boNow.d ? boNow.d : own ? IND.dates[e] : null;
     box.hidden = !IND || (!L.length && !(Z && Z.length)); if (box.hidden) return;
     const rk = r => (r.ep ? 0 : 2) + (r.cv ? 0 : 1);
-    const T = L.slice().sort((a, b) => rk(a) - rk(b)), shown = T.slice(0, NW.max), more = T.length - shown.length;
+    // titres d'un même groupe sortis le même jour : côte à côte, à la place du premier, sous le nom du groupe (24/12/2026)
+    const day9 = IND.nine && Array.isArray(IND.nine.days) ? IND.nine.days[IND.dates.indexOf(nowDay) - IND.nine.start] || [] : [], ix9 = new Map(day9.map(([x, i]) => [x, i]));
+    const grpOf = x => { const G9 = IND.industries[ix9.get(x)]; if (G9) return G9.k; const K = tkLookup(x), TT = window.TICKERS; return K ? TT.inds[K[TT.cols.indexOf('ind')]][0] : null; };
+    const byG = new Map();
+    L.slice().sort((a, b) => rk(a) - rk(b)).forEach(r => { const g = grpOf(r.s), k = g || '·' + r.s; (byG.get(k) || byG.set(k, { g, t: [] }).get(k)).t.push(r); });
+    const T = [...byG.values()].flatMap(o => o.t), shown = T.slice(0, NW.max), more = T.length - shown.length, inShown = new Set(shown);
+    const chips = () => [...byG.values()].map(o => {
+      const t = o.t.filter(r => inShown.has(r)); if (!o.g || t.length < NW.group_min) return t.map(tk).join('');
+      const cv = t.find(r => r.cv && r.cv[0] === o.g);
+      return `<span class="nowp" role="group" aria-label="${escA(o.g)}" title="${escA(tpl(NW.group_tip, { n: o.t.length, g: o.g }))}"><span class="${cv ? `botg cv${cv.cz ? ' z-' + cv.cz : ''}` : 'nowk'}">${escH(o.g)}</span>` +
+        t.map(r => tk(r.cv && r.cv[0] === o.g ? { ...r, cv: null } : r)).join('') + '</span>';
+    }).join('');
     const tk = r => `<button type="button" class="nowt" data-pop="${escA(r.s)}" title="${escA(tpl(NW.tk_tip, { s: r.s }))}"><b>${escH(r.s)}</b>${r.ep ? `<span class="botg ep">${escH(BMT.ep_tag)}</span>` : ''}` +
       `${r.cv ? `<span class="botg cv${r.cz ? ' z-' + r.cz : ''}">${escH(r.cv[0])}</span>` : ''}</button>`;
     const pd = IND.dates[e], pk = phaseKeyAt(pd) || (PHASES.length && pd > PHASES[PHASES.length - 1].d ? PHASES[PHASES.length - 1].k : null);
@@ -4151,7 +4163,7 @@
     const ZL = { lo: `${MP.zones.reveil} ${MP.board.low_label}`, rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
     const day = nowDay ? fmtDate(nowDay, { day: 'numeric', month: 'short', ...yOpt(nowDay) }) : '';
     box.innerHTML = `<div class="nowh">${dragH('now')}<b>${escH(NW.label)}</b>${tipI('now', NW.label)}</div>` +
-      `<div class="nowl"><span class="nowk">${escH(tpl(NW.tickers, { d: day }).replace(' ()', ''))}</span>${shown.length ? shown.map(tk).join('') + (more ? `<span class="note">+${more}</span>` : '') : `<span class="note">${escH(NW.none)}</span>`}${own ? ` <span class="note">· ${escH(SKP.tiles_text.bo9_own)}</span>` : ''}</div>` +
+      `<div class="nowl"><span class="nowk">${escH(tpl(NW.tickers, { d: day }).replace(' ()', ''))}</span>${shown.length ? chips() + (more ? `<span class="note">+${more}</span>` : '') : `<span class="note">${escH(NW.none)}</span>`}${own ? ` <span class="note">· ${escH(SKP.tiles_text.bo9_own)}</span>` : ''}</div>` +
       (G.length ? `<div class="nowl"><span class="nowk">${escH(tpl(NW.groups, { z: ZL[first] }))}</span>${G.slice(0, NW.groups_max).map(o => `<button type="button" class="nowg z-${first}" data-nowg="${escA(o.x.g.key)}">` +
         `<i></i>${escH(o.x.g.k)} <b>${o.m ? o.m.n : 0}</b></button>`).join('')}${G.length > NW.groups_max ? `<span class="note">+${G.length - NW.groups_max}</span>` : ''}</div>` : '');
   }

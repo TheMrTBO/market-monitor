@@ -139,7 +139,7 @@ Après toute modification : `python mmconfig.py --js --check` puis `bash tests/r
   `config/display.toml [sectors.period] archives` → `--js --check` → tests → commit de `archives/`.
   Graphiques d'une année archivée : la suite après la séance choisie est affichée, prolongée par l'année d'après (`secNext`).
   Garde-fous : `config/sources.toml [archive]` (`drop` = cours faux retirés, `split_fixes`, lot Yahoo troué refusé, sauts de cours affichés : les vérifier avant de commiter).
-- **Suivre un ADR dans Secteurs et Tickers** (23/12/2026 ; les autres ADR restent exclus) : ajouter son ticker à `config/industries.toml
+- **Suivre un ADR dans Secteurs et Tickers** (23/12/2026 ; sept ADR de semi-conducteurs, dont ARM, TSM et ASML, le 25/12/2026 ; les autres restent exclus) : ajouter son ticker à `config/industries.toml
   [universe] adrs` **et** à un groupe de `config/groups.toml` (`--check` le vérifie) → `--js --check` → tests. Il passe les mêmes seuils que
   les actions (`fetch_industries.scan_adrs`) ; il apparaît au passage suivant du robot (`add_new_adrs`), et la séance provisoire du soir le garde
   (`breadth_soir.snapshot(adrs)`). Le breadth maison ne change pas (actions ordinaires seules).
@@ -366,7 +366,8 @@ l'historique Polygon allongé à 490 séances pour caler les seuils sur 2025. D�
 - **Copier** : ajouté au tableau par zone (tout, par zone) et aux Groupes actifs (leaders actifs, `actSyms`).
 - **Audit UX du 02/11/2026** (« rendre les infos cohérentes et actionnables », 8 points tous faits) :
   1. **« Ce matin »** (`#secNow`, `renderSecNow`, `config/display.toml [sectors.now]`, bulle `now`) sous la frise : les 9M à bougie
-     forte pas étendus de la liste du jour (EP d'abord, puis ceux d'un groupe en convergence, puis les autres ; `max`), et les groupes
+     forte pas étendus de la liste du jour (EP d'abord, puis ceux d'un groupe en convergence, puis les autres ; `max` ; dès `group_min`
+     titres d'un même groupe : réunis sous son nom, à la place du premier, 24/12/2026), et les groupes
      de la première zone de la phase (`groups_max`) ; toucher un titre = graphique avec le jour en pointillé, un groupe = ouvert dans
      la grille. Le croisement EP × groupe n'est pas testé à part (information).
   2. **Noms et comptes** : case « Groupes en convergence » (`tiles_text.t9`) = même compte que le bloc (`zoneAt` : industries, thèmes
