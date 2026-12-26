@@ -43,6 +43,10 @@
 # (sans lien entre elles, surtout des petites valeurs : rang à ne pas lire comme un thème). Corrélation hors S&P 500, 09/2025-10/2026 : FUTU 0,69 avec
 # TIGR, 0,24 avec HOOD, 0,19 avec COIN. Taïwan (TSM, UMC, ASX, SIMO) et
 # Singapour (GRAB, BTDR…) restent par métier ; TCOM, TIGR, CYD : siège à Singapour mais activité chinoise, donc groupes chinois.
+# 26/12/2026 (demande de l'utilisateur) : groupe « Outils e-commerce / boutiques en ligne » créé (logiciels et services vendus aux marchands en ligne,
+# pas la vente de produits) : SHOP, KVYO, LSPD (de Software - Application), WIX (de Software - Infrastructure), GLBE (d'Internet Retail). Corrélation
+# moyenne hors S&P 500, 09/2025-10/2026 : 0,46 entre eux ; SHOP 0,24 avec Internet Retail, 0,35 avec Software - Application. PTRN (revendeur) reste
+# en Internet Retail ; TOST, XYZ, AFRM en Paiements / fintech ; GDDY (domaines, hébergement) en Software - Infrastructure.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -272,7 +276,7 @@ words = 'dry bulk|drybulk'
 "Integrated Freight & Logistics" = ["CHRW", "CYRX", "EXPD", "FDX", "FDXF", "FWRD", "GXO", "HUBG", "JBHT", "LSTR", "PBI", "RLGT", "UPS"]
 "Internet chinois" = ["BABA", "BEKE", "BIDU", "BILI", "BZ", "GDS", "JD", "NTES", "PDD", "TCOM", "TME", "VIPS", "YMM"]
 "Internet Content & Information" = ["BMBL", "CARG", "CARS", "DJT", "EVER", "FVRR", "GOOG", "GOOGL", "GRND", "GRPN", "LIF", "MAX", "META", "MTCH", "NRDS", "NXDR", "PINS", "PPLI", "RDDT", "RUM", "SNAP", "SPOT", "STUB", "TBLA", "UPWK", "WBTN", "YELP", "Z", "ZG", "ZIP"]
-"Internet Retail" = ["AMZN", "CHWY", "CPNG", "EBAY", "ETSY", "GCT", "GLBE", "LQDT", "MELI", "PTRN", "QVCG", "RVLV", "SFIX", "W"]
+"Internet Retail" = ["AMZN", "CHWY", "CPNG", "EBAY", "ETSY", "GCT", "LQDT", "MELI", "PTRN", "QVCG", "RVLV", "SFIX", "W"]
 "Jeux vidéo" = ["PLTK", "RBLX", "TTWO", "U"]
 "Leisure" = ["AS", "CALY", "FNKO", "FUN", "GOLF", "HAS", "JAKK", "LTH", "MAT", "OSW", "PLNT", "PRKS", "PRSU", "PTON", "YETI"]
 "Lithium / terres rares / métaux critiques" = ["ALB", "ALM", "ALOY", "CRML", "EMAT", "LAC", "LAR", "LZM", "MP", "NB", "PPTA", "SGML", "SLI", "TMC", "UAMY", "USAR"]
@@ -304,6 +308,7 @@ words = 'dry bulk|drybulk'
 "Ophtalmologie" = ["ALC", "BLCO", "COO", "GKOS", "IRD", "KOD", "OCS", "OCUL", "SGHT", "STAA", "TARS"]
 "Optique / réseau IA" = ["AAOI", "ALAB", "ANET", "CIEN", "COHR", "CRDO", "FN", "GLW", "LITE", "LPTH", "LWLG", "MTSI", "POET", "SMTC"]
 "Other Industrial Metals & Mining" = ["BMM"]
+"Outils e-commerce / boutiques en ligne" = ["GLBE", "KVYO", "LSPD", "SHOP", "WIX"]
 "Outils sciences de la vie" = ["A", "AVTR", "AZTA", "BIO", "BRKR", "CTKB", "DHR", "ILMN", "MASS", "MRVI", "MTD", "PACB", "QGEN", "RGEN", "RVTY", "TECH", "TKNO", "TMO", "TWST", "TXG", "WAT"]
 "Packaged Foods" = ["BRBR", "BRCC", "CAG", "CENTA", "CPB", "DAR", "FLO", "FRPT", "GIS", "HLF", "HRL", "HSY", "INGR", "JBS", "JBSS", "JJSF", "KHC", "LW", "LWAY", "MAMA", "MDLZ", "MICC", "MKC", "MZTI", "NOMD", "OFRM", "POST", "PPC", "SENEA", "SFD", "SJM", "SMPL", "TR", "UTZ", "WEST"]
 "Packaging & Containers" = ["AMBP", "AMCR", "AVY", "BALL", "CCK", "GEF", "GPK", "IP", "KRT", "MYE", "OI", "PKG", "REYN", "SLGN", "SON", "SW", "TRS"]
@@ -349,8 +354,8 @@ words = 'dry bulk|drybulk'
 "Serveurs / matériel IA" = ["CLS", "DELL", "HPE", "OSS", "PENG", "SMCI", "SUPX"]
 "Services défense / gouvernement" = ["AMTM", "BAH", "CACI", "KBR", "LDOS", "PSN", "SAIC", "VVX"]
 "Shell Companies" = ["AAC", "ACAA", "AEAQ", "AEXA", "APXT", "BCCQ", "BEAG", "BRTM", "CCII", "CEPF", "CLBR", "CRAN", "CRAQ", "DMII", "DSAC", "EVAC", "EVOX", "FCRS", "HACQ", "IACO", "IPFX", "IPXG", "KBON", "KFII", "KOYN", "MESH", "MLAA", "NWAX", "RNGT", "RTAC", "SORN", "TACO", "TLNC", "TVA", "VLOS", "WENN", "XIII"]
-"Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "KVYO", "LAW", "LSPD", "MANH", "MNDY", "NATL", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "RDVT", "RMNI", "RNG", "ROP", "SHOP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]
-"Software - Infrastructure" = ["APPN", "ATEN", "AVPT", "BAND", "BLZE", "BOX", "CALX", "CCSI", "CINT", "DBX", "DOCN", "DOX", "FFIV", "FIVN", "GDDY", "GTLB", "IIIV", "IOT", "MBGL", "MSFT", "NN", "NTCT", "NTNX", "ORCL", "PRGS", "RZAI", "TWLO", "VRSN", "WIX", "YEXT"]
+"Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "LAW", "MANH", "MNDY", "NATL", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "RDVT", "RMNI", "RNG", "ROP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]
+"Software - Infrastructure" = ["APPN", "ATEN", "AVPT", "BAND", "BLZE", "BOX", "CALX", "CCSI", "CINT", "DBX", "DOCN", "DOX", "FFIV", "FIVN", "GDDY", "GTLB", "IIIV", "IOT", "MBGL", "MSFT", "NN", "NTCT", "NTNX", "ORCL", "PRGS", "RZAI", "TWLO", "VRSN", "YEXT"]
 "Solaire" = ["ARRY", "CSIQ", "ENPH", "FSLR", "MWH", "NXT", "RUN", "SEDG", "SHLS", "TE"]
 "Sous-traitance électronique (EMS)" = ["BHE", "FLEX", "JBL", "KE", "PLXS", "SANM", "TTMI"]
 "Specialty Business Services" = ["ABM", "ARMK", "AZZ", "BV", "CBZ", "CLVT", "CMPR", "CPRT", "CTAS", "DLB", "EBF", "FA", "KODK", "LZ", "MMS", "QUAD", "RBA", "RHLD", "TH", "TIC", "TRI", "TRNS", "ULS", "UNF", "VRRM"]
