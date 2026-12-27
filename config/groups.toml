@@ -47,6 +47,9 @@
 # pas la vente de produits) : SHOP, KVYO, LSPD (de Software - Application), WIX (de Software - Infrastructure), GLBE (d'Internet Retail). Corrélation
 # moyenne hors S&P 500, 09/2025-10/2026 : 0,46 entre eux ; SHOP 0,24 avec Internet Retail, 0,35 avec Software - Application. PTRN (revendeur) reste
 # en Internet Retail ; TOST, XYZ, AFRM en Paiements / fintech ; GDDY (domaines, hébergement) en Software - Infrastructure.
+# 27/12/2026 (demande de l'utilisateur) : FFIV (F5, livraison d'applications et sécurité web) de Software - Infrastructure → Cybersécurité.
+# Corrélation hors S&P 500, 09/2025-10/2026 : 0,37 avec Cybersécurité, 0,30 avec Software - Infrastructure. LSCC, CSCO, IBM, QNT restent dans leur
+# groupe : liés à la sécurité post-quantique par une nouvelle du 03/12/2026, pas par leur activité principale.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -230,7 +233,7 @@ words = 'dry bulk|drybulk'
 "Croisières" = ["CCL", "LIND", "NCLH", "RCL", "VIK"]
 "Crypto trésorerie" = ["ASST", "BMNR", "FWDI", "MSTR", "PURR", "SBET", "TRON", "XRPN", "XXI"]
 "Cuivre / zinc" = ["ERO", "FCX", "HBM", "IE", "NEXA", "SCCO", "SLSR", "TECK", "TGB", "TMQ", "WRN"]
-"Cybersécurité" = ["AKAM", "ALLT", "BB", "CGNT", "CHKP", "CLBT", "CRWD", "CVLT", "FTNT", "GEN", "MITK", "NET", "NTSK", "OKTA", "OSPN", "PANW", "QLYS", "RBRK", "RDWR", "RPD", "RSKD", "S", "SAIL", "TENB", "TLS", "VRNS", "YOU", "ZS"]
+"Cybersécurité" = ["AKAM", "ALLT", "BB", "CGNT", "CHKP", "CLBT", "CRWD", "CVLT", "FFIV", "FTNT", "GEN", "MITK", "NET", "NTSK", "OKTA", "OSPN", "PANW", "QLYS", "RBRK", "RDWR", "RPD", "RSKD", "S", "SAIL", "TENB", "TLS", "VRNS", "YOU", "ZS"]
 "Data centers (REIT)" = ["BXDC", "DLR", "EQIX", "IRM"]
 "Diabète (dispositifs)" = ["BBNX", "DXCM", "EMBC", "MMED", "PODD", "SENS", "TNDM"]
 "Diagnostic : laboratoires et tests" = ["ADPT", "ALMR", "BLLN", "CAI", "CDNA", "CELC", "CSTL", "DGX", "FLGT", "FRNM", "GH", "GRAL", "LH", "MYGN", "NEO", "NTRA", "OPK", "PSNL", "TEM", "VCYT", "WGS"]
@@ -355,7 +358,7 @@ words = 'dry bulk|drybulk'
 "Services défense / gouvernement" = ["AMTM", "BAH", "CACI", "KBR", "LDOS", "PSN", "SAIC", "VVX"]
 "Shell Companies" = ["AAC", "ACAA", "AEAQ", "AEXA", "APXT", "BCCQ", "BEAG", "BRTM", "CCII", "CEPF", "CLBR", "CRAN", "CRAQ", "DMII", "DSAC", "EVAC", "EVOX", "FCRS", "HACQ", "IACO", "IPFX", "IPXG", "KBON", "KFII", "KOYN", "MESH", "MLAA", "NWAX", "RNGT", "RTAC", "SORN", "TACO", "TLNC", "TVA", "VLOS", "WENN", "XIII"]
 "Software - Application" = ["ADBE", "ADEA", "AGYS", "AIOT", "ALRM", "AMPL", "APPF", "ASAN", "BLKB", "BRAI", "BRZE", "BSP", "CCC", "CRM", "CXM", "DBD", "DOCU", "DSGX", "DUOL", "EVCM", "FIG", "FROG", "FRSH", "FSLY", "GTM", "GWRE", "HUBS", "IDCC", "INTA", "INTU", "LAW", "MANH", "MNDY", "NATL", "NIQ", "NOW", "OCTV", "OOMA", "OTEX", "PAR", "PCOR", "PD", "PEGA", "PLUS", "RDVT", "RMNI", "RNG", "ROP", "SMWB", "SPSC", "SPT", "TEAM", "TTAN", "TYL", "VTEX", "ZM"]
-"Software - Infrastructure" = ["APPN", "ATEN", "AVPT", "BAND", "BLZE", "BOX", "CALX", "CCSI", "CINT", "DBX", "DOCN", "DOX", "FFIV", "FIVN", "GDDY", "GTLB", "IIIV", "IOT", "MBGL", "MSFT", "NN", "NTCT", "NTNX", "ORCL", "PRGS", "RZAI", "TWLO", "VRSN", "YEXT"]
+"Software - Infrastructure" = ["APPN", "ATEN", "AVPT", "BAND", "BLZE", "BOX", "CALX", "CCSI", "CINT", "DBX", "DOCN", "DOX", "FIVN", "GDDY", "GTLB", "IIIV", "IOT", "MBGL", "MSFT", "NN", "NTCT", "NTNX", "ORCL", "PRGS", "RZAI", "TWLO", "VRSN", "YEXT"]
 "Solaire" = ["ARRY", "CSIQ", "ENPH", "FSLR", "MWH", "NXT", "RUN", "SEDG", "SHLS", "TE"]
 "Sous-traitance électronique (EMS)" = ["BHE", "FLEX", "JBL", "KE", "PLXS", "SANM", "TTMI"]
 "Specialty Business Services" = ["ABM", "ARMK", "AZZ", "BV", "CBZ", "CLVT", "CMPR", "CPRT", "CTAS", "DLB", "EBF", "FA", "KODK", "LZ", "MMS", "QUAD", "RBA", "RHLD", "TH", "TIC", "TRI", "TRNS", "ULS", "UNF", "VRRM"]
