@@ -25,6 +25,7 @@ function boot(ls,opts={}){
   sb.window=sb;vm.createContext(sb);
   for(const f of ["config_data.js","stockbee_data.js","prices_data.js","btc_data.js","vix_data.js","sectors_data.js","industries_data.js","tickers_data.js"])vm.runInContext(fs.readFileSync(f,'utf8'),sb);
   if(opts.after)vm.runInContext(opts.after,sb);
+  vm.runInContext('MM_CONFIG.sectors.rrg.ranks.map_shown=true;',sb);   // carte mise de côté le 26/12/2026 : testée réactivée
   vm.runInContext(main,sb);
   return {L,els,DL,sb,$};
 }
@@ -41,7 +42,7 @@ const srClick=(A,ds)=>A.L.secSrch.click({target:{closest:()=>({dataset:ds})}});
 const IND0=JSON.parse(fs.readFileSync('industries_data.js','utf8').replace(/^window\.INDUSTRIES = /,'').replace(/;\s*$/,'')), last=IND0.dates[IND0.dates.length-1];
 const tvb=`window.TV_BREADTH={columns:['date','t2108','n','up4','down4'],rows:[['${last}',50,5100,100,90]],asof:'${last}',bo_columns:['ticker','pct','volume','vol_ratio'],breakouts:{'${last}':[['NVDA',5,9e6,1.2]]}};`;
 const bootS=ls=>{const B=boot(ls,{after:fs.readFileSync('industries/semiconductors.js','utf8')+tvb});tab(B);return B;};
-const ls={'mm.secview':'tv','mm.rrgopen':'1'}, A=boot(ls,{after:fs.readFileSync('industries/semiconductors.js','utf8')+tvb}); tab(A);
+const ls={'mm.secview':'tv','mm.rrgopen':'1','mm.rkmode':'map'}, A=boot(ls,{after:fs.readFileSync('industries/semiconductors.js','utf8')+tvb}); tab(A);
 const T=A.sb.TICKERS, CFG=A.sb.MM_CONFIG, TPC=CFG.ticker_popup, TPT=TPC.trend, TPF=TPC.find;
 const C=Object.fromEntries(T.cols.map((k,i)=>[k,i]));
 const semi=T.inds.findIndex(x=>x[0]==='Semiconductors');

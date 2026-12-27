@@ -340,6 +340,22 @@ def check():
             and isinstance(rg.get("dense_quantile"), (int, float)) and 0.5 <= rg["dense_quantile"] <= 1 and isinstance(rg.get("dense_labels"), int) and rg["dense_labels"] >= 0) \
             or set(rg["labels"]) != {"lead", "weak", "lag", "impr"}:
         errors.append("display.sectors.rrg : trail, momentum, table_rows entiers > 0, delta_windows = [courte, longue] entiers croissants, major_factor > 0, zone_margin ≥ 0, confirm_ti65 et pistes_max_rs > 0, confirm_breadth entre 0 et 1, views conf / pist / chg / all et tags strong / edge / fade / watch non vides, measure_sessions liste d'entiers > 0, measure_streak et streak_max entiers > 0, default_view et default_view_in parmi conf / pist / chg / all, labels lead / weak / lag / impr attendus, default_level (ind ou sec), dense_from > 0, dense_quantile entre 0,5 et 1, dense_labels ≥ 0")
+    rk, pos = rg.get("ranks", {}), lambda v: isinstance(v, int) and not isinstance(v, bool) and v > 0
+    if not (all(pos(rk.get(k)) for k in ("top_n", "threshold", "max_lines", "max_rank", "row_px", "rest_px")) and rk["threshold"] <= rk["max_rank"]
+            and isinstance(rk.get("windows"), list) and rk["windows"] and all(pos(w) for w in rk["windows"]) and rk.get("default_window") in rk["windows"]
+            and isinstance(rk.get("map_shown"), bool) and rk.get("default_mode") in (("rk", "tab", "map") if rk["map_shown"] else ("rk", "tab")) and set(rk.get("views", {})) == {"top", "in", "out"}
+            and rk.get("default_view") in rk["views"] and set(rk.get("aria", {})) == {"mode", "groups", "window", "chart"}
+            and all(isinstance(rk.get(k), str) and rk[k] for k in ("label", "map_label", "what", "none", "note", "window_label", "short_history", "new_label", "open", "say"))
+            and isinstance(rk.get("help"), list) and rk["help"]):
+        errors.append("display.sectors.rrg.ranks : top_n, threshold (≤ max_rank), max_lines, max_rank, row_px, rest_px entiers > 0, windows et default_window "
+                      "(dans windows), map_shown (true / false), default_mode (rk, tab, ou map si map_shown), views top / in / out, default_view, aria (mode, groups, window, chart), textes window_label, short_history, new_label, open, say, label, map_label, what, none, note et help attendus")
+    rt = rk.get("table", {})
+    if not (isinstance(rt.get("horizons"), list) and rt["horizons"] and all(isinstance(h.get("label"), str) and h["label"] and pos(h.get("sessions")) and isinstance(h.get("mobile"), bool) and h["sessions"] < load("industries")["output"]["sessions"] for h in rt["horizons"])
+            and pos(rt.get("rows")) and isinstance(rt.get("extreme_pct"), (int, float)) and 0 < rt["extreme_pct"] <= 50
+            and pos(rt.get("recent_sessions")) and rt["recent_sessions"] <= load("display")["sectors"]["actifs"]["nine_window"] and pos(rt.get("recent_min"))
+            and rt.get("default_filter") in ("on", "all") and set(rt.get("filters", {})) == {"on", "all"} and isinstance(rt.get("recent"), list) and len(rt["recent"]) == 2
+            and all(isinstance(rt.get(k), str) and rt[k] for k in ("label", "what", "nine_label", "group_label", "ep_mark", "strong_mark", "more", "less", "open", "detail", "detail_none", "chip_tip", "col_tip", "row_tip", "nine_tip", "none", "no_nine", "note")) and isinstance(rt.get("help"), list) and rt["help"]):
+        errors.append("display.sectors.rrg.ranks.table : horizons (label, 0 < sessions < industries.output.sessions, mobile), rows > 0, extreme_pct entre 0 et 50, recent_sessions (≤ actifs.nine_window), recent_min, default_filter (on / all), filters on / all, recent (2 formes), textes et help attendus")
     ti, ind = load("display")["ti65"], load("industries")
     if not (isinstance(ti["short"], int) and isinstance(ti["long"], int) and 0 < ti["short"] < ti["long"]) or not ti.get("name"):
         errors.append("display.ti65 : name non vide et 0 < short < long (entiers) attendus")
