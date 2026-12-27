@@ -9,6 +9,7 @@ function boot(ls,opts={}){
   // antérieur à la refonte du 27/10/2026 : vue TradingView sur Secteurs, carte ouverte (défauts actuels : Leaders actifs, carte repliée ; test 23)
   if(!('mm.tvnav' in ls))ls['mm.tvnav']=JSON.stringify({lvl:'sec',sec:'all',ind:null});
   if(!('mm.rrgopen' in ls))ls['mm.rrgopen']='1';
+  if(!('mm.rkmode' in ls))ls['mm.rkmode']='map';   // bloc ouvert sur « Rangs » depuis le 26/12/2026 (test 33) : ici, la carte
   const L={},els={},DL={};let fillC='',strokeC='';const R={},Sx={},M={};
   const mkCtx=id=>new Proxy({},{get:(t,k)=>k==='measureText'?()=>({width:10}):
     k==='fillRect'?(x,y,w,h)=>{(R[id]=R[id]||[]).push([fillC,x,y,w,h]);}:
@@ -32,6 +33,7 @@ function boot(ls,opts={}){
   vm.runInContext('MM_CONFIG.sectors.rrg.shown=true;',sb);   // carte retirée de la page le 27/10/2026 (config shown = false) : testée réactivée
   if(!opts.rrgDefault)vm.runInContext('MM_CONFIG.sectors.rrg.default_level="sec";',sb);   // contrôles écrits pour la carte des secteurs ; défaut « ind » depuis le 06/12/2026 : opts.rrgDefault
   if(opts.after)vm.runInContext(opts.after,sb);
+  vm.runInContext('MM_CONFIG.sectors.rrg.ranks.map_shown=true;',sb);   // carte mise de côté le 26/12/2026 : testée réactivée
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
 }

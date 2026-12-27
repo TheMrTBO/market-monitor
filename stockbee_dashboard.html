@@ -559,6 +559,26 @@
   .rrginfo .rrgopen { margin-left: 6px; border: 1px solid color-mix(in srgb, var(--up) 55%, transparent); background: color-mix(in srgb, var(--up) 18%, transparent);
                       color: var(--text); border-radius: 999px; padding: 1px 10px; font-size: 12px; cursor: pointer; }
   .rrgleg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; color: var(--faint); margin-top: 2px; } .rrgleg:empty { display: none; }
+  /* vue « Rangs » du bloc (26/12/2026) : rang TI65 des groupes dans le temps, 1 en haut ; SVG à la taille réelle du bloc */
+  .rkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; }
+  #rkCh svg { display: block; width: 100%; margin-top: 6px; touch-action: pan-y; } #rkCh text { font-size: 11px; font-variant-numeric: tabular-nums; }
+  #rkCh g.rkl { cursor: pointer; } #rkCh svg.hot g.rkl { opacity: .18; } #rkCh svg.hot g.rkl.hi { opacity: 1; } #rkCh g.rkl.hi path { stroke-width: 3.5; } #rkCh g.rkl.lk path { stroke-width: 3; }
+  /* vue « Tableau » du bloc (26/12/2026) : rangs à plusieurs horizons, couleur aux extrêmes seulement */
+  .rkt { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .rkt th, .rkt td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; } .rkt th { padding: 2px 0; font-weight: 400; }
+  .rkt th button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; padding: 4px 8px; cursor: pointer; } .rkt th button.on { color: var(--text); font-weight: 600; }
+  .rkt th button[data-rks] { touch-action: pan-y; user-select: none; -webkit-user-select: none; } .rkt th.dragging { opacity: .45; } .rkt th.dropL { box-shadow: inset 3px 0 0 var(--up); } .rkt th.dropR { box-shadow: inset -3px 0 0 var(--up); }
+  .rkt .rkn { text-align: left; white-space: normal; position: static; } .rkt td.rkn { background: none; }   /* pas de défilement horizontal : colonne non figée */
+  .rkt .rkr { cursor: pointer; } .rkt .rkr:hover, .rkt .rkr.on { background: var(--hover); }
+  .rkt .rk9 button { border: 0; background: none; color: inherit; font: inherit; padding: 2px 0; cursor: pointer; } .rkt .rk9 button:hover { color: var(--up); } .rkt .rk9 .car { font-style: normal; font-size: 15px; line-height: 1; color: var(--muted); }
+  .rkt .rk9 small { color: var(--muted); display: inline-block; min-width: 62px; } .rkt .z, .rkt .rk9 small.z { color: var(--faint); }
+  .rkz { display: inline-block; font-size: 11px; font-weight: 400; padding: 0 6px; margin-left: 4px; border: 1px solid var(--zc); color: var(--zc); border-radius: 999px; white-space: nowrap; }
+  .rkz.z-rev { --zc: var(--zrev); } .rkz.z-both { --zc: var(--up); } .rkz.z-neuf { --zc: var(--warn); }
+  .rkt .rkd td { text-align: left; white-space: normal; padding: 8px 8px 10px; } .rkdh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--muted); font-size: 12px; }
+  .rkps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .rkp { border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; } .rkp small { color: var(--muted); }
+  .rkp:hover, .rkp:focus-visible { border-color: var(--up); outline: none; } .rkp.old { opacity: .55; }
+  .rkt tbody tr:focus-visible { outline: 2px solid color-mix(in srgb, var(--up) 60%, transparent); outline-offset: -2px; }
+  .rkt tr.lk { background: var(--hlbg); } .rkt tr.lk .rkn { font-weight: 700; } .rkt td.pos, .rkt td.neg { font-weight: 700; } .rkt td.rkc { color: var(--muted); }
   .rrgleg i { display: inline-block; border-radius: 50%; background: var(--muted); vertical-align: middle; }
   /* arbre de la carte (secteurs › industries › actions) et tickers mis en avant */
   .rrgbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; }
@@ -1108,6 +1128,8 @@
     #secTable.tv td.dev .dsub { display: block; font-size: 11px; text-align: right; }
     #view-sec .secsort:not([hidden]) { display: flex; }
     #rrgCv { aspect-ratio: 1 / 1; }
+    .rkt .rkm { display: none; } .rkt th button { padding: 4px; } .rkt th, .rkt td { padding-left: 4px; padding-right: 4px; }   /* mobile */
+    .rkt .rk9 small { display: block; min-width: 0; } .rkt .rk9 .car { display: none; } .rkt .rk9 button { text-align: right; padding: 4px 0; } .rkz { margin-left: 0; }
     #rrgTk { width: 100%; margin-left: 0; }
     /* tableau de la carte sur mobile : secteur (zone dessous), Δ courte, Δ longue, volume */
     .rtab .rtz, .rtab .rtf, .rtab .rtt, .rtab .rts { display: none; } .rtab .rtsec { padding-left: 0; }
@@ -1300,13 +1322,17 @@
       </div>
     </div>
     <div class="card secrrg" id="secRrg" hidden>   <!-- remise le 03/11/2026, déplaçable comme les autres blocs -->
-      <div class="rrgtop"><button class="dragh" type="button" data-drag="rrg" aria-label="Déplacer le bloc Carte de rotation (glisser, ou flèches haut et bas)" title="Glisser pour déplacer le bloc (clavier : flèches ↑ ↓)"><svg class="i"><use href="#i-grip"/></svg></button><button class="rrghead" id="rrgHead" type="button" aria-expanded="true"><span class="car">▾</span><b>Carte de rotation</b> <span id="rrgWhat"></span></button></div>
-      <span class="tipbtn" role="button" tabindex="0" data-tip="skpi:rrg" aria-label="Explication : carte de rotation" aria-expanded="false"><svg class="i"><use href="#i-info"/></svg></span>
+      <div class="rrgtop"><button class="dragh" type="button" data-drag="rrg" aria-label="Déplacer le bloc Rotation (glisser, ou flèches haut et bas)" title="Glisser pour déplacer le bloc (clavier : flèches ↑ ↓)"><svg class="i"><use href="#i-grip"/></svg></button><button class="rrghead" id="rrgHead" type="button" aria-expanded="true"><span class="car">▾</span><b>Rotation</b> <span id="rrgWhat"></span></button></div>
+      <span class="tipbtn" role="button" tabindex="0" data-tip="skpi:rrg" aria-label="Explication : rotation" aria-expanded="false"><svg class="i"><use href="#i-info"/></svg></span>
       <div id="rrgBody">
+        <div class="rkbar" id="rkBar"></div>   <!-- Rangs / Tableau (/ Carte) (26/12/2026) -->
+        <div id="rkBox"><div id="rkCh"></div><div class="rrginfo" id="rkInfo"></div></div>
+        <div id="rkTab"></div>
+        <div id="rrgMap">
         <div class="rrgtab" id="rrgTab"></div>
         <div class="rrgbar"><nav class="rrgnav" id="rrgNav" aria-label="Niveau de la carte"></nav></div>   <!-- tickers : barre de recherche en tête de l'onglet (03/11/2026) -->
         <div class="rrgchips" id="rrgChips"></div>
-        <canvas id="rrgCv"></canvas><div class="rrginfo" id="rrgInfo"></div><div class="rrgleg" id="rrgLeg"></div></div>
+        <canvas id="rrgCv"></canvas><div class="rrginfo" id="rrgInfo"></div><div class="rrgleg" id="rrgLeg"></div></div></div>
     </div>
     <div id="secEnd" hidden></div>   <!-- repère de fin : les blocs déplaçables se rangent avant lui -->
   </div>
@@ -3316,7 +3342,7 @@
     if (kind === 'col' && key === 'hi20') return [TV_DEFS.hi20.label, `<p>Écart de la clôture au plus haut des ${AC.high_sessions} dernières séances : « au plus haut » = déjà parti ; un écart plus grand = en repli ou encore en base.</p>`];
     if (kind === 'skpi') return {
       ...Object.fromEntries(Object.entries(rrgNotes).map(([k, v]) => ['rt' + k, v])),   // bulles du tableau « Depuis la veille »
-      rrg: ['Carte de rotation', `<p>Chaque point est un secteur (ou, quand un secteur est filtré, une de ses industries), placé par rapport au <b>marché</b> (toutes les actions retenues, équipondérées) :</p>
+      rrg: rkMode !== 'map' ? [rkMode === 'tab' ? RK.table.label : RK.label, (rkMode === 'tab' ? RK.table.help : RK.help).map(t => `<p>${escH(tpl(t, { ti: TIN, max: RK.max_rank, top: RK.top_n, th: RK.threshold, n: RK.max_lines, s: TI.short, p: RK.table.extreme_pct, w: AC.nine_window, r: RK.table.recent_sessions, k: AC.nine_min, h: AC.nine_share, m: RK.table.recent_min }))}</p>`).join('')] : ['Carte de rotation', `<p>Chaque point est un secteur (ou, quand un secteur est filtré, une de ses industries), placé par rapport au <b>marché</b> (toutes les actions retenues, équipondérées) :</p>
         <ul><li><b>à droite</b> : il fait mieux que le marché (${TIN} de sa force relative au-dessus de 100) ; <b>à gauche</b> : moins bien ;</li>
         <li><b>en haut</b> : cet écart s'améliore depuis ${CFG.sectors.rrg.momentum} séances ; <b>en bas</b> : il se dégrade.</li></ul>
         <p>Les secteurs tournent en général dans le sens des aiguilles d'une montre : <b>${CFG.sectors.rrg.labels.impr}</b> (l'argent commence à arriver) → <b>${CFG.sectors.rrg.labels.lead}</b> → <b>${CFG.sectors.rrg.labels.weak}</b> (l'argent commence à repartir) → <b>${CFG.sectors.rrg.labels.lag}</b>. La <b>traînée</b> (${CFG.sectors.rrg.trail} séances) montre la direction ; la <b>taille</b> du point, le volume en dollars des ${TIC.volume.short} dernières séances par rapport à sa moyenne sur ${TIC.volume.long}, comparé au marché (gros point = plus d'argent échangé que d'habitude).</p>
@@ -3922,7 +3948,7 @@
   // cases et frise restent en tête (point d'ancrage).
   // ordre par défaut = HTML ; Breakouts 9M avant Groupes actifs depuis le 31/10/2026 (seul bloc à l'avance mesurée, audit de l'onglet)
   const SEC_BLK = { now: 'secNow', flow: 'secFlow', bo: 'secBo', map: 'secMapRow', rep: 'secRep', list: 'secSplit', rrg: 'secRrg' }, SEC_DEF = Object.keys(SEC_BLK);   // map : Convergence des 9M ; Leaders actifs dans le Classement (02/11/2026)
-  const SEC_BLK_LBL = { now: 'Ce matin', flow: 'Flux par secteur', act: 'Leaders actifs', bo: 'Breakouts 9M +4 %', map: 'Convergence des 9M', rep: 'Répartition des leaders actifs', list: 'Classement', rrg: 'Carte de rotation' };
+  const SEC_BLK_LBL = { now: 'Ce matin', flow: 'Flux par secteur', act: 'Leaders actifs', bo: 'Breakouts 9M +4 %', map: 'Convergence des 9M', rep: 'Répartition des leaders actifs', list: 'Classement', rrg: 'Rotation' };
   let secOrder = (() => {                              // ordre mémorisé ; un bloc qu'il ne connaît pas (ajouté depuis) reprend sa place par défaut
     const o = [...new Set((store.get('mm.secorder') || '').split(',').filter(k => SEC_BLK[k]))];
     SEC_DEF.forEach((k, i) => { if (o.includes(k)) return; const at = Math.max(-1, ...SEC_DEF.slice(0, i).map(x => o.indexOf(x))); o.splice(at + 1, 0, k); });   // après le plus bas de ceux qui le précèdent
@@ -4948,6 +4974,207 @@
     if (!window.TICKERS) { if (tkLoaded.tickers !== 'absent') tkLoad(() => drawRrg(rrgE)); return { list: [], wait: true }; }
     return { list: syms.map(s => { const r = tkRow(s); return { s, r }; }) };
   }
+  // ------------------------------------------------------------------ vue « Rangs » (26/12/2026, demande de l'utilisateur)
+  // Rang TI65 des groupes de tout le marché (mêmes rangs que le Classement), séance par séance sur W séances ; rang 1 en haut. Rangs
+  // 1 à max_rank à l'échelle, les suivants dans une bande compressée. Vues : top (les top_n du jour), in / out (entrés / sortis du
+  // rang `threshold` sur la fenêtre), max_lines courbes ; groupes de la barre de recherche toujours tracés. Config [sectors.rrg.ranks]
+  const RK = RRG.ranks;
+  const rkModes = [['rk', RK.label], ['tab', RK.table.label]].concat(RK.map_shown ? [['map', RK.map_label]] : []);   // carte mise de côté : map_shown = false
+  let rkMode = rkModes.some(m => m[0] === store.get('mm.rkmode')) ? store.get('mm.rkmode') : RK.default_mode;
+  let rkView = Object.keys(RK.views).includes(store.get('mm.rkview')) ? store.get('mm.rkview') : RK.default_view;
+  let rkWin = RK.windows.includes(+store.get('mm.rkwin')) ? +store.get('mm.rkwin') : RK.default_window;
+  let rkHot = null, rkGeo = null, RKD = null;
+  function rkData() {                                  // { G : groupes classables, ti : [TI65 par séance], rk : [rangs par séance], n : [classés] }
+    if (RKD && RKD.src === IND) return RKD;
+    const G = IND.industries.filter(x => x.n >= TIC.min_members), N = IND.dates.length, ti = G.map(x => x.c.map((_, e) => secScore(x.c, e)));
+    const rk = G.map(() => new Array(N).fill(null)), n = new Array(N).fill(0);
+    for (let e = 0; e < N; e++) {
+      const o = G.map((_, i) => i).filter(i => ti[i][e] != null).sort((a, b) => ti[b][e] - ti[a][e]);
+      o.forEach((i, p) => { rk[i][e] = p + 1; }); n[e] = o.length;
+    }
+    return (RKD = { src: IND, G, ti, rk, n });
+  }
+  function rkPick(D, e, a) {                           // { rows : [{ i, k, r0, r1, lk }], all : groupes de la vue avant la limite }
+    const T = RK.threshold, L = D.G.map((x, i) => ({ i, k: x.k, r0: D.rk[i][a], r1: D.rk[i][e] })).filter(o => o.r1 != null), both = L.filter(o => o.r0 != null);
+    const V = rkView === 'in' ? both.filter(o => o.r1 <= T && o.r0 > T).sort((p, q) => (q.r0 - q.r1) - (p.r0 - p.r1) || p.r1 - q.r1)
+      : rkView === 'out' ? both.filter(o => o.r1 > T && o.r0 <= T).sort((p, q) => (q.r1 - q.r0) - (p.r1 - p.r0) || p.r1 - q.r1)
+      : L.filter(o => o.r1 <= RK.top_n).sort((p, q) => p.r1 - q.r1);
+    const LK = linkKeys(), rows = V.slice(0, RK.max_lines);
+    if (LK) L.forEach(o => { if (LK.keys.has('i:' + o.k)) { o.lk = true; if (!rows.includes(o)) rows.push(o); } });
+    return { rows, all: V.length };
+  }
+  const rkSpread = (ys, gap, lo, hi) => {              // étiquettes sans chevauchement : poussées vers le bas, puis remontées si elles dépassent
+    const o = ys.map((y, i) => [y, i]).sort((a, b) => a[0] - b[0]);
+    o.forEach((p, j) => { p[0] = Math.max(p[0], j ? o[j - 1][0] + gap : lo); });
+    for (let j = o.length - 1; j >= 0; j--) o[j][0] = Math.min(o[j][0], j === o.length - 1 ? hi : o[j + 1][0] - gap);
+    const out = []; o.forEach(p => { out[p[1]] = p[0]; }); return out;
+  };
+  function drawRanks(e) {
+    const D = rkData(), a = Math.max(0, e - rkWin), seg = (at, cur, L, lab) => `<span class="seg sm" role="group" aria-label="${escA(lab)}">` +
+      L.map(([k, l]) => `<button type="button" data-${at}="${k}" aria-pressed="${k === cur}"${k === cur ? ' class="on"' : ''}>${escH(l)}</button>`).join('') + '</span>';
+    $('rkBar').innerHTML = seg('rkmode', rkMode, rkModes, RK.aria.mode) + (rkMode !== 'rk' ? '' :
+      seg('rkview', rkView, ['top', 'in', 'out'].map(k => [k, tpl(RK.views[k], { n: RK.top_n, th: RK.threshold })]), RK.aria.groups) +
+      seg('rkwin', rkWin, RK.windows.map(w => [w, tpl(RK.window_label, { n: w })]), RK.aria.window));
+    $('rkBox').hidden = rkMode !== 'rk'; $('rrgMap').hidden = rkMode !== 'map'; $('rkTab').hidden = rkMode !== 'tab';
+    if (rkMode === 'tab') { drawRkTab(D, e); return; } if (rkMode !== 'rk') return;
+    const box = $('rkCh'), W = box.clientWidth; if (!W) return;
+    const P = rkPick(D, e, a), M = RK.max_rank, nMax = Math.max(M + 1, ...D.n.slice(a, e + 1)), small = W < 560;
+    if (!P.rows.length || e === a) { box.innerHTML = ''; rkGeo = null; $('rkInfo').textContent = D.n[e] ? RK.none : RK.short_history; return; }
+    const step = RK.row_px, T0 = 10, YM = T0 + (M - 1) * step, B0 = YM + 14, B1 = B0 + RK.rest_px, H = B1 + 24, L0 = small ? 52 : 62, R0 = W - (small ? 152 : 290);
+    const X = j => L0 + (j - a) / (e - a) * (R0 - L0), Y = r => r <= M ? T0 + (r - 1) * step : B0 + (r - M) / (nMax - M) * (B1 - B0);
+    const S = repSeries(), cm = repColors({ colors: S ? S.colors : new Map() }, P.rows.map(o => 'i:' + o.k)), seen = new Set();
+    P.rows.forEach(o => { const c = cm.get('i:' + o.k); o.c = seen.has(c) ? 'var(--text)' : c; seen.add(c); });   // plus de courbes que de couleurs : trait clair
+    const ln = (x1, x2, y1, y2, st, x = '') => `<line x1="${x1.toFixed(1)}" x2="${x2.toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${st}"${x}/>`;
+    const tx = (x, y, t, fill, an = 'start', x2 = '') => `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" fill="${fill}" text-anchor="${an}"${x2}>${t}</text>`;
+    let bg = `<rect x="${L0}" y="${B0 - 5}" width="${R0 - L0}" height="${B1 - B0 + 10}" fill="var(--panel2)"/>` + tx(22, B1, nMax, 'var(--faint)', 'end');
+    for (let r = 10; r <= M; r += 10) bg += ln(L0, R0, Y(r), Y(r), r === RK.threshold ? 'var(--muted)' : 'var(--grid)', r === RK.threshold ? ' stroke-dasharray="4 4"' : '');
+    [1].concat(Array.from({ length: Math.floor(M / 10) }, (_, i) => 10 * (i + 1))).forEach(r => { bg += tx(22, Y(r), r, 'var(--faint)', 'end'); });
+    const every = Math.max(1, Math.ceil((e - a) / Math.max(1, Math.floor((R0 - L0) / 62))));
+    for (let j = e; j >= a; j -= every) bg += ln(X(j), X(j), T0 - 4, B1 + 5, 'var(--grid)') + tx(X(j), H - 8, escH(fmtDate(IND.dates[j], { day: 'numeric', month: 'short' })), 'var(--muted)', 'middle');
+    const ly = rkSpread(P.rows.map(o => Y(o.r1)), 12.5, T0, B1), sy = rkSpread(P.rows.map(o => Y(o.r0 || o.r1)), 12.5, T0, B1), cut = small ? 11 : 34;
+    const nm = k => k.length > cut ? k.slice(0, cut - 1).trimEnd() + '…' : k;
+    const lines = P.rows.map((o, q) => {
+      let d = '', pen = false; for (let j = a; j <= e; j++) { const r = D.rk[o.i][j]; if (r == null) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(r).toFixed(1); pen = true; }
+      const dl = o.r0 == null ? '' : o.r0 - o.r1, dt = dl === '' ? escH(RK.new_label) : dl > 0 ? '▲' + dl : dl < 0 ? '▼' + -dl : '=';
+      return `<g class="rkl${o.lk ? ' lk' : ''}${rkHot === o.k ? ' hi' : ''}" data-rk="${escA(o.k)}"><path d="${d}" fill="none" stroke="${o.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
+        `<circle cx="${X(e).toFixed(1)}" cy="${Y(o.r1).toFixed(1)}" r="3.5" fill="${o.c}"/>${o.r0 != null ? tx(L0 - 6, sy[q], o.r0, o.c, 'end') : ''}` +
+        ln(X(e) + 5, X(e) + 12, Y(o.r1), ly[q], o.c, ' stroke-opacity=".6"') +
+        `<rect x="${X(e) + 12}" y="${ly[q] - 6}" width="${W - X(e) - 12}" height="12.5" fill="transparent"/>` +
+        `<text x="${(X(e) + 15).toFixed(1)}" y="${(ly[q] + 4).toFixed(1)}" fill="var(--text)"${o.lk ? ' font-weight="700"' : ''}><title>${escH(o.k)}</title><tspan font-weight="700">${o.r1}</tspan> ${escH(nm(o.k))} <tspan fill="${dl > 0 ? 'var(--up)' : dl < 0 ? 'var(--down)' : 'var(--muted)'}">${dt}</tspan></text></g>`;
+    }).join('');
+    if (!P.rows.some(o => o.k === rkHot)) rkHot = null;
+    rkGeo = { D, P, a, e, X, Y, ly, L0, R0 };
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" class="${rkHot ? 'hot' : ''}" role="img" aria-label="${escA(tpl(RK.aria.chart, { ti: TIN, n: e - a }))}">${bg}<line id="rkX" x1="-9" x2="-9" y1="${T0 - 4}" y2="${B1 + 5}" stroke="var(--muted)"/>${lines}</svg>`;
+    rkSay(e);
+  }
+  // vue « Tableau » (26/12/2026, recentrée sur les 9M le 27/12/2026, demandes de l'utilisateur) : une ligne par groupe classé, ses titres en
+  // 9M (dont récents), sa zone de la Convergence, son rang TI65 et ses rangs de performance ([sectors.rrg.ranks.table]) ; filtre « 9M
+  // actifs » ; en-tête = tri (2e toucher : sens inverse) ; ligne = ses actions dans le Classement ; case 9M = ses titres en 9M (Copier, fenêtre graphique)
+  const RT = RK.table, RT_COLS = ['n9', 'ti'].concat(RT.horizons.map((_, i) => 'h' + i));
+  let rtSort = (() => { const [k, d] = (store.get('mm.rktsort') || '').split(':'); return RT_COLS.includes(k) && (d === '1' || d === '-1') ? { k, dir: +d } : { k: 'n9', dir: -1 }; })(), rtAll = false;
+  let rtCols = loadCols('mm.rktcols', RT_COLS), rtDrag = null, rtMoved = false;   // ordre des colonnes (27/12/2026) : glisser un en-tête, ou ← → au clavier
+  let rtFilt = Object.keys(RT.filters).includes(store.get('mm.rkfilt')) ? store.get('mm.rkfilt') : RT.default_filter, rtSel = null, rtSyms = [];
+  function rkNine(e) {                                 // Map groupe → [{ s, ks, q }] : titres en 9M sur nine_window séances, séances et repères ; null sans historique
+    const NI = IND.nine && Array.isArray(IND.nine.days) ? IND.nine : null; if (!NI || e < NI.start) return null;
+    const out = new Map();
+    for (let k = Math.max(NI.start, e - AC.nine_window + 1); k <= e; k++) (NI.days[k - NI.start] || []).forEach(([s, ii, q]) => {
+      const I = IND.industries[ii]; if (!I) return;
+      const L = out.get(I.k) || out.set(I.k, []).get(I.k), o = L.find(x => x.s === s); if (o) { o.ks.push(k); o.q |= q; } else L.push({ s, ks: [k], q: q | 0 }); });
+    return out;
+  }
+  function rkRows(D, e) {                              // [{ k, n, t, n9, r9, on, z, ti, h0… }] : rang 1 = le meilleur ; null sans recul suffisant
+    const N9 = rkNine(e), Z = N9 ? mapAt(e) : null, ZN = { rev: MP.zones.reveil, both: MP.zones.lasting, neuf: MP.board.neuf_label };
+    const R = D.G.map((x, i) => {
+      const t = N9 ? N9.get(x.k) || [] : null, n9 = t ? t.length : null, r9 = t ? t.filter(o => o.ks[o.ks.length - 1] > e - RT.recent_sessions).length : null, o = Z ? Z.by.get('i:' + x.k) : null;
+      return { k: x.k, n: x.n, c: x.c, ti: D.rk[i][e], t, n9, r9, on: !!t && !!nineLvl({ n: n9, share: x.n ? 100 * n9 / x.n : 0 }) && r9 >= RT.recent_min, z: o && ZN[o.cl] ? o.cl : null, zn: o ? ZN[o.cl] : null };
+    }).filter(r => r.ti != null);
+    RT.horizons.forEach((h, q) => {
+      const p = r => e >= h.sessions && r.c[e] && r.c[e - h.sessions] ? r.c[e] / r.c[e - h.sessions] : null;
+      R.map(r => [r, p(r)]).filter(o => o[1] != null).sort((a, b) => b[1] - a[1]).forEach((o, i) => { o[0]['h' + q] = i + 1; });
+    });
+    R.nine = !!N9; return R;
+  }
+  function rkDetail(r, e, cols) {                      // sous la ligne : titres du groupe en 9M, par capitalisation décroissante
+    const T = window.TICKERS, ci = T ? T.cols.indexOf('cap') : -1, cap = s => { const x = T && tkLookup(s); return x ? x[ci] || 0 : 0; };
+    if (!T && !tkLoaded.tickers) tkLoad(renderSecKpis);
+    const L = (r.t || []).slice().sort((a, b) => cap(b.s) - cap(a.s) || (a.s < b.s ? -1 : 1)), ds = k => fmtDate(IND.dates[k], { day: 'numeric', month: 'short' }); rtSyms = L.map(o => o.s);
+    const chip = o => { const l = o.ks[o.ks.length - 1];
+      return `<span class="rkp${l > e - RT.recent_sessions ? '' : ' old'}" role="button" tabindex="0" data-pop="${escA(o.s)}" data-popd="${escA(IND.dates[l])}" title="${escA(tpl(RT.chip_tip, { s: o.s, d: o.ks.map(ds).join(', ') }))}"><b>${escH(o.s)}</b>${o.q & 4 ? ' ' + escH(RT.ep_mark) : ''}${o.q & 1 ? ' ' + escH(RT.strong_mark) : ''} <small>${escH(ds(l))}${o.ks.length > 1 ? ' · ' + o.ks.length + '×' : ''}</small></span>`; };
+    return `<tr class="rkd"><td colspan="${cols}"><div class="rkdh"><span>${escH(L.length ? tpl(RT.detail, { n: L.length, w: AC.nine_window, r: RT.recent_sessions }) : r.t ? tpl(RT.detail_none, { w: AC.nine_window }) : RT.no_nine)}</span>` +
+      (L.length ? `<button type="button" class="copybtn" data-rkcopy="1"><svg class="i"><use href="#i-copy"/></svg><span>Copier</span></button>` : '') +
+      `<button type="button" class="copybtn" data-rkopen="${escA(r.k)}">${escH(RT.open)}</button></div><div class="rkps">${L.map(chip).join('')}</div></td></tr>`;
+  }
+  function drawRkTab(D, e) {
+    const R = rkRows(D, e), { k, dir } = rtSort, LK = linkKeys(), N = R.length, X = Math.max(1, Math.round(N * RT.extreme_pct / 100));
+    if (!N) { $('rkTab').innerHTML = `<div class="rrginfo">${escH(RK.short_history)}</div>`; return; }
+    R.sort((a, b) => (a[k] == null) - (b[k] == null) || (a[k] - b[k]) * dir || (k === 'n9' ? (a.r9 - b.r9) * dir : 0) || a.ti - b.ti);
+    const on = R.nine && rtFilt === 'on', isLk = r => !!LK && LK.keys.has('i:' + r.k), nOn = R.filter(r => r.on).length;
+    const V = on ? R.filter(r => r.on || isLk(r) || r.k === rtSel) : rtAll ? R : R.filter((r, i) => i < RT.rows || isLk(r) || r.k === rtSel);   // recherche et ligne ouverte : toujours là
+    const mob = c => c[0] === 'h' && !RT.horizons[+c.slice(1)].mobile ? ' rkm' : '';
+    const lab = c => c === 'n9' ? tpl(RT.nine_label, { w: AC.nine_window }) : c === 'ti' ? TIN : RT.horizons[+c.slice(1)].label;
+    const th = c => `<th class="${mob(c).trim()}" aria-sort="${k !== c ? 'none' : dir > 0 ? 'ascending' : 'descending'}"><button type="button" data-rks="${c}" class="${k === c ? 'on' : ''}" title="${escA(RT.col_tip)}">${escH(lab(c))}${k === c ? (dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
+    const td = (r, c) => { const v = r[c]; if (v == null) return `<td class="rkc${mob(c)}">—</td>`;
+      if (c === 'n9') return `<td class="rk9">${v ? `<button type="button" data-rk9="${escA(r.k)}" aria-expanded="${r.k === rtSel}" title="${escA(RT.nine_tip)}"><b>${v}</b>/${r.n} <small${r.r9 ? '' : ' class="z"'}>${r.r9} ${escH(RT.recent[r.r9 > 1 ? 1 : 0])}</small> <i class="car">${r.k === rtSel ? '▾' : '▸'}</i></button>` : `<span class="z">0/${r.n}</span>`}</td>`;
+      return `<td class="${(v <= X ? 'pos' : v > N - X ? 'neg' : '') + mob(c)}">${v}</td>`; };
+    const seg = R.nine ? `<span class="seg sm" role="group" aria-label="${escA(RK.aria.groups)}">${['on', 'all'].map(f => `<button type="button" data-rkf="${f}" aria-pressed="${rtFilt === f}"${rtFilt === f ? ' class="on"' : ''}>${escH(tpl(RT.filters[f], { n: f === 'on' ? nOn : N }))}</button>`).join('')}</span>` : `<span class="note">${escH(RT.no_nine)}</span>`;
+    const cols = RT_COLS.length + 1; rtSyms = [];
+    $('rkTab').innerHTML = `<div class="rkbar">${seg}</div>` + (V.length ? `<table class="rkt"><thead><tr><th class="rkn"><button type="button" tabindex="-1" disabled>${escH(RT.group_label)}</button></th>${rtCols.map(th).join('')}</tr></thead><tbody>` +
+      V.map(r => `<tr class="rkr${isLk(r) ? ' lk' : ''}${r.k === rtSel ? ' on' : ''}" role="button" tabindex="0" title="${escA(RT.row_tip)}" data-rko="${escA(r.k)}"><td class="rkn">${escH(r.k)}${r.z ? ` <span class="rkz z-${r.z}">${escH(r.zn)}</span>` : ''}</td>${rtCols.map(c => td(r, c)).join('')}</tr>${r.k === rtSel ? rkDetail(r, e, cols) : ''}`).join('') + '</tbody></table>' : `<div class="note">${escH(RT.none)}</div>`) +
+      `<div class="rrginfo">${!on && N > RT.rows ? `<button type="button" class="rrgopen" style="margin-left:0" data-rka="1">${escH(rtAll ? RT.less : tpl(RT.more, { n: N }))}</button> · ` : ''}${escH(tpl(RT.note, { n: N, x: X }))}</div>`;
+  }
+  function rkTabAct(t) {                               // toucher (ou Entrée) dans le tableau ; vrai si traité
+    const q = s => t.closest(s), p = q('[data-pop]'), o = q('[data-rkopen]'), cp = q('[data-rkcopy]'), s = q('[data-rks]'), a = q('[data-rka]'), f = q('[data-rkf]'), n9 = q('[data-rk9]'), r = q('[data-rko]');
+    if (p) openPop(p.dataset.pop, p.dataset.popd, rtSyms.slice());
+    else if (o) goInd(o.dataset.rkopen);
+    else if (cp) copyTickers(cp, rtSyms);
+    else if (s) { const c = s.dataset.rks; rtSort = { k: c, dir: rtSort.k === c ? -rtSort.dir : c === 'n9' ? -1 : 1 }; store.set('mm.rktsort', rtSort.k + ':' + rtSort.dir); drawRrg(rrgE); }
+    else if (a) { rtAll = !rtAll; drawRrg(rrgE); }
+    else if (f) { rtFilt = f.dataset.rkf; rtSel = null; store.set('mm.rkfilt', rtFilt); drawRrg(rrgE); }
+    else if (n9) { rtSel = rtSel === n9.dataset.rk9 ? null : n9.dataset.rk9; drawRrg(rrgE); }
+    else if (r) goInd(r.dataset.rko);                  // ligne : les actions du groupe dans le Classement (27/12/2026, demande de l'utilisateur)
+    else return false;
+    return true;
+  }
+  $('rkTab').addEventListener('click', ev => { if (rtMoved) { rtMoved = false; return; } rkTabAct(ev.target); });
+  // déplacement des colonnes (27/12/2026, demande de l'utilisateur) : même geste que le Classement, en événements pointeur pour marcher
+  // aussi au doigt ; « Groupe » reste à gauche ; sous 6 px de mouvement, c'est un clic (tri)
+  function rtMove(c, to, after) {
+    if (c === to) return false; const o = rtCols.filter(x => x !== c), i = o.indexOf(to); if (i < 0) return false;
+    o.splice(i + (after ? 1 : 0), 0, c); if (o.join() === rtCols.join()) return false;
+    rtCols = o; store.set('mm.rktcols', JSON.stringify(o)); drawRrg(rrgE); return true;
+  }
+  const rtHeads = () => [...$('rkTab').querySelectorAll('[data-rks]')].map(b => ({ c: b.dataset.rks, th: b.closest('th') })).filter(h => h.th.getBoundingClientRect().width);
+  const rtClear = () => rtHeads().forEach(h => h.th.classList.remove('dragging', 'dropL', 'dropR'));
+  $('rkTab').addEventListener('pointerdown', ev => { rtMoved = false; const b = ev.target.closest('[data-rks]'); if (b && !(ev.button > 0)) rtDrag = { c: b.dataset.rks, x: ev.clientX, on: false, to: null, after: false }; });
+  document.addEventListener('pointermove', ev => {
+    const d = rtDrag; if (!d || (!d.on && Math.abs(ev.clientX - d.x) < 6)) return;
+    d.on = true; rtClear(); const H = rtHeads(); if (!H.length) return;
+    const h = H.find(q => ev.clientX < q.th.getBoundingClientRect().right) || H[H.length - 1], q = h.th.getBoundingClientRect();
+    d.to = h.c; d.after = ev.clientX > q.left + q.width / 2;
+    const me = H.find(x => x.c === d.c); if (me) me.th.classList.add('dragging'); if (h.c !== d.c) h.th.classList.add(d.after ? 'dropR' : 'dropL');
+  });
+  document.addEventListener('pointerup', () => { const d = rtDrag; rtDrag = null; if (!d || !d.on) return; rtClear(); rtMoved = true; setTimeout(() => { rtMoved = false; }, 0); if (d.to) rtMove(d.c, d.to, d.after); });
+  document.addEventListener('pointercancel', () => { if (rtDrag) { rtDrag = null; rtClear(); } });
+  $('rkTab').addEventListener('keydown', ev => {
+    const b = ev.target.closest('[data-rks]'), st = ev.key === 'ArrowLeft' ? -1 : ev.key === 'ArrowRight' ? 1 : 0;
+    if (b && st) { ev.preventDefault(); ev.stopPropagation(); const c = b.dataset.rks, H = rtHeads().map(h => h.c), to = H[H.indexOf(c) + st];
+      if (to && rtMove(c, to, st > 0)) { const n = $('rkTab').querySelector(`[data-rks="${c}"]`); if (n) n.focus(); } return; }
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest('[data-pop],[data-rko]') && !ev.target.closest('button')) { ev.preventDefault(); rkTabAct(ev.target); } });
+  function rkSay(j) {                                  // ligne sous le graphique : groupe en avant (rang, TI65 à la séance j), sinon le résumé
+    const g = rkGeo; if (!g) return; const o = g.P.rows.find(x => x.k === rkHot), v = o ? g.D.ti[o.i][j] : null, lim = Math.min(RK.max_lines, g.P.all);
+    $('rkInfo').innerHTML = o ? `<b>${escH(o.k)}</b> · ${escH(fmtDate(IND.dates[j], { day: 'numeric', month: 'short' }))}  · ${escH(tpl(RK.say, { r: g.D.rk[o.i][j] ?? '—', n: g.D.n[j], ti: TIN, v: v == null ? '—' : nf(v, 3), w: g.e - g.a, r0: o.r0 ?? '—' }))}` +
+      ` <button type="button" class="rrgopen" data-rkopen="1">${escH(RK.open)}</button>` : escH(tpl(RK.note, { n: lim, all: g.P.all, tot: g.D.n[g.e], max: RK.max_rank }));
+  }
+  function rkAt(ev) {                                  // { k, j } : courbe (ou nom) la plus proche du pointeur et sa séance
+    const g = rkGeo, svg = $('rkCh').querySelector('svg'); if (!g || !svg) return null;
+    const r = svg.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, lab = x > g.R0 + 8, u = (x - g.L0) / (g.R0 - g.L0) * (g.e - g.a);
+    const j = lab ? g.e : g.a + Math.max(0, Math.min(g.e - g.a, Math.round(u)));
+    let k = null, bd = lab ? 9 : 22; g.P.rows.forEach((o, q) => {
+      const at = i => g.D.rk[o.i][i] == null ? null : g.Y(g.D.rk[o.i][i]);   // hauteur de la courbe sous le pointeur (entre deux séances)
+      const f = Math.max(0, Math.min(g.e - g.a, u)), i0 = g.a + Math.floor(f), i1 = Math.min(g.e, i0 + 1), y0 = at(i0), y1 = at(i1);
+      const h = lab ? g.ly[q] : y0 == null || y1 == null ? at(j) : y0 + (y1 - y0) * (f - Math.floor(f)); if (h == null) return;
+      const d = Math.abs(h - y); if (d < bd) { bd = d; k = o.k; } });
+    return { k, j };
+  }
+  function rkHi(k, j) {                                // mise en avant sans redessiner
+    const svg = $('rkCh').querySelector('svg'), g = rkGeo; if (!svg || !g) return; rkHot = k; svg.classList.toggle('hot', !!k);
+    svg.querySelectorAll('g.rkl').forEach(n => n.classList.toggle('hi', n.dataset.rk === k));
+    const l = svg.querySelector('#rkX'), x = j == null ? -9 : g.X(j).toFixed(1); if (l) { l.setAttribute('x1', x); l.setAttribute('x2', x); }
+    rkSay(j == null ? g.e : j);
+  }
+  const rkOpen = () => { const k = rkHot; if (!k) return; rkHot = null; rrgOpenPoint({ lvl: 'ind', k }); };
+  $('rkBar').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.rkmode) { rkMode = d.rkmode; store.set('mm.rkmode', rkMode); } else if (d.rkview) { rkView = d.rkview; store.set('mm.rkview', rkView); }
+    else if (d.rkwin) { rkWin = +d.rkwin; store.set('mm.rkwin', d.rkwin); } else return;
+    rkHot = null; drawRrg(rrgE);
+  });
+  $('rkCh').addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse') return; const p = rkAt(ev); if (p) rkHi(p.k, p.j); });
+  $('rkCh').addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') rkHi(null, null); });
+  $('rkCh').addEventListener('click', ev => {          // souris : la courbe est déjà en avant, le clic l'ouvre ; doigt : 1er toucher = détail, 2e = ouvrir
+    const p = rkAt(ev); if (!p) return; if (p.k && p.k === rkHot) rkOpen(); else rkHi(p.k, p.k ? p.j : null);
+  });
+  $('rkInfo').addEventListener('click', ev => { if (ev.target.closest('[data-rkopen]')) rkOpen(); });
   function drawRrg(e) {
     const card = $('secRrg'), D = secView === 'tv' && RRG.shown ? rrgData() : null; if (!card) return;   // retirée de la page le 27/10/2026 (config shown)
     card.hidden = !D; if (!D) return;
@@ -4960,8 +5187,10 @@
     const indRec = lvl === 'stk' ? IND.industries.find(x => x.k === tvNav.ind) : null, secK = lvl === 'stk' ? (indRec ? indRec.sec : tvNav.sec) : tvNav.sec;
     const stkItems = lvl === 'stk' ? rrgStocks(D, tvNav.ind) : null;
     const items = lvl === 'stk' ? stkItems || [] : allInd ? D.ind : showInd ? D.ind.filter(x => x.sec === tvNav.sec) : D.sec;
-    $('rrgWhat').textContent = `· ${lvl === 'stk' ? 'actions · ' + tvNav.ind : allInd ? 'groupes · tout le marché' : showInd ? 'groupes · ' + tvSecLabel(tvNav.sec) : 'secteurs'} · relatif au marché · ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })}` + (D.approx ? ' · marché approché' : '');
+    if (rkMode !== 'map') $('rrgWhat').textContent = `· ${tpl(rkMode === 'tab' ? RK.table.what : RK.what, { ti: TIN })} · ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })}`;
+    else $('rrgWhat').textContent = `· ${lvl === 'stk' ? 'actions · ' + tvNav.ind : allInd ? 'groupes · tout le marché' : showInd ? 'groupes · ' + tvSecLabel(tvNav.sec) : 'secteurs'} · relatif au marché · ${fmtDate(IND.dates[e], { day: 'numeric', month: 'short' })}` + (D.approx ? ' · marché approché' : '');
     if (!rrgOpen) return;
+    drawRanks(e); if (rkMode !== 'map') return;
     const top = lvl === 'sec' || allInd, cur = allInd ? 'all' : lvl;   // niveau du haut : Secteurs ou Groupes (tout le marché)
     const crumbs = top ? [['sec', 'Secteurs'], ['all', 'Groupes']] : [['sec', 'Secteurs']].concat([['ind', tvSecLabel(secK)]], lvl === 'stk' ? [['stk', tvNav.ind]] : []);
     $('rrgNav').innerHTML = (!top ? `<button class="back" data-up="${lvl === 'stk' ? 'ind' : 'sec'}" aria-label="Niveau précédent" title="Niveau précédent">‹</button>` : '') +

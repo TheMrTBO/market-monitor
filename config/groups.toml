@@ -18,10 +18,10 @@
 # « IA » = marketing produit ; un seul groupe par action ; corrélation 2026 : 0,34 contre 0,19 avec Travel Services) ;
 # TNL → Resorts & Casinos (multipropriété comme HGV et VAC, confirmé chaque année 2021-2026) ; PRSU → Leisure (attractions,
 # lodges de parcs nationaux). CAAP (aéroports, Argentine) reste en Travel Services faute de groupe d'accueil.
-# 13/12/2026 (demande de l'utilisateur) : groupe « Sécurité post-quantique » créé (puces, chiffrement et aléa quantique contre
+# 13/12/2026 (demande de l'utilisateur) : groupe « Sécurité post-quantique » créé (fusionné dans Quantique le 27/12/2026 ; puces, chiffrement et aléa quantique contre
 # le déchiffrement quantique) : LAES (sortie de Semis mobile / RF), ARQQ, BTQ, QNC. Choix par activité ; en Bourse, LAES suit
 # surtout le panier quantique (corrélation hors S&P 0,55-0,64 avec IONQ/RGTI/QBTS, 0,07 avec PANW, 09/2025-10/2026).
-# Le thème « Quantique » de themes.toml reste inchangé.
+# Le thème « Quantique » de themes.toml restait inchangé ; QNC y est ajouté le 27/12/2026.
 # 23/12/2026 (demande de l'utilisateur) : CMPS → Biotechnology, IQMX → Quantique : ADR choisis (config/industries.toml [universe] adrs).
 # Même jour (demande de l'utilisateur) : groupes « Internet chinois » (12 ADR) et « VE chinois » (3 ADR), pas de groupe « Chine » unique :
 # corrélation moyenne entre titres, hors S&P 500, 09/2025-10/2026 : 0,35 et 0,49, contre 0,17 pour 50 ADR chinois. À part des groupes
@@ -50,6 +50,9 @@
 # 27/12/2026 (demande de l'utilisateur) : FFIV (F5, livraison d'applications et sécurité web) de Software - Infrastructure → Cybersécurité.
 # Corrélation hors S&P 500, 09/2025-10/2026 : 0,37 avec Cybersécurité, 0,30 avec Software - Infrastructure. LSCC, CSCO, IBM, QNT restent dans leur
 # groupe : liés à la sécurité post-quantique par une nouvelle du 03/12/2026, pas par leur activité principale.
+# Même jour (demande de l'utilisateur) : groupe « Sécurité post-quantique » (créé le 13/12/2026) fusionné dans Quantique : LAES, ARQQ, BTQ, QNC.
+# 3 actions retenues sur 4, 1er au TI65 sur ce seul effectif ; corrélation moyenne entre titres, hors marché, 63 séances : 0,50 entre eux,
+# 0,50 avec Quantique, 0,14 avec Cybersécurité. QNC : 0,47 avec le groupe Quantique (le plus proche), 0,23 avec Cybersécurité.
 
 [auto]
 min_share_pct = 20         # règle 2 : groupe le plus fréquent parmi les actions validées de l'industrie TradingView, s'il en a au moins cette part
@@ -64,10 +67,6 @@ refresh_days = 365         # description relue au-delà
 
 # Règles du groupe provisoire (ordre = priorité) : group = groupe de [groups], words = expressions cherchées dans la description
 # (sans casse, regex Python).
-
-[[auto.rule]]
-group = "Sécurité post-quantique"   # avant « Quantique » : la première règle qui correspond l'emporte
-words = 'post-quantum|quantum-safe|quantum-resistant|quantum random'
 
 [[auto.rule]]
 group = "Quantique"
@@ -325,7 +324,7 @@ words = 'dry bulk|drybulk'
 "Production d'énergie sur site (turbines, piles)" = ["BE", "BLDP", "BW", "EROC", "FCEL", "GNRC", "HYLN", "INIO", "PLUG", "PSIX"]
 "Publishing" = ["NYT", "SCHL", "TDAY", "WLY"]
 "Pétroliers (tankers)" = ["ASC", "CMBT", "DHT", "ECO", "FRO", "HAFN", "INSW", "NAT", "SFL", "STNG", "TEN", "TK", "TNK", "TRMD"]
-"Quantique" = ["HQ", "INFQ", "IONQ", "IQMX", "PSQL", "QBTS", "QNT", "QUBT", "RGTI", "XNDU"]
+"Quantique" = ["ARQQ", "BTQ", "HQ", "INFQ", "IONQ", "IQMX", "LAES", "PSQL", "QBTS", "QNC", "QNT", "QUBT", "RGTI", "XNDU"]
 "Railroads" = ["CNI", "CP", "CSX", "GBX", "NSC", "TRN", "UNP", "WAB"]
 "Real Estate - Development" = ["FOR", "FPH", "HHH", "JOE", "SKYH"]
 "Real Estate Services" = ["AGNT", "CBRE", "CIGI", "COMP", "CSGP", "CWK", "FRPH", "FSV", "JLL", "MMI", "NMRK", "OPEN", "REAX", "RMR", "SWRD"]
@@ -349,7 +348,6 @@ words = 'dry bulk|drybulk'
 "Santé animale" = ["ELAN", "IDXX", "NEOG", "PAHC", "ZTS"]
 "Santé numérique" = ["BTSG", "CARL", "CERT", "CTEV", "DOCS", "EVH", "GDRX", "HIMS", "HNGE", "HQY", "HSTM", "HTFL", "NRC", "OMCL", "OMDA", "PHR", "PRVA", "SDGR", "SOPH", "TDOC", "VEEV", "WAY"]
 "Scientific & Technical Instruments" = ["ESE", "FTV", "ITRI", "ITRN", "KEYS", "MLAB", "NOVT", "ST", "TDY", "TRMB", "VNT", "VPG"]
-"Sécurité post-quantique" = ["ARQQ", "BTQ", "LAES", "QNC"]
 "Security & Protection Services" = ["ADT", "ALLE", "ARLO", "AXON", "BCO", "BRC", "CXW", "EVLV", "GEO", "MG", "MSA", "NSSC"]
 "Semis analogiques / puissance" = ["ADI", "ALGM", "AOSL", "DIOD", "INDI", "MCHP", "MPWR", "NVEC", "NVTS", "NXPI", "ON", "POWI", "TXN", "WOLF"]
 "Semis IA / calcul" = ["AMD", "AVGO", "CBRS", "INTC", "MRVL", "NVDA", "RMBS"]

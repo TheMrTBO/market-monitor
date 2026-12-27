@@ -31,6 +31,7 @@ function boot(ls,opts={}){
   if(opts.tiles!==false)vm.runInContext('MM_CONFIG.sectors.kpis.tiles=["sec","ind","rot","rr","stk","th"];',sb);
   if(!opts.rrgDefault)vm.runInContext('MM_CONFIG.sectors.rrg.default_level="sec";',sb);   // contrôles écrits pour la carte des secteurs ; défaut « ind » depuis le 06/12/2026 : opts.rrgDefault
   if(opts.after)vm.runInContext(opts.after,sb);
+  vm.runInContext('MM_CONFIG.sectors.rrg.ranks.map_shown=true;',sb);   // carte mise de côté le 26/12/2026 : testée réactivée
   vm.runInContext(main,sb);
   return {L,els,DL,R,Sx,M,sb,$,document};
 }
@@ -212,7 +213,7 @@ ok('bulles d\'aide : groupes actifs, thèmes chauds, Leaders actifs',/Neuf/.test
 
 // --- carte de rotation : affichée selon la config (retirée le 27/10/2026, remise le 03/11/2026) ; réactivée, repliée par défaut et reliée aux groupes actifs
 ok('carte de rotation : affichée ou non selon la config ([sectors.rrg] shown)',A.$('secRrg').hidden===!CFG.sectors.rrg.shown);
-const lsR={'mm.secview':'tv'}, RR=boot(lsR,{after:files+'MM_CONFIG.sectors.rrg.shown=true;'});tab(RR);
+const lsR={'mm.secview':'tv','mm.rkmode':'map'}, RR=boot(lsR,{after:files+'MM_CONFIG.sectors.rrg.shown=true;'});tab(RR);
 ok('réactivée : repliée par défaut',RR.$('secRrg').hidden===false&&RR.$('rrgBody').hidden===true);
 RR.L.rrgHead.click({});
 ok('toucher le titre : carte ouverte, choix mémorisé',RR.$('rrgBody').hidden===false&&lsR['mm.rrgopen']==='1');

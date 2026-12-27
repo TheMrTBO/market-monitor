@@ -421,6 +421,79 @@ default_view_in = "all"       # vue dans un secteur ou une industrie (peu de mem
 folded = true
 shown = true                  # retirée le 27/10/2026 (aucune avance mesurée, tests 13-14), remise le 03/11/2026 à la demande de l'utilisateur, en fin d'onglet ; false = la retirer
 
+[sectors.rrg.ranks]
+# vue « Rangs » du bloc Rotation (26/12/2026, demande de l'utilisateur, exception au gel) : rang TI65 des groupes de tout le marché,
+# séance par séance, rang 1 en haut. Description, pas un signal : 2023-2026, une entrée dans le top 20 n'a pas d'avance régulière.
+default_mode = "rk"           # vue du bloc à la première visite : "rk" (rangs), "tab" (tableau) ou "map" (carte de rotation, si map_shown)
+map_shown = false             # carte de rotation et son tableau « Depuis la veille » mis de côté (26/12/2026, demande de l'utilisateur) ; true = les remettre
+label = "Rangs"
+map_label = "Carte"
+what = "rang {ti} des groupes"
+windows = [7, 21]             # fenêtres au choix, en séances
+default_window = 21           # 7 séances = la moyenne courte du TI65 : surtout l'accélération récente
+top_n = 10                    # vue « Top » : les premiers de la séance choisie
+threshold = 20                # vues « Entrés » / « Sortis » : rang franchi pendant la fenêtre
+max_lines = 10                # courbes au plus (hors groupes de la barre de recherche, toujours tracés)
+max_rank = 40                 # rangs dessinés à l'échelle ; les suivants dans une bande compressée
+row_px = 12                   # hauteur d'un rang, en pixels
+rest_px = 70                  # hauteur de la bande compressée
+default_view = "top"
+window_label = "{n} séances"
+short_history = "Historique trop court"
+new_label = "nouveau"         # groupe non classé au début de la fenêtre
+open = "Ouvrir ›"
+say = "rang {r} / {n} · {ti} {v} · il y a {w} séances : rang {r0}"
+aria = { mode = "Vue du bloc", groups = "Groupes affichés", window = "Fenêtre", chart = "Rang {ti} des groupes sur {n} séances, rang 1 en haut" }
+views = { top = "Top {n}", in = "Entrés top {th}", out = "Sortis top {th}" }
+none = "Aucun groupe pour ce choix à cette séance."
+note = "{n} groupes affichés sur {all} · {tot} classés · à gauche : rang de départ · zone grisée : après le rang {max}, échelle compressée · toucher une courbe : détail, puis ouvrir"
+help = [
+  "Rang {ti} de chaque groupe parmi tous les groupes classés, jour après jour : le premier en haut, le plus récent à droite. Mêmes rangs que le Classement.",
+  "Top {top} : les premiers de la séance choisie et leur chemin. Entrés / Sortis top {th} : les groupes qui ont franchi ce rang pendant la fenêtre, les plus gros mouvements d'abord ({n} au plus). Les groupes de la barre de recherche sont toujours tracés.",
+  "Rangs 1 à {max} à l'échelle ; au-delà, bande compressée. Le {ti} s'appuie déjà sur une moyenne de {s} séances : la fenêtre courte montre surtout l'accélération récente.",
+  "Au milieu du classement les {ti} sont très serrés : un groupe peut y bouger de 30 places pour presque rien. Description, pas un signal : mesuré de 2023 à 2026, entrer dans le top 20 n'a pas donné d'avance régulière.",
+]
+
+[sectors.rrg.ranks.table]
+# vue « Tableau » (26/12/2026, recentrée sur les 9M le 27/12/2026, demandes de l'utilisateur) : titres du groupe en 9M, rang TI65 et rang
+# de performance. « 9M actifs » = 9M fort ([sectors.actifs] nine_min, nine_share sur nine_window séances) avec au moins recent_min titre en
+# 9M sur les recent_sessions dernières : la fraîcheur n'est PAS testée. Zones et leur nom : celles de la Convergence des 9M.
+label = "Tableau"
+what = "9M et rangs des groupes"
+default_filter = "on"         # "on" = groupes en 9M actifs, "all" = tous les groupes
+recent_sessions = 5           # 9M « récent » : dans ces dernières séances (celle affichée comprise)
+recent_min = 1
+horizons = [                  # performance de l'indice du groupe sur ces séances ; mobile = colonne gardée sur mobile
+  { label = "1 sem.", sessions = 5, mobile = true },
+  { label = "6 mois", sessions = 126, mobile = true },
+]
+extreme_pct = 15              # couleur : part des groupes en tête et en queue de chaque colonne de rang
+rows = 20                     # vue « Tous » : lignes avant « Voir les N groupes »
+filters = { on = "9M actifs ({n})", all = "Tous ({n})" }
+nine_label = "9M {w} s"
+group_label = "Groupe"
+ep_mark = "EP"
+strong_mark = "▲"
+recent = ["récent", "récents"]
+more = "Voir les {n} groupes"
+less = "Réduire"
+open = "Toutes ses actions ›"
+detail = "{n} titres en 9M sur {w} séances, par capitalisation · en gris : pas de 9M depuis {r} séances · ▲ bougie forte · EP : Episodic Pivot probable"
+detail_none = "Aucun titre en 9M sur {w} séances."
+chip_tip = "{s} : 9M le {d}. Toucher : son graphique"
+row_tip = "Ouvrir ses actions dans le Classement"
+nine_tip = "Voir ses titres en 9M"
+col_tip = "Clic : trier · glisser : déplacer la colonne (clavier : ← →)"
+none = "Aucun groupe en 9M actif à cette séance."
+no_nine = "Pas d'historique 9M à cette séance : tous les groupes sont montrés."
+note = "rangs : 1 = le meilleur des {n} · couleur : les {x} premiers et les {x} derniers · en-tête : toucher pour trier, glisser pour déplacer · groupe : ses actions dans le Classement · case 9M : ses titres"
+help = [
+  "9M {w} s : titres du groupe passés dans ton scan 9M sur {w} séances, sur le nombre d'actions du groupe ; récents = ceux qui en ont eu un sur les {r} dernières. Un groupe à 0 récent a eu sa vague, elle s'est arrêtée.",
+  "9M actifs : au moins {k} titres et {h} % du groupe en 9M, dont au moins {m} récent. Étiquette : la zone de la Convergence des 9M (Réveil, Thème qui dure, Neuf).",
+  "{ti}, 1 semaine, 6 mois : rang du groupe parmi tous les groupes classés ; couleur pour les {p} % premiers (bleu) et les {p} % derniers (rouge).",
+  "Lecture : 9M récents et bon rang sur 1 semaine = le prix suit la demande ; 9M récents et mauvais rang = pas encore. Dit où chercher, pas quand acheter : la fraîcheur et ces profils n'ont pas été testés. Un jour d'expiration des options peut gonfler le nombre de 9M.",
+]
+
 [sectors.period]
 # Menu « Période » de la frise des phases (demande de l'utilisateur du 23/12/2026). 12 mois et année en cours : industries_data.js.
 # archives : années passées, un fichier par année (<folder>/<année>.js, chargé quand on la choisit) et ses cours par action

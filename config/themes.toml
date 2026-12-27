@@ -21,7 +21,7 @@ etf = "XAR"
 
 [[theme]]
 name = "Quantique"
-tickers = ["QUBT", "IONQ", "RGTI", "QBTS", "ARQQ", "LAES", "QNT", "INFQ", "XNDU", "PSQL", "HQ"]   # ARQQ, LAES (post-quantique) : validés le 02/11/2026 ; QNT, INFQ, XNDU, PSQL, HQ : ajoutés le 20/12/2026
+tickers = ["QUBT", "IONQ", "RGTI", "QBTS", "ARQQ", "LAES", "QNT", "INFQ", "XNDU", "PSQL", "HQ", "QNC"]   # ARQQ, LAES (post-quantique) : validés le 02/11/2026 ; QNT, INFQ, XNDU, PSQL, HQ : ajoutés le 20/12/2026 ; QNC : le 27/12/2026
 etf = "QTUM"
 
 [[theme]]
