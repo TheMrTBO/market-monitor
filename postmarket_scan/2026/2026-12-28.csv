@@ -1,0 +1,2 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-28,2026-12-28T21:22:44+00:00,false,NASDAQ:UCAR,UCAR,U Power Limited Class A,Consumer Durables,Motor Vehicles,6.92,70.86,6.6,-4.62,144203,1.19,7188497,1646763,
