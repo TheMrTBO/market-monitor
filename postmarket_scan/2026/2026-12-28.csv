@@ -11,3 +11,6 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-28,2026-12-28T22:19:36+00:00,false,NASDAQ:CRML,CRML,Critical Metals Corp.,Non-Energy Minerals,Precious Metals,3.51,19.39,3.6584,4.23,2221818,0.21,708030036,145339527,
 2026-12-28,2026-12-28T22:19:36+00:00,false,NASDAQ:SFIX,SFIX,"Stitch Fix, Inc. Class A",Retail Trade,Apparel/Footwear Retail,3.63,0.0,3.82,5.23,168478,0.06,459265913,100408513,
 2026-12-28,2026-12-28T22:19:36+00:00,false,NASDAQ:ZBIO,ZBIO,"Zenas BioPharma, Inc.",Health Technology,Biotechnology,23.73,-1.78,22.7,-4.34,192256,0.33,1638477912,35177429,
+2026-12-28,2026-12-28T22:22:37+00:00,false,NASDAQ:CCOI,CCOI,Cogent Communications Holdings Inc,Communications,Major Telecommunications,4.18,-1.18,3.96,-5.26,179997,0.08,216592431,48451639,
+2026-12-28,2026-12-28T22:22:37+00:00,false,NASDAQ:SFIX,SFIX,"Stitch Fix, Inc. Class A",Retail Trade,Apparel/Footwear Retail,3.63,0.0,3.82,5.23,168478,0.06,459265913,100408513,
+2026-12-28,2026-12-28T22:22:37+00:00,false,NASDAQ:ZBIO,ZBIO,"Zenas BioPharma, Inc.",Health Technology,Biotechnology,23.73,-1.78,22.7,-4.34,192256,0.33,1638477912,35177429,
