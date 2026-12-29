@@ -18,3 +18,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-29,2026-12-29T23:07:43+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.41,19.32,1442329,2.19,2850334,533481,
 2026-12-29,2026-12-29T23:07:43+00:00,false,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.47,8.5,4.7105,5.38,126172,0.22,178410325,29256484,
 2026-12-29,2026-12-29T23:07:43+00:00,false,NYSE:SEI,SEI,"Solaris Energy Infrastructure, Inc. Class A",Industrial Services,Oilfield Services/Equipment,73.05,1.97,70.0,-4.18,637392,0.24,5745955653,57071954,
+2026-12-29,2026-12-29T23:22:46+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.51,20.93,1477322,2.24,2850334,533481,
+2026-12-29,2026-12-29T23:22:46+00:00,false,NYSE:LZM,LZM,Lifezone Metals Limited,Non-Energy Minerals,Other Metals/Minerals,3.88,-8.49,3.71,-4.38,131897,0.24,383342147,42538052,
+2026-12-29,2026-12-29T23:22:46+00:00,false,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.47,8.5,4.7105,5.38,126172,0.22,178410325,29256484,
+2026-12-29,2026-12-29T23:22:46+00:00,false,NYSE:SEI,SEI,"Solaris Energy Infrastructure, Inc. Class A",Industrial Services,Oilfield Services/Equipment,73.05,1.97,70.0,-4.18,637392,0.24,5745955653,57071954,
