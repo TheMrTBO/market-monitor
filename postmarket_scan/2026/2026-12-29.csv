@@ -4,3 +4,5 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-29,2026-12-29T21:52:41+00:00,false,NYSE:SEI,SEI,"Solaris Energy Infrastructure, Inc. Class A",Industrial Services,Oilfield Services/Equipment,73.05,1.97,70.0,-4.18,637392,0.24,5745955653,57071954,
 2026-12-29,2026-12-29T22:07:39+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.64,23.03,595709,0.92,2850334,533481,
 2026-12-29,2026-12-29T22:07:39+00:00,false,NYSE:SEI,SEI,"Solaris Energy Infrastructure, Inc. Class A",Industrial Services,Oilfield Services/Equipment,73.05,1.97,70.0,-4.18,637392,0.24,5745955653,57071954,
+2026-12-29,2026-12-29T22:20:43+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.69,23.83,1018915,1.56,2850334,533481,
+2026-12-29,2026-12-29T22:20:43+00:00,false,NYSE:SEI,SEI,"Solaris Energy Infrastructure, Inc. Class A",Industrial Services,Oilfield Services/Equipment,73.05,1.97,70.0,-4.18,637392,0.24,5745955653,57071954,
