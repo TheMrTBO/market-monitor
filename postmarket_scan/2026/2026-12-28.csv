@@ -80,3 +80,6 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-28,2026-12-29T05:19:37+00:00,true,NASDAQ:AVAH,AVAH,Aveanna Healthcare Holdings Inc,Health Services,Medical/Nursing Services,13.3,1.99,14.12,6.17,307200,0.12,2848061067,126826755,
 2026-12-28,2026-12-29T05:19:37+00:00,true,NYSE:IONQ,IONQ,"IonQ, Inc.",Electronic Technology,Computer Processing Hardware,29.57,-4.67,31.3509,6.02,3435930,0.14,14358596656,455922569,
 2026-12-28,2026-12-29T05:19:37+00:00,true,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.12,-5.5,4.3052,4.5,104234,0.19,138663153,29256484,
+2026-12-28,2026-12-29T06:19:27+00:00,true,NASDAQ:AVAH,AVAH,Aveanna Healthcare Holdings Inc,Health Services,Medical/Nursing Services,13.3,1.99,14.12,6.17,307200,0.12,2848061067,126826755,
+2026-12-28,2026-12-29T06:19:27+00:00,true,NYSE:IONQ,IONQ,"IonQ, Inc.",Electronic Technology,Computer Processing Hardware,29.57,-4.67,31.3509,6.02,3435930,0.14,14358596656,455922569,
+2026-12-28,2026-12-29T06:19:27+00:00,true,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.12,-5.5,4.3052,4.5,104234,0.19,138663153,29256484,
