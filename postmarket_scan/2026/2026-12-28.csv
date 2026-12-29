@@ -45,3 +45,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-28,2026-12-29T00:22:44+00:00,false,NASDAQ:TDTH,TDTH,Trident Digital Tech Holdings Ltd,Commercial Services,Miscellaneous Commercial Services,7.25,-20.33,6.75,-6.9,120371,14.71,537471675,49156919,
 2026-12-28,2026-12-29T00:22:44+00:00,false,NYSE:IONQ,IONQ,"IonQ, Inc.",Electronic Technology,Computer Processing Hardware,29.57,-4.67,31.61,6.9,3124845,0.13,14358596656,455922569,
 2026-12-28,2026-12-29T00:22:44+00:00,false,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.12,-5.5,4.3052,4.5,104234,0.19,138663153,29256484,
+2026-12-28,2026-12-29T00:37:47+00:00,false,NASDAQ:AVAH,AVAH,Aveanna Healthcare Holdings Inc,Health Services,Medical/Nursing Services,13.3,1.99,14.13,6.24,302710,0.12,2848061067,126826755,
+2026-12-28,2026-12-29T00:37:47+00:00,false,NASDAQ:TDTH,TDTH,Trident Digital Tech Holdings Ltd,Commercial Services,Miscellaneous Commercial Services,7.25,-20.33,6.93,-4.41,120471,14.71,537471675,49156919,
+2026-12-28,2026-12-29T00:37:47+00:00,false,NYSE:IONQ,IONQ,"IonQ, Inc.",Electronic Technology,Computer Processing Hardware,29.57,-4.67,31.28,5.78,3231842,0.13,14358596656,455922569,
+2026-12-28,2026-12-29T00:37:47+00:00,false,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.12,-5.5,4.3052,4.5,104234,0.19,138663153,29256484,
