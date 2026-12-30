@@ -46,3 +46,7 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-29,2026-12-30T00:52:47+00:00,false,NASDAQ:CSAI,CSAI,"Cloudastructure, Inc. Class A",Technology Services,Packaged Software,4.07,57.75,3.8599,-5.16,371460,0.15,5472508,2044216,
 2026-12-29,2026-12-30T00:52:47+00:00,false,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.31,17.71,1588883,2.41,2850334,533481,
 2026-12-29,2026-12-30T00:52:47+00:00,false,NYSE:BHVN,BHVN,Biohaven Ltd.,Health Technology,Pharmaceuticals: Major,12.23,-0.24,12.9317,5.74,127137,0.05,1851980639,129091812,
+2026-12-29,2026-12-30T01:07:37+00:00,true,NASDAQ:CSAI,CSAI,"Cloudastructure, Inc. Class A",Technology Services,Packaged Software,4.07,57.75,3.87,-4.91,376855,0.15,5472508,2044216,
+2026-12-29,2026-12-30T01:07:37+00:00,true,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.45,19.97,1610813,2.44,2850334,533481,
+2026-12-29,2026-12-30T01:07:37+00:00,true,NYSE:BHVN,BHVN,Biohaven Ltd.,Health Technology,Pharmaceuticals: Major,12.23,-0.24,12.9317,5.74,127137,0.05,1851980639,129091812,
+2026-12-29,2026-12-30T01:07:37+00:00,true,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.47,8.5,4.66,4.25,126600,0.22,178410325,29256484,
