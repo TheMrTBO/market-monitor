@@ -4,3 +4,5 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-30,2026-12-30T21:37:40+00:00,false,NASDAQ:STTK,STTK,"Shattuck Labs, Inc.",Health Technology,Biotechnology,4.21,2.43,4.0,-4.99,183510,0.15,418572903,87070672,
 2026-12-30,2026-12-30T21:52:41+00:00,false,NASDAQ:DFLI,DFLI,Dragonfly Energy Holdings Corp,Producer Manufacturing,Electrical Products,4.0,173.97,5.06,26.5,4096106,2.79,2845340,1744185,
 2026-12-30,2026-12-30T21:52:41+00:00,false,NASDAQ:STTK,STTK,"Shattuck Labs, Inc.",Health Technology,Biotechnology,4.21,2.43,4.0,-4.99,183510,0.15,418572903,87070672,
+2026-12-30,2026-12-30T22:07:34+00:00,false,NASDAQ:DFLI,DFLI,Dragonfly Energy Holdings Corp,Producer Manufacturing,Electrical Products,4.0,173.97,4.915,22.88,5131480,3.46,2845340,1744185,
+2026-12-30,2026-12-30T22:07:34+00:00,false,NASDAQ:STTK,STTK,"Shattuck Labs, Inc.",Health Technology,Biotechnology,4.21,2.43,4.0,-4.99,183510,0.15,418572903,87070672,
