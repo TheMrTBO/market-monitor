@@ -90,3 +90,8 @@ session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct
 2026-12-29,2026-12-30T05:19:56+00:00,true,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.47,20.29,1626408,2.46,2850334,533481,
 2026-12-29,2026-12-30T05:19:56+00:00,true,NYSE:BHVN,BHVN,Biohaven Ltd.,Health Technology,Pharmaceuticals: Major,12.23,-0.24,12.9317,5.74,127137,0.05,1851980639,129091812,
 2026-12-29,2026-12-30T05:19:56+00:00,true,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.47,8.5,4.66,4.25,126600,0.22,178410325,29256484,
+2026-12-29,2026-12-30T05:52:54+00:00,true,NASDAQ:CSAI,CSAI,"Cloudastructure, Inc. Class A",Technology Services,Packaged Software,4.07,57.75,3.85,-5.41,384477,0.15,5472508,2044216,
+2026-12-29,2026-12-30T05:52:54+00:00,true,NASDAQ:MDXG,MDXG,"MiMedx Group, Inc.",Health Technology,Medical Specialties,3.4,1.8,3.55,4.41,183844,0.12,487391485,114470337,
+2026-12-29,2026-12-30T05:52:54+00:00,true,NASDAQ:SGLY,SGLY,Compower Ltd.,Transportation,Air Freight/Couriers,6.21,22.0,7.47,20.29,1626408,2.46,2850334,533481,
+2026-12-29,2026-12-30T05:52:54+00:00,true,NYSE:BHVN,BHVN,Biohaven Ltd.,Health Technology,Pharmaceuticals: Major,12.23,-0.24,12.9317,5.74,127137,0.05,1851980639,129091812,
+2026-12-29,2026-12-30T05:52:54+00:00,true,NYSE:MITT,MITT,"TPG Mortgage Investment Trust, Inc.",Finance,Real Estate Investment Trusts,4.47,8.5,4.66,4.25,126600,0.22,178410325,29256484,
