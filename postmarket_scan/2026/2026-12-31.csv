@@ -1,0 +1,5 @@
+session_date,taken_at,closed,ticker,symbol,name,sector,industry,close,change_pct,pm_price,pm_change_pct,pm_volume,rvol,market_cap,float_shares,earnings
+2026-12-31,2026-12-31T21:22:55+00:00,false,NASDAQ:JEM,JEM,707 Cayman Holdings Limited Class A,Distribution Services,Wholesale Distributors,5.83,73.51,6.13,5.15,180445,0.45,1858890,,
+2026-12-31,2026-12-31T21:22:55+00:00,false,NASDAQ:WNW,WNW,Meiwu Technology Company Limited,Retail Trade,Internet Retail,5.25,763.34,6.04,15.05,1557648,0.54,15929422,26061017,
+2026-12-31,2026-12-31T21:22:55+00:00,false,NYSE:BOBS,BOBS,"Bob's Discount Furniture, Inc.",Retail Trade,Specialty Stores,17.59,-3.83,18.64,5.97,140545,0.16,2391827593,30738321,
+2026-12-31,2026-12-31T21:22:55+00:00,false,NYSE:GSBD,GSBD,"Goldman Sachs BDC, Inc",Miscellaneous,Investment Trusts/Mutual Funds,7.03,-3.7,7.4,5.26,129258,0.12,810658694,110843559,
