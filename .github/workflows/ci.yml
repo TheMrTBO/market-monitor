@@ -1,31 +1,82 @@
 name: Tests
 
-# Lance toute la suite de tests (Node : dashboard dans un DOM simulé ; Python : robot, contrôles, calcul maison, post-market)
-# sur chaque pull request, avant fusion. Aucune clé, aucun accès réseau, aucune écriture : permissions en lecture seule.
+# Lance toute la suite de tests (Node : dashboard dans un DOM simulé ; Python : robot, contrôles, calcul maison, post-market) :
+#   - sur chaque pull request, avant fusion ;
+#   - avant chaque passage qui écrit sur main ou publie le site (job « tests » des autres workflows, workflow_call) : un échec
+#     arrête le passage, le site garde sa dernière version.
+# Les tests portent sur le code, avec des données figées (tests/fixtures/) : une source en panne ne les fait pas échouer.
+# Aucune clé, aucun accès réseau, aucune écriture dans le dépôt : permissions en lecture seule.
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Branche à tester
+        type: string
+        required: true
+    outputs:
+      sha:
+        description: Commit testé, à extraire dans le job suivant
+        value: ${{ jobs.tests.outputs.sha }}
+      code:
+        description: Empreinte du code testé (ci/publier.sh)
+        value: ${{ jobs.tests.outputs.code }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ inputs.ref && github.run_id || github.ref }}   # appelé par un passage : jamais annulé par un autre
   cancel-in-progress: true        # un nouveau push sur la PR annule le passage précédent
 
 jobs:
   tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.code.outputs.sha }}
+      code: ${{ steps.code.outputs.code }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: ${{ inputs.ref }}          # vide (pull request) : commit de la PR
+
+      - name: Empreinte du code (hors données)
+        id: code
+        run: |
+          set -o pipefail
+          . ci/commun.sh
+          code=$(empreinte_code)
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      # Avant un passage, un code déjà validé n'est pas retesté : seules les données ont changé. Entrée absente : tests lancés.
+      - name: Code déjà validé ?
+        id: valide
+        if: inputs.ref != ''
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/tests-ok
+          key: tests-ok-${{ steps.code.outputs.code }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        if: steps.valide.outputs.cache-hit != 'true'
         with:
           python-version: '3.12'
 
-      - name: Versions
-        run: python --version && node --version
-
       - name: Tests (Node + Python)
-        run: bash tests/run_all.sh
+        if: steps.valide.outputs.cache-hit != 'true'
+        run: |
+          python --version && node --version
+          bash tests/run_all.sh
+          echo ok > "$RUNNER_TEMP/tests-ok"
+
+      - name: Retenir que ce code est validé
+        if: inputs.ref != '' && steps.valide.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/tests-ok
+          key: tests-ok-${{ steps.code.outputs.code }}

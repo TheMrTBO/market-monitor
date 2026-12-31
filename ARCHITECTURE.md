@@ -44,9 +44,10 @@ récupérées par des workflows GitHub Actions déclenchés par **cron-job.org**
 | `.github/workflows/postmarket.yml` | Scan post-market + calculs du soir (breadth, et onglet Secteurs depuis le 22/12/2026) + publication si changement. |
 | `.github/workflows/short.yml` | Short interest seul (12:17 UTC, lun-sam) + publication si changement. |
 | `.github/workflows/intraday.yml` | Relevés en séance seuls (créneaux de `[workflows.intraday]`, lun-ven) + publication si changement ; `workflow_dispatch` avec `slot` facultatif (essai manuel). |
-| `.github/workflows/ci.yml` | Tests sur chaque pull request. |
+| `.github/workflows/ci.yml` | Tests sur chaque pull request, et avant chaque passage des 5 workflows qui publient (job `tests`, `workflow_call`). |
+| `ci/` | `publier.sh` : seul chemin d'écriture des workflows sur `main` (commit, rebase, tests si le code a changé, push) ; `commun.sh` : liste des fichiers de données et empreinte du code. |
 | `tests/` | `run_all.sh` (tout) : config, syntaxe YAML des workflows, 33 tests Node (dashboard en DOM simulé), tests Python (dont `test_archive_secteurs.py`, `test_intraday.py`, `test_breadth_soir.py`, `test_industries.py`, `test_short.py`, `test_tv_breadth.py`, `test_store.py`, `test_store_sync.py`, `test_generated.py`). |
-| `tests/fixtures/` | Copie figée des fichiers générés lue par les tests (`tests/node/lib/fixtures.js` redirige les lectures ; ~2 Mo, une fois) : mêmes résultats en local et en CI. Format changé dans `fetch_industries.py` → `python tests/make_fixtures.py` (`test_generated.py` le signale). |
+| `tests/fixtures/` | Copie figée de toutes les données (commitées et générées) : `run_all.sh` lance les tests dans une copie temporaire du dépôt où elle remplace les données du jour (~4,6 Mo, une fois). Mêmes résultats en local et en CI, même si une source est en panne. Nouveau fichier de données lu par un test : l'y ajouter. Format changé → `python tests/make_fixtures.py` (`test_generated.py` le signale). |
 | `breadth_long.py` | Exploration non versionnée (ignorée). |
 
 ## 3. Flux
@@ -76,6 +77,10 @@ version précédente (HEAD, ou copie `generated.py snapshot` pour les fichiers g
 publiée ; les autres sont publiées. Annulation de tout le passage seulement si ce contrôle plante (`handled` absent).
 BTC à part de QQQ / IWM (23/12/2026) : `btc_data.js` (`window.BTC`), étape `btc` ; le front l'ajoute à `PRICES` et, s'il manque, affiche QQQ et IWM
 seuls. L'historique (`prices_daily`) garde le même jeu et les mêmes clés.
+Tests avant publication (31/12/2026) : chaque workflow qui publie commence par le job `tests` (`ci.yml`). Échec : workflow en rouge, ni commit ni
+publication, le site garde sa dernière version et les données n'avancent plus jusqu'à la correction du code. Le job suivant extrait le commit testé
+(`sha`) ; `ci/publier.sh` compare l'empreinte du code après le rebase et relance les tests si du code est arrivé entre-temps. Un code déjà validé
+n'est pas retesté (cache Actions `tests-ok-<empreinte>`, entrée minuscule). Nouveau workflow qui publie : même job, `test_publication.py` le vérifie.
 Concurrence : tous les workflows qui écrivent partagent le groupe `market-monitor` (jamais deux écritures simultanées ; GitHub
 ne garde qu'une exécution en attente par groupe : créneaux d'`intraday.yml` aux minutes 0 et 30, à l'écart du post-market).
 
@@ -123,7 +128,7 @@ Après toute modification : `python mmconfig.py --js --check` puis `bash tests/r
 2. **Pas de perte de données** : un fichier invalide ou plus ancien que la version publiée n'est jamais commité (restauration) ;
    un scan vide n'efface pas la liste précédente ; pas de bougie du jour avant la clôture.
 3. **Aucun paramètre métier en dur** : tout nouveau paramètre va dans `config/` (+ `mmconfig.front_config()` si le front en a besoin).
-4. **Tests verts avant fusion** (CI sur chaque PR ; `bash tests/run_all.sh` en local).
+4. **Tests verts avant fusion et avant chaque publication** (`ci.yml` ; `bash tests/run_all.sh` en local) ; les workflows n'écrivent sur `main` que par `ci/publier.sh`.
 5. Vocabulaire neutre (pas de « haussier / baissier »), français, axe des valeurs à gauche, valider visuellement (bureau + mobile).
 6. Le robot écrit sur `main` : toujours `git pull --rebase origin main` avant de travailler ; branche + PR, l'utilisateur pousse.
 

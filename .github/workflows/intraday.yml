@@ -26,7 +26,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tests du code avant toute écriture (ci.yml) : en échec, le passage s'arrête ici, le site garde sa dernière version.
+  tests:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: main                  # dernière version de main, même pour un « Re-run »
+    permissions:
+      contents: read
+
   intraday:
+    needs: tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -35,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
-          ref: main
+          ref: ${{ needs.tests.outputs.sha }}   # le commit testé ; ci/publier.sh le remet à jour avant d'écrire
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -77,25 +86,9 @@ jobs:
 
       - name: Enregistrer le relevé
         id: commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f intraday_data.js ]; then git add intraday_data.js; fi
-          if git diff --cached --quiet; then
-            echo "Aucun changement."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "Relevé en séance du $(date -u '+%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3; do
-            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 10))
-          done
-          echo "::error::Relevé non poussé : main a changé pendant l'exécution (3 essais)."
-          exit 1
+        env:
+          CODE_TESTE: ${{ needs.tests.outputs.code }}
+        run: bash ci/publier.sh "Relevé en séance du $(date -u '+%Y-%m-%d %H:%M UTC')" intraday_data.js
 
       # Fichiers générés (config/storage.toml [generated] : vue TradingView, index Tickers), jamais commités : repris du
       # cache de update.yml (mêmes chemins), sinon du site publié ; sans eux la republication les perdrait.
