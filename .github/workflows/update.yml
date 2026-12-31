@@ -69,11 +69,19 @@ jobs:
 
       # Historique des clôtures (agrégé en breadth_data.js) : jamais committé, seulement mis en cache entre deux exécutions.
       - name: Restaurer l'historique des clôtures (cache hors dépôt)
+        id: history_cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: cache
           key: historique-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: historique-        # le plus récent cache, quel que soit le passage
+          # le plus récent, quel que soit le passage ; « reprise- » (reconstruction en cours) seulement sans « historique- »
+          restore-keys: |
+            historique-
+            reprise-
+
+      - name: Noter l'état de l'historique restauré
+        continue-on-error: true            # sans cet état, aucune copie n'est enregistrée (history_cache.py after) : signalé
+        run: python history_cache.py before "$RUNNER_TEMP/historique.json"
 
       - name: Compléter l'historique des clôtures (Polygon / Massive)
         id: history
@@ -91,12 +99,21 @@ jobs:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
         run: python fetch_descriptions.py  # max_per_run par passage : config/groups.toml [descriptions]
 
+      # Une copie = ~115 Mo : seulement si l'historique a changé, jamais s'il a perdu des séances (history_cache.py).
+      - name: Historique à sauvegarder ?
+        id: history_state
+        if: always()
+        continue-on-error: true            # refusé : la copie précédente reste la plus récente ; signalé en fin de job
+        env:
+          CLE: ${{ steps.history_cache.outputs.cache-matched-key }}
+        run: python history_cache.py after "$RUNNER_TEMP/historique.json" "$CLE" >> "$GITHUB_OUTPUT"
+
       - name: Sauvegarder l'historique des clôtures
-        if: always() && hashFiles('cache/**') != ''   # rien à sauvegarder si le téléchargement a échoué avant de créer le dossier
+        if: always() && steps.history_state.outputs.save == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: cache
-          key: historique-${{ github.run_id }}-${{ github.run_attempt }}   # une clé par tentative : un « Re-run » ne bute plus sur un cache existant (409)
+          key: ${{ steps.history_state.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}   # une clé par tentative : un « Re-run » ne bute plus sur un cache existant (409)
 
       - name: Copier les fichiers générés (annulation possible si le contrôle échoue)
         run: python generated.py snapshot "$RUNNER_TEMP/generes"
@@ -180,9 +197,9 @@ jobs:
           path: _site
 
       - name: Signaler un échec de source (le site est publié avec les dernières données valides)
-        if: steps.fetch.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.history.outcome == 'failure' || steps.store_checkout.outcome == 'failure' || steps.store.outcome == 'failure' || steps.generated.outcome == 'failure'
+        if: steps.fetch.outcome == 'failure' || steps.validate.outcome == 'failure' || steps.history.outcome == 'failure' || steps.history_state.outcome == 'failure' || steps.store_checkout.outcome == 'failure' || steps.store.outcome == 'failure' || steps.generated.outcome == 'failure'
         run: |
-          echo "::error::Au moins une source ou le stockage historique n'a pas pu être mis à jour (voir les étapes « Compléter l'historique », « Récupérer les données », « Vérifier les fichiers générés » et « Synchroniser le stockage »)."
+          echo "::error::Au moins une source ou le stockage historique n'a pas pu être mis à jour (voir les étapes « Compléter l'historique », « Historique à sauvegarder ? », « Récupérer les données », « Vérifier les fichiers générés » et « Synchroniser le stockage »)."
           exit 1
 
   deploy:

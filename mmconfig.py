@@ -618,6 +618,25 @@ def check():
         if "upload-pages-artifact" in text and gen and (not blocks or any("\n".join(x.strip() for x in b.strip().splitlines()) != cache_paths for b in blocks)):
             errors.append(f"{wf.name} : cache « {gen.get('cache_prefix')} » absent ou chemins différents de storage.generated "
                           f"(attendu, dans l'ordre : {', '.join(cache_paths.splitlines())})")
+    # historique Polygon : préfixes et dossier identiques partout ; seul update.yml l'enregistre, sur décision de history_cache.py
+    hc = load("storage").get("history_cache", {})
+    pre, reb, folder = (hc.get(k) or "" for k in ("prefix", "rebuild_prefix", "folder"))
+    if not (pre and reb and folder) or pre.startswith(reb) or reb.startswith(pre):
+        errors.append("storage.history_cache : folder, prefix et rebuild_prefix attendus, aucun préfixe ne commençant par l'autre")
+    else:
+        for wf in sorted(WORKFLOWS.glob("*.yml")):
+            for body in re.split(r"\n {6}- ", wf.read_text()):       # une étape à la fois
+                use = re.search(r"uses: actions/cache/(restore|save)@", body)
+                if not use or not re.search(r"^ +path: " + re.escape(folder) + r"\s*$", body, re.M):
+                    continue
+                use = use.group(1)
+                keys = re.search(r"restore-keys:([^\n]*)((?:\n {12}\S.*)*)", body)
+                keys = [k for k in re.sub(r"#.*|\|", "", keys.group(1) + keys.group(2)).split()] if keys else []
+                want = [pre, reb] if wf.name == "update.yml" else [pre]
+                if use == "restore" and keys != want:
+                    errors.append(f"{wf.name} : restore-keys de l'historique = {keys}, attendu {want} (storage.history_cache)")
+                if use == "save" and (wf.name != "update.yml" or "steps.history_state.outputs.prefix" not in body):
+                    errors.append(f"{wf.name} : l'historique n'est enregistré que par update.yml, avec le préfixe donné par history_cache.py")
     # update.yml : chaque fichier commité d'une source (restore) doit être enregistré (ci/publier.sh) et annulable (filet de sécurité)
     text = (WORKFLOWS / "update.yml").read_text() if (WORKFLOWS / "update.yml").exists() else ""
     skip = set(gen.get("files", [])) | {d.rstrip("/") + "/" for d in gen.get("dirs", [])}
