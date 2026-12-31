@@ -30,3 +30,11 @@ files = ["industries_data.js", "tickers_data.js"]
 dirs = ["industries"]
 site_url = "https://themrtbo.github.io/market-monitor/"
 cache_prefix = "generes-"
+
+[history_cache]
+# Historique Polygon (fetch_history.py, fetch_descriptions.py) : hors dépôt, gardé par le cache Actions. update.yml ajoute une
+# copie seulement si le contenu a changé (history_cache.py) ; les autres workflows le lisent. mmconfig.py --check compare ces
+# valeurs aux workflows.
+folder = "cache"
+prefix = "historique-"
+rebuild_prefix = "reprise-"   # copie partielle, pendant une reconstruction ; cherchée seulement si `prefix` ne donne rien

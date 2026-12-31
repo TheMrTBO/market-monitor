@@ -93,14 +93,18 @@ workflows de `main`.
 **Relancer une mise à jour :** toujours par **Actions > « Mise à jour des données et publication » > Run workflow**, jamais
 par « Re-run » d'une ancienne exécution (elle rejoue l'ancien commit et l'ancienne version du workflow). Depuis le 13/10/2026,
 le workflow part de la dernière version de `main`, rejoue son commit de données par-dessus ce qui a pu arriver pendant
-l'exécution (`git pull --rebase -X theirs`, 3 essais) et enregistre le cache sous une clé par tentative
-(`historique-<run_id>-<run_attempt>`), la restauration prenant le plus récent.
+l'exécution (`git pull --rebase -X theirs`, 3 essais) et enregistre le cache de l'historique, seulement s'il a changé, sous une
+clé par tentative (`historique-<run_id>-<run_attempt>`), la restauration prenant le plus récent.
 
 ## Calcul maison du breadth (+4 % / −4 %, ratios 5 / 10 j)
 - `fetch_history.py` télécharge, une fois par jour, la clôture, le volume, l'ouverture, le plus haut et le plus bas de tous les titres US (un appel `grouped daily` ; profondeur : `config/sources.toml [history]`)
   et conserve les splits à part ; l'historique (190 séances, `config/sources.toml [history]`) vit dans le cache Actions `cache/`, jamais dans le dépôt.
   **Un rattrapage** (cache vide, passage à l'OHLC, allongement) télécharge au plus 100 séances par passage (~20 min à 5 appels/min,
   limite du plan gratuit), les plus récentes d'abord, la suite au passage suivant ; ensuite 1 à 2 appels par jour.
+  **Copies du cache** (`history_cache.py`, 31/12/2026) : une copie (~115 Mo) seulement si l'historique a changé ; refusée, et le
+  passage en rouge, si une séance est perdue ou illisible. Pendant une reconstruction, copies `reprise-` jusqu'à
+  `[history].sessions` séances : elles ne passent jamais avant une copie complète `historique-`. GitHub efface une copie non lue
+  depuis 7 jours : si les workflows s'arrêtent plus longtemps, l'historique est perdu (pas encore de sauvegarde durable).
 - `breadth_own.py` applique les formules TC2000 (identiques à celles de Stockbee) et écrit `breadth_data.js`.
 - **Période de transition** : Stockbee reste la référence affichée ; notre calcul est tracé en **pointillé** sur
   l'histogramme +4 % / −4 %, et complète automatiquement une séance que Stockbee n'a pas (encore) publiée. Le pied de page
