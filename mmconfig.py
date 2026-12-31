@@ -618,10 +618,10 @@ def check():
         if "upload-pages-artifact" in text and gen and (not blocks or any("\n".join(x.strip() for x in b.strip().splitlines()) != cache_paths for b in blocks)):
             errors.append(f"{wf.name} : cache « {gen.get('cache_prefix')} » absent ou chemins différents de storage.generated "
                           f"(attendu, dans l'ordre : {', '.join(cache_paths.splitlines())})")
-    # update.yml : chaque fichier commité d'une source (restore) doit être enregistré (git add) et annulable (filet de sécurité)
+    # update.yml : chaque fichier commité d'une source (restore) doit être enregistré (ci/publier.sh) et annulable (filet de sécurité)
     text = (WORKFLOWS / "update.yml").read_text() if (WORKFLOWS / "update.yml").exists() else ""
     skip = set(gen.get("files", [])) | {d.rstrip("/") + "/" for d in gen.get("dirs", [])}
-    for cmd in ("git add", "git checkout --"):
+    for cmd in ("bash ci/publier.sh", "git checkout --"):
         listed = {f for line in re.findall(re.escape(cmd) + r" ([^#\n;|]*)", text) for f in line.split()}
         miss = sorted({f for s in steps() if not s.get("separate") for f in s["restore"]} - skip - listed)
         if miss:

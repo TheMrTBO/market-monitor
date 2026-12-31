@@ -190,7 +190,7 @@ def main():
     step = lambda name: re.search(r"- name: " + re.escape(name) + r".*?(?=\n      - |\Z)", wf, re.S)
     cancel = step("Annuler tout le passage")
     check("update.yml : contrôle source par source, avant l'enregistrement",
-          'python publish_guard.py "$RUNNER_TEMP/generes"' in wf and wf.index("publish_guard.py \"") < wf.index("git commit"))
+          'python publish_guard.py "$RUNNER_TEMP/generes"' in wf and wf.index("publish_guard.py \"") < wf.index("bash ci/publier.sh"))
     check("update.yml : annulation générale réservée au plantage du contrôle, statut compris",
           bool(cancel) and "outputs.handled != 'true'" in cancel[0] and "status_data.js" in cancel[0])
     return 1 if fails else 0

@@ -23,13 +23,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tests du code avant toute écriture (ci.yml) : en échec, le passage s'arrête ici, le site garde sa dernière version.
+  tests:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: main                  # dernière version de main, même pour un « Re-run »
+    permissions:
+      contents: read
+
   update:
+    needs: tests
     runs-on: ubuntu-24.04   # version fixe : « ubuntu-latest » migre vers Ubuntu 26 à partir du 19 oct. 2026
+    outputs:
+      site: ${{ steps.site.outcome }}
     timeout-minutes: 60       # rattrapage d'historique : au plus 100 séances par passage (~20 min, config/sources.toml) ; ensuite 1-2 appels
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
-          ref: main                # dernière version de main, même pour un « Re-run » (sinon : ancien commit, push refusé)
+          ref: ${{ needs.tests.outputs.sha }}   # le commit testé ; ci/publier.sh le remet à jour avant d'écrire
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -125,32 +136,18 @@ jobs:
           key: generes-${{ hashFiles('industries_data.js', 'tickers_data.js', 'industries/*.js') }}
 
       - name: Enregistrer les données (dernières bonnes valeurs conservées en cas d'échec d'une source)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js btc_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js
-          if [ -f tv_breadth_data.js ]; then git add tv_breadth_data.js; fi                 # T2108 TradingView
-          if git diff --cached --quiet; then
-            echo "Aucun changement de données."
-          else
-            git commit -m "Données du $(date -u '+%Y-%m-%d %H:%M UTC')"
-            # main a pu avancer pendant l'exécution (fusion de PR, autre passage) : on rejoue notre commit par-dessus ;
-            # en cas de conflit sur un fichier de données, nos données (calculées à l'instant) l'emportent (-X theirs en rebase)
-            for i in 1 2 3; do
-              if git pull --rebase -X theirs origin main && git push origin HEAD:main; then exit 0; fi
-              git rebase --abort 2>/dev/null || true
-              sleep $((i * 10))
-            done
-            echo "::error::Données non poussées : main a changé pendant l'exécution (3 essais)."
-            exit 1
-          fi
+        id: commit
+        env:
+          CODE_TESTE: ${{ needs.tests.outputs.code }}
+          FORCER: 'true'                     # ce passage republie toujours le site, même sans donnée nouvelle
+        run: bash ci/publier.sh "Données du $(date -u '+%Y-%m-%d %H:%M UTC')" stockbee_data.js stockbee_market_monitor.csv breadth_data.js prices_data.js btc_data.js vix_data.js sectors_data.js postmarket_data.js status_data.js tv_breadth_data.js
 
       # Stockage historique (refonte phase 3b) : les fichiers publiés sont recopiés sur la branche orpheline `data`
       # (ajout seul, upsert sans doublon, chaque ligne contrôlée). Un échec ici n'empêche pas la publication du site ;
       # il est signalé en fin de job. Voir ARCHITECTURE.md §4 bis et mm/store/sync.py.
       - name: Récupérer le stockage historique (branche data)
         id: store_checkout
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}   # rien n'est écrit si l'enregistrement a échoué
         continue-on-error: true
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
@@ -174,6 +171,7 @@ jobs:
         run: python generated.py check
 
       - name: Préparer le site
+        id: site
         run: python build_site.py   # liste des fichiers publiés : config/storage.toml [site]
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
@@ -189,7 +187,7 @@ jobs:
 
   deploy:
     needs: update
-    if: always() && needs.update.result != 'cancelled' && needs.update.result != 'skipped'
+    if: ${{ !cancelled() && needs.update.outputs.site == 'success' }}   # publie aussi si une source a échoué (job en rouge)
     runs-on: ubuntu-24.04   # version fixe : « ubuntu-latest » migre vers Ubuntu 26 à partir du 19 oct. 2026
     environment:
       name: github-pages

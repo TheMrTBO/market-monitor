@@ -24,7 +24,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tests du code avant toute écriture (ci.yml) : en échec, le passage s'arrête ici, le site garde sa dernière version.
+  tests:
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: main                  # dernière version de main, même pour un « Re-run »
+    permissions:
+      contents: read
+
   scan:
+    needs: tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
@@ -33,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
-          ref: main
+          ref: ${{ needs.tests.outputs.sha }}   # le commit testé ; ci/publier.sh le remet à jour avant d'écrire
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -133,28 +142,9 @@ jobs:
       - name: Enregistrer le scan
         id: commit
         env:
-          SECT: ${{ steps.sect_calc.outputs.updated }}   # Secteurs du soir calculés : site à republier même sans commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add postmarket_data.js status_data.js   # status_data.js : heure du relevé (« pm »), lue par le bouton « Actualiser »
-          if [ -f tv_breadth_data.js ]; then git add tv_breadth_data.js; fi   # T2108 TradingView
-          git add breadth_data.js                    # calcul maison du soir (inchangé s'il n'a pas tourné)
-          if git diff --cached --quiet; then
-            echo "Aucun changement (hors post-market ou scan identique)."
-            if [ "$SECT" = "true" ]; then echo "changed=true"; else echo "changed=false"; fi >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -m "Scan post-market du $(date -u '+%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3; do
-            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
-            fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 10))
-          done
-          echo "::error::Scan non poussé : main a changé pendant l'exécution (3 essais)."
-          exit 1
+          CODE_TESTE: ${{ needs.tests.outputs.code }}
+          FORCER: ${{ steps.sect_calc.outputs.updated }}   # Secteurs du soir calculés : site à republier même sans commit
+        run: bash ci/publier.sh "Scan post-market du $(date -u '+%Y-%m-%d %H:%M UTC')" postmarket_data.js status_data.js tv_breadth_data.js breadth_data.js
 
       - name: Préparer le site
         id: site
